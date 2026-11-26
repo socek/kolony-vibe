@@ -7,6 +7,7 @@ export default {
   'fmt.month.0': 'JAN', 'fmt.month.1': 'FEB', 'fmt.month.2': 'MAR', 'fmt.month.3': 'APR', 'fmt.month.4': 'MAY', 'fmt.month.5': 'JUN',
   'fmt.month.6': 'JUL', 'fmt.month.7': 'AUG', 'fmt.month.8': 'SEP', 'fmt.month.9': 'OCT', 'fmt.month.10': 'NOV', 'fmt.month.11': 'DEC',
 
+  'ui.tabs': 'Tabs',
   'top.day': 'DAY {d}/{max}',
   'top.dayFree': 'DAY {d}',
   'top.season': 'SEASON: {n}',

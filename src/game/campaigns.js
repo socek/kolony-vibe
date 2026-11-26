@@ -19,7 +19,7 @@ export const running = (s, k) => (s.camp || []).find(x => x.k === k)
 
 export function canStart(s, k) {
   const x = campOf(k)
-  if (x.req && !s.tech[x.req]) return 'Wymaga technologii.'
+  if (x.req && !s.tech[x.req]) return t('camp.needTech')
   if (running(s, k)) return t('camp.running')
   if (s.cr < campCost(s, k)) return t('ch.lackCr')
   return ''

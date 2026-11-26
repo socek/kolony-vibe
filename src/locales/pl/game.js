@@ -48,6 +48,7 @@ export default {
   'rep.nores': (p, t) => 'Laboratoria nie mają projektu' + dd(p.d, t) + '.', 'rep.nores.tip': 'Wybierz technologię w zakładce TECHNOLOGIE.',
   'rep.dayPrefix': 'Dzień {d}: ', 'rep.calmDay': 'Spokojny dzień w kolonii.', 'rep.calmDays': 'Spokojne dni w kolonii.',
   // powody zatrzymania przewijania i podpowiedzi samouczka
+  'stop.halted': p => 'Przewijanie zatrzymane po ' + p.n + ' ' + (p.n === 1 ? 'dniu' : 'dniach') + ' – ' + p.why + '.',
   'stop.build.n': 'Ukończenie budowy', 'stop.build.why': 'ukończono budowę',
   'stop.research.n': 'Ukończenie badań', 'stop.research.why': 'ukończono badania',
   'stop.exp.n': 'Powrót wyprawy', 'stop.exp.why': 'wróciła wyprawa',

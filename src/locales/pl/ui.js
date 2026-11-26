@@ -7,6 +7,7 @@ export default {
   'fmt.month.0': 'STY', 'fmt.month.1': 'LUT', 'fmt.month.2': 'MAR', 'fmt.month.3': 'KWI', 'fmt.month.4': 'MAJ', 'fmt.month.5': 'CZE',
   'fmt.month.6': 'LIP', 'fmt.month.7': 'SIE', 'fmt.month.8': 'WRZ', 'fmt.month.9': 'PAŹ', 'fmt.month.10': 'LIS', 'fmt.month.11': 'GRU',
 
+  'ui.tabs': 'Zakładki',
   'top.day': 'DZIEŃ {d}/{max}',
   'top.dayFree': 'DZIEŃ {d}',
   'top.season': 'PORA ROKU: {n}',

@@ -33,6 +33,14 @@ describe('tłumaczenia', () => {
     expect(dateOf(32)).toBe('1 FEB 2150')
     expect(repLines({ repDays: 1, report: [] })[0].text).toBe('A quiet day in the colony.')
   })
+  it('komunikat o zatrzymaniu przewijania w obu językach', () => {
+    expect(t('stop.halted', { n: 1, why: 'wróciła wyprawa' })).toBe('Przewijanie zatrzymane po 1 dniu – wróciła wyprawa.')
+    expect(t('stop.halted', { n: 3, why: 'x' })).toBe('Przewijanie zatrzymane po 3 dniach – x.')
+    i18n.lang = 'en'
+    expect(t('stop.halted', { n: 1, why: 'an expedition returned' })).toBe('Fast-forward stopped after 1 day – an expedition returned.')
+    expect(t('stop.halted', { n: 3, why: 'x' })).toBe('Fast-forward stopped after 3 days – x.')
+    expect(t('camp.needTech')).toBe('Requires a technology.')
+  })
   it('polska odmiana liczebników', () => {
     expect([1, 2, 5, 12, 22, 25].map(n => plForm(n, 'dzień', 'dni', 'dni'))).toEqual(['dzień', 'dni', 'dni', 'dni', 'dni', 'dni'])
     expect([1, 2, 5, 13, 22].map(n => plForm(n, 'osoba', 'osoby', 'osób'))).toEqual(['osoba', 'osoby', 'osób', 'osób', 'osoby'])

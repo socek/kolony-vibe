@@ -46,7 +46,7 @@ watch(() => ui.turnsDone, async () => {
     <ResourceTiles />
     <!-- zakładki: na szerokim ekranie menu boczne po lewej, na telefonie rząd przycisków nad treścią -->
     <div class="main">
-      <nav class="tabs" aria-label="Zakładki">
+      <nav class="tabs" :aria-label="t('ui.tabs')">
         <button v-for="[k, l] in TABS" :key="k" :class="{ on: ui.tab === k, alldone: k === 'nauka' && allDone }" :title="counts[k] ? t('tab.count.' + k, { n: counts[k] }) : k === 'nauka' && allDone ? t('tab.allDone') : null" @click="setTab(k)">{{ l }}<span v-if="counts[k]" class="tcount" aria-hidden="true">{{ counts[k] }}</span></button>
       </nav>
       <div ref="panel" class="panel"><component :is="PANELS[ui.tab]" /></div>

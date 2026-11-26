@@ -18,7 +18,7 @@ export default {
   'ord.few': 'Za mało: masz {n} {u}.', 'ord.done': 'Zlecenie wykonane ({n}). Nagroda: {r}.',
   'ord.doneTech': '★ LUJ: zlecenie wykonane – odkryto {n}. Nagroda: {r}.', 'ord.fail': 'LUJ: minął termin zlecenia „{n}”. Kara: {p}.',
   'ord.new': '★ LUJ: nowa oferta zlecenia – {n}.', 'ord.newTip': 'Szczegóły w zakładce IMPERIUM.', 'ord.prefix': '★ LUJ: ',
-  'camp.running': 'Kampania już trwa.',
+  'camp.running': 'Kampania już trwa.', 'camp.needTech': 'Wymaga technologii.',
   'camp.got': '★ Kampania „{c}” przyniosła efekt: przybyło {n} kolonistów.', 'camp.noRoom': 'Dla {n} zabrakło miejsca – zrezygnowali.',
   'camp.none': 'Kampania „{c}” zachęciła {n} osób, ale w kolonii nie ma wolnych miejsc – zrezygnowali.',
   'camp.end': 'Zakończyła się kampania „{c}” – przyciągnęła {n} kolonistów.',

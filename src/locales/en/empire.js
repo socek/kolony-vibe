@@ -18,7 +18,7 @@ export default {
   'ord.few': 'Not enough: you have {n} {u}.', 'ord.done': 'Order completed ({n}). Reward: {r}.',
   'ord.doneTech': '★ HUU: order completed – {n} discovered. Reward: {r}.', 'ord.fail': 'HUU: the deadline for the order “{n}” has passed. Penalty: {p}.',
   'ord.new': '★ HUU: new order offer – {n}.', 'ord.newTip': 'Details in the EMPIRE tab.', 'ord.prefix': '★ HUU: ',
-  'camp.running': 'The campaign is already running.',
+  'camp.running': 'The campaign is already running.', 'camp.needTech': 'Requires a technology.',
   'camp.got': '★ The “{c}” campaign paid off: {n} colonists arrived.', 'camp.noRoom': 'There was no room for {n} of them – they gave up.',
   'camp.none': 'The “{c}” campaign attracted {n} people, but there is no free room in the colony – they gave up.',
   'camp.end': 'The “{c}” campaign has ended – it attracted {n} colonists.',

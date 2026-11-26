@@ -195,7 +195,7 @@ export function advance(n) {
   const finish = () => {
     if (n > 1) {
       game.s.prev = p0
-      if (i < n && !game.s.over) game.s.report.push({ k: 'txt', t: 'Przewijanie zatrzymane po ' + i + ' ' + (i === 1 ? 'dniu' : 'dniach') + ' – ' + why.map(stopWhy).join(', ') + '.', c: 'stop', top: 1 })
+      if (i < n && !game.s.over) game.s.report.push({ k: 'txt', t: t('stop.halted', { n: i, why: why.map(stopWhy).join(', ') }), c: 'stop', top: 1 })
     }
     beep(660, 0.06)
     setTimeout(() => {

@@ -49,6 +49,7 @@ export default {
   'rep.dayPrefix': 'Day {d}: ', 'rep.calmDay': 'A quiet day in the colony.', 'rep.calmDays': 'Quiet days in the colony.',
 
   // fast-forward stop reasons: n – name in settings, why – reason in the report
+  'stop.halted': p => 'Fast-forward stopped after ' + p.n + ' ' + enForm(p.n, 'day', 'days') + ' – ' + p.why + '.',
   'stop.build.n': 'Construction completed', 'stop.build.why': 'construction completed',
   'stop.research.n': 'Research completed', 'stop.research.why': 'research completed',
   'stop.exp.n': 'Expedition returned', 'stop.exp.why': 'an expedition returned',
