@@ -40,7 +40,7 @@ export const c = computed(() => calc(game.s))
 const persist = () => save(game.s)
 
 // TECHNOLOGIE bez laboratorium są nieaktywne (także skrót klawiszowy)
-export function setTab(t) { if (t === 'nauka' && !(game.s && game.s.b.lab > 0)) return; ui.tab = t; beep(880, 0.03) }
+export function setTab(t) { if (t === 'nauka' && !(game.s && game.s.b.lab > 0)) return; if (t === 'statek' && !(game.s && game.s.dock)) return; ui.tab = t; beep(880, 0.03) }
 // from – ekran, z którego przyszliśmy (ZASADY, O GRZE i ZMIANY wracają tam, skąd je otwarto: ekran startowy albo menu)
 export function showScreen(name) { ui.from = ui.screen; ui.screen = name }
 export function closeScreen() { ui.screen = null; ui.from = null }
@@ -84,9 +84,11 @@ export function demolish(k) {
 }
 
 export const prices = k => marketPrices(game.s, k)
-// kupno i sprzedaż nie są natychmiastowe – trafiają na statek, który poleci w następnej turze
-export function sell(k) { if (shipAdd(game.s, k, -ui.qty)) { beep(740, 0.05); persist() } }
-export function buy(k) { if (shipAdd(game.s, k, ui.qty)) { beep(740, 0.05); persist() } }
+export function sell(k) { const s = game.s; s[k] -= ui.qty; s.cr += prices(k).sell * ui.qty; beep(740, 0.05); persist() }
+export function buy(k) { const s = game.s; s.cr -= prices(k).buy * ui.qty; s[k] += ui.qty; beep(740, 0.05); persist() }
+// statek handlowy: zlecenia wykonują się przy odlocie statku (początek następnej tury)
+export function shipSell(k) { if (shipAdd(game.s, k, -ui.qty)) { beep(740, 0.05); persist() } }
+export function shipBuy(k) { if (shipAdd(game.s, k, ui.qty)) { beep(740, 0.05); persist() } }
 export function cancelShip(k) { shipCancel(game.s, k); beep(440, 0.05); persist() }
 
 export function setRation(r) { game.s.ration = r; persist() }

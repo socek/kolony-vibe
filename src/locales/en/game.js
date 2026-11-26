@@ -49,6 +49,7 @@ export default {
     if (v.sf + v.sm >= 0.5) a.push('sold ' + [v.sf >= 0.5 && R(v.sf) + ' t of food', v.sm >= 0.5 && R(v.sm) + ' t of minerals'].filter(Boolean).join(' and '))
     if (v.bf + v.bm >= 0.5) a.push('brought ' + [v.bf >= 0.5 && R(v.bf) + ' t of food', v.bm >= 0.5 && R(v.bm) + ' t of minerals'].filter(Boolean).join(' and '))
     return (a.length ? 'The trade ship ' + a.join(', ') + ' (' + c + R(Math.abs(v.cr)) + ' cr).' : 'The trade ship came back empty.') + (R(v.cut) > 0 ? ' It left ' + R(v.cut) + ' t behind – not enough goods, credits or storage room.' : '') },
+  'rep.shipIn': ({ v, d }) => (v._l ? 'A trade ship arrived' : 'A shuttle arrived') + (d > 1 ? ' (' + d + ' times)' : '') + ' – a ' + v._h + ' t hold.', 'rep.shipIn.tip': 'Trade in the SHIP tab until the end of the day.',
   'rep.nores': (p, t) => 'The labs have no project' + dd(p.d, t) + '.', 'rep.nores.tip': 'Choose a technology in the TECHNOLOGIES tab.',
   'rep.dayPrefix': 'Day {d}: ', 'rep.calmDay': 'A quiet day in the colony.', 'rep.calmDays': 'Quiet days in the colony.',
 
@@ -57,6 +58,7 @@ export default {
   'stop.build.n': 'Construction completed', 'stop.build.why': 'construction completed',
   'stop.research.n': 'Research completed', 'stop.research.why': 'research completed',
   'stop.exp.n': 'Expedition returned', 'stop.exp.why': 'an expedition returned',
+  'stop.ship.n': 'Trade ship arrival', 'stop.ship.why': 'a trade ship arrived',
   'stop.camp.n': 'Colonists arriving from an advertising campaign', 'stop.camp.why': 'colonists arrived from a campaign',
   'stop.order.n': 'New HUU order offer', 'stop.order.why': 'new HUU order offer',
   'stop.orderFail.n': 'HUU order deadline passed', 'stop.orderFail.why': 'an order deadline passed',

@@ -41,7 +41,7 @@ test('ekran startowy i nowa gra', async ({ page }) => {
   await page.getByRole('button', { name: 'ROZPOCZNIJ' }).click()
   await expect(page.getByText('ZLECENIODAWCA')).toBeVisible()
   await page.getByRole('button', { name: 'DO DZIEŁA!' }).click()
-  await expect(page.locator('.tabs button')).toHaveCount(10)
+  await expect(page.locator('.tabs button')).toHaveCount(11)
   await expect(page.getByText('CEL: 1000 OSÓB')).toBeVisible()
   await expect(page.getByText('1 STY 2150 · DZIEŃ 1/365')).toBeVisible()
 })

@@ -49,6 +49,7 @@ export default {
     if (v.sf + v.sm >= 0.5) a.push('sprzedał ' + [v.sf >= 0.5 && R(v.sf) + ' t żywności', v.sm >= 0.5 && R(v.sm) + ' t minerałów'].filter(Boolean).join(' i '))
     if (v.bf + v.bm >= 0.5) a.push('przywiózł ' + [v.bf >= 0.5 && R(v.bf) + ' t żywności', v.bm >= 0.5 && R(v.bm) + ' t minerałów'].filter(Boolean).join(' i '))
     return (a.length ? 'Statek handlowy ' + a.join(', ') + ' (' + c + R(Math.abs(v.cr)) + ' kr).' : 'Statek handlowy wrócił pusty.') + (R(v.cut) > 0 ? ' Nie zabrał ' + R(v.cut) + ' t – zabrakło towaru, kredytów albo miejsca w magazynach.' : '') },
+  'rep.shipIn': ({ v, d }) => (v._l ? 'Przyleciał statek handlowy' : 'Przyleciał wahadłowiec') + (d > 1 ? ' (' + d + ' razy)' : '') + ' – ładownia ' + v._h + ' t.', 'rep.shipIn.tip': 'Handluj w zakładce STATEK do końca dnia.',
   'rep.nores': (p, t) => 'Laboratoria nie mają projektu' + dd(p.d, t) + '.', 'rep.nores.tip': 'Wybierz technologię w zakładce TECHNOLOGIE.',
   'rep.dayPrefix': 'Dzień {d}: ', 'rep.calmDay': 'Spokojny dzień w kolonii.', 'rep.calmDays': 'Spokojne dni w kolonii.',
   // powody zatrzymania przewijania i podpowiedzi samouczka
@@ -56,6 +57,7 @@ export default {
   'stop.build.n': 'Ukończenie budowy', 'stop.build.why': 'ukończono budowę',
   'stop.research.n': 'Ukończenie badań', 'stop.research.why': 'ukończono badania',
   'stop.exp.n': 'Powrót wyprawy', 'stop.exp.why': 'wróciła wyprawa',
+  'stop.ship.n': 'Przylot statku handlowego', 'stop.ship.why': 'przyleciał statek handlowy',
   'stop.camp.n': 'Przybycie kolonistów z kampanii reklamowej', 'stop.camp.why': 'przybyli koloniści z kampanii',
   'stop.order.n': 'Nowa oferta zlecenia LUJ', 'stop.order.why': 'nowa oferta zlecenia LUJ',
   'stop.orderFail.n': 'Minął termin zlecenia LUJ', 'stop.orderFail.why': 'minął termin zlecenia',

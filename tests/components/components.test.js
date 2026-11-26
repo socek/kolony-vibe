@@ -12,6 +12,7 @@ import ResourceTiles from '../../src/components/ResourceTiles.vue'
 import BuildTab from '../../src/components/tabs/BuildTab.vue'
 import WorkTab from '../../src/components/tabs/WorkTab.vue'
 import PowerTab from '../../src/components/tabs/PowerTab.vue'
+import ShipTab from '../../src/components/tabs/ShipTab.vue'
 import MarketTab from '../../src/components/tabs/MarketTab.vue'
 import ExpeditionsTab from '../../src/components/tabs/ExpeditionsTab.vue'
 import PolicyTab from '../../src/components/tabs/PolicyTab.vue'
@@ -227,15 +228,33 @@ describe('rynek', () => {
     const kup = card(w, 'Żywność').findAll('button').find(b => b.text().startsWith('KUP'))
     expect(kup.attributes('disabled')).toBeDefined()
   })
-  it('kupno i sprzedaż trafiają na statek, a ta sama ilość w obie strony go odwołuje', async () => {
+  it('rynek Imperium handluje od razu', async () => {
     game.s.food = 100; game.s.cr = 1000; ui.qty = 50
-    const w = mount(MarketTab), btn = p => card(w, 'Żywność').findAll('button').find(b => b.text().startsWith(p))
+    const w = mount(MarketTab)
+    await card(w, 'Żywność').findAll('button').find(b => b.text().startsWith('SPRZEDAJ')).trigger('click')
+    expect(game.s.food).toBe(50)
+    expect(game.s.cr).toBeGreaterThan(1000)
+  })
+  it('statek: kupno i sprzedaż czekają na odlot, a ta sama ilość w obie strony się znosi', async () => {
+    game.s.food = 100; game.s.cr = 1000; game.s.dock = true; ui.qty = 50
+    const w = mount(ShipTab), btn = p => card(w, 'Żywność').findAll('button').find(b => b.text().startsWith(p))
     await btn('SPRZEDAJ').trigger('click')
     expect([game.s.food, game.s.cr]).toEqual([100, 1000])
     expect(w.find('[data-ship="food"]').text()).toContain('na statek: sprzedaż 50 t')
     await btn('KUP').trigger('click')
     expect(w.find('[data-ship="food"]').exists()).toBe(false)
     expect(game.s.ship).toEqual({})
+  })
+  it('przycisk STATEK jest aktywny tylko, gdy statek stoi w dokach', async () => {
+    const w = mount(App)
+    const b = () => w.findAll('.tabs button').find(x => x.text() === 'STATEK')
+    expect(b().attributes('disabled')).toBeDefined()
+    expect(b().attributes('title')).toMatch(/Następny statek handlowy/)
+    game.s.dock = true; await nextTick()
+    expect(b().attributes('disabled')).toBeUndefined()
+    await b().trigger('click'); expect(ui.tab).toBe('statek')
+    game.s.dock = false; await nextTick()
+    expect(ui.tab).toBe('raport')
   })
 })
 

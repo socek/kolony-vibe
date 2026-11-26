@@ -9,7 +9,7 @@ import { repLines } from '../../src/game/report.js'
 import { fixRandom } from './helpers.js'
 
 afterEach(() => vi.restoreAllMocks())
-const st = (lvl = 3) => { const s = newState(); s.food = 100; s.min = 100; s.cr = 1000; s.b.port = lvl; return s }
+const st = (lvl = 3) => { const s = newState(); s.food = 100; s.min = 100; s.cr = 1000; s.b.port = lvl; s.dock = true; return s }
 
 describe('statek handlowy', () => {
   it('kupno i sprzedaż nie zmieniają stanu od razu', () => {
@@ -37,13 +37,15 @@ describe('statek handlowy', () => {
     s.cr = 1e6
     expect(shipCan(s, 'min', 1000)).toBe('room')
   })
-  it('następna tura wykonuje zlecenie po cenach z dnia złożenia i wpisuje je do raportu', () => {
+  it('odlot w następnej turze wykonuje zlecenie po cenach z dnia złożenia i wpisuje je do raportu', () => {
     fixRandom(0.99)
     const s = st(), p = marketPrices(s, 'min').sell
     shipAdd(s, 'min', -50)
     const cr = s.cr, min = s.min
     endTurn(s)
     expect(s.ship).toBeUndefined()
+    expect(s.dock).toBe(false)
+    expect(shipCan(s, 'min', -10)).toBe('away')
     expect(s.min).toBeLessThan(min - 40) // minus produkcja kopalni z tego dnia
     expect(s.cr - cr).toBeGreaterThan(50 * p - 100)
     expect(repLines(s).map(l => l.text).join(' ')).toContain('Statek handlowy sprzedał 50 t minerałów')
@@ -98,5 +100,17 @@ describe('statek handlowy', () => {
     const b = newState('sill')
     expect(slotsInfo(b).free('port')).toBe(false)
     expect(buildBlock(a, 'port')).toBe('')
+  })
+  it('im większa stacja, tym częściej przylatuje statek; w dniu przylotu wysiadają pasażerowie', () => {
+    fixRandom(0.99)
+    const every = l => { const s = st(l); s.dock = false; delete s.shipIn; let n = 0; while (!s.dock && n < 50) { endTurn(s); n++ } return n }
+    expect([0, 1, 2, 3].map(every)).toEqual(SHIPS.map(x => x.every))
+    expect(SHIPS.map(x => x.every)).toEqual([10, 6, 4, 2])
+    const s = st(2); s.dock = false; s.shipIn = 1; s.mor = 80
+    const pop = s.pop
+    endTurn(s)
+    expect(s.dock).toBe(true)
+    expect(s.pop).toBeGreaterThan(pop)
+    expect(repLines(s).map(l => l.text).join(' ')).toContain('Przyleciał statek handlowy')
   })
 })

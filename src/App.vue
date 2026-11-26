@@ -5,14 +5,18 @@ import { t } from './i18n.js'
 watchEffect(syncMusic)
 import { TABS } from './game/constants.js'
 import { techTabState } from './game/research.js'
+import { shipIn } from './game/market.js'
 // liczniki na przyciskach zakładek: budynki w budowie, trwające wyprawy, zlecenia LUJ (oferty i przyjęte)
 // przycisk TECHNOLOGIE: nieaktywny bez laboratorium, zielony – wszystko zbadane, czerwony – brak naukowców, żółty – brak projektu
 const techTab = computed(() => techTabState(game.s, c.value))
 const TECH_CLS = { done: 'alldone', nosci: 'tneg', idle: 'twarn' }
-const tabCls = k => ({ on: ui.tab === k, [TECH_CLS[techTab.value]]: k === 'nauka' && !!TECH_CLS[techTab.value] })
+const tabCls = k => [{ on: ui.tab === k }, k === 'nauka' && TECH_CLS[techTab.value], k === 'statek' && game.s.dock && 'alldone']
+// przycisk STATEK: aktywny tylko, gdy statek handlowy stoi w dokach; odleciał, gdy zakładka była otwarta – wracamy do raportu
+const tabOff = k => (k === 'nauka' && techTab.value === 'nolab') || (k === 'statek' && !game.s.dock)
+watch(() => game.s && game.s.dock, v => { if (!v && ui.tab === 'statek') ui.tab = 'raport' })
 // rozebrano ostatnie laboratorium, gdy była otwarta zakładka TECHNOLOGIE – wracamy do raportu
 watch(techTab, v => { if (v === 'nolab' && ui.tab === 'nauka') ui.tab = 'raport' })
-const tabTitle = k => counts.value[k] ? t('tab.count.' + k, { n: counts.value[k] }) : k === 'nauka' && techTab.value ? t('tab.tech.' + techTab.value) : null
+const tabTitle = k => counts.value[k] ? t('tab.count.' + k, { n: counts.value[k] }) : k === 'nauka' && techTab.value ? t('tab.tech.' + techTab.value) : k === 'statek' ? (game.s.dock ? t('tab.ship.dock') : t('tab.ship.away', { d: shipIn(game.s) })) : null
 const counts = computed(() => ({ budowa: game.s.q.length, wyprawy: (game.s.exp || []).length, rynek: game.s.ord ? game.s.ord.offers.length + game.s.ord.active.length : 0 }))
 import TopStatus from './components/TopStatus.vue'
 import ResourceTiles from './components/ResourceTiles.vue'
@@ -24,13 +28,14 @@ import BuildTab from './components/tabs/BuildTab.vue'
 import WorkTab from './components/tabs/WorkTab.vue'
 import PowerTab from './components/tabs/PowerTab.vue'
 import MarketTab from './components/tabs/MarketTab.vue'
+import ShipTab from './components/tabs/ShipTab.vue'
 import PolicyTab from './components/tabs/PolicyTab.vue'
 import ResearchTab from './components/tabs/ResearchTab.vue'
 import ExpeditionsTab from './components/tabs/ExpeditionsTab.vue'
 import StatsTab from './components/tabs/StatsTab.vue'
 import MapTab from './components/tabs/MapTab.vue'
 
-const PANELS = { raport: ReportTab, budowa: BuildTab, praca: WorkTab, prad: PowerTab, wyprawy: ExpeditionsTab, rynek: MarketTab, polityka: PolicyTab, nauka: ResearchTab, statystyki: StatsTab, kolonia: MapTab }
+const PANELS = { raport: ReportTab, budowa: BuildTab, praca: WorkTab, prad: PowerTab, wyprawy: ExpeditionsTab, rynek: MarketTab, statek: ShipTab, polityka: PolicyTab, nauka: ResearchTab, statystyki: StatsTab, kolonia: MapTab }
 import ConsentBar from './components/ConsentBar.vue'
 
 // po rozegraniu dni przewiń tak, żeby początek raportu był na górze ekranu
@@ -52,7 +57,7 @@ watch(() => ui.turnsDone, async () => {
     <!-- zakładki: na szerokim ekranie menu boczne po lewej, na telefonie rząd przycisków nad treścią -->
     <div class="main">
       <nav class="tabs" :aria-label="t('ui.tabs')">
-        <button v-for="[k, l] in TABS" :key="k" :class="tabCls(k)" :disabled="k === 'nauka' && techTab === 'nolab'" :title="tabTitle(k)" @click="setTab(k)">{{ l }}<span v-if="counts[k]" class="tcount" aria-hidden="true">{{ counts[k] }}</span></button>
+        <button v-for="[k, l] in TABS" :key="k" :class="tabCls(k)" :disabled="tabOff(k)" :title="tabTitle(k)" @click="setTab(k)">{{ l }}<span v-if="counts[k]" class="tcount" aria-hidden="true">{{ counts[k] }}</span></button>
       </nav>
       <div ref="panel" class="panel"><component :is="PANELS[ui.tab]" /></div>
     </div>

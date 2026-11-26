@@ -8,6 +8,7 @@ export const STOPS = [
   { k: 'research', def: true },
   { k: 'exp', def: true },
   { k: 'camp', def: true },
+  { k: 'ship', def: true },
   { k: 'order', def: true },
   { k: 'orderFail', def: true },
   { k: 'broke', def: false },

@@ -93,7 +93,7 @@ export const INFRA = ['battery', 'fridge', 'store', 'house', 'shield', 'platform
 export const JOBS = ['build', 'repair', 'farm', 'farm2', 'synth', 'power', 'power2', 'mine', 'mine2', 'school', 'hosp', 'rec', 'lab', 'port', 'gun', 'hunt', 'kelp', 'geo', 'icefac', 'fence', 'pen', 'gallery']
 // domyślna kolejność zadań (wyżej = pierwsze dostaje ludzi); gracz zmienia ją w zakładce PRACOWNICY
 export const JOB_ORDER = ['repair', 'farm', 'farm2', 'synth', 'kelp', 'hunt', 'power', 'power2', 'geo', 'build', 'mine', 'mine2', 'icefac', 'lab', 'hosp', 'school', 'rec', 'port', 'gun', 'fence', 'pen', 'gallery']
-export const TABS = [['raport'], ['budowa'], ['praca'], ['prad'], ['wyprawy'], ['rynek'], ['polityka'], ['nauka'], ['statystyki'], ['kolonia']]
+export const TABS = [['raport'], ['budowa'], ['praca'], ['prad'], ['wyprawy'], ['rynek'], ['polityka'], ['nauka'], ['statystyki'], ['kolonia'], ['statek']]
 export const RATIONS = [[0.75], [1], [1.25]]
 export const MDAYS = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31]
 

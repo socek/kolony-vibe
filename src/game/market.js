@@ -1,15 +1,17 @@
 import { RES, capOf, marketPrices } from './constants.js'
 
-// Handel z Imperium idzie statkiem: zlecenia zbierają się w s.ship ({ surowiec: tony netto, + kupno, − sprzedaż })
-// i wykonują się na początku następnej tury po cenach z tego dnia. Kupno i sprzedaż tej samej ilości się znoszą –
-// saldo 0 oznacza, że statek nie leci.
-// Poziom stacji handlowej (0 – brak stacji) wyznacza wielkość statku: ładownię (t) i miejsca dla kolonistów.
-// pax – zwykli imigranci na statku [od, do] (przy morale powyżej 55), seats – maks. liczba pasażerów razem z kampaniami
+// Statek handlowy (zakładka STATEK) – osobny handel obok rynku Imperium. Statek przylatuje co kilka dni (s.shipIn – dni do
+// przylotu) i stoi w dokach przez jeden dzień (s.dock). Zlecenia zbierają się w s.ship ({ surowiec: tony netto, + kupno,
+// − sprzedaż }) i wykonują się przy odlocie, na początku następnej tury, po cenach z tego dnia. Kupno i sprzedaż tej
+// samej ilości się znoszą – saldo 0 oznacza brak transakcji.
+// Poziom stacji handlowej (0 – brak stacji, przylatuje wahadłowiec) wyznacza wielkość statku: ładownię (t), miejsca dla
+// kolonistów i co ile dni przylatuje (every). pax – zwykli imigranci na statku [od, do] (przy morale powyżej 55),
+// seats – maks. liczba pasażerów razem z chętnymi z kampanii
 export const SHIPS = [
-  { hold: 50, pax: [0, 0], seats: 0 },
-  { hold: 200, pax: [1.5, 5], seats: 8 },
-  { hold: 500, pax: [3, 8], seats: 16 },
-  { hold: 1500, pax: [5, 12], seats: 30 }
+  { hold: 50, pax: [0, 0], seats: 0, every: 10 },
+  { hold: 200, pax: [1.5, 5], seats: 8, every: 6 },
+  { hold: 500, pax: [3, 8], seats: 16, every: 4 },
+  { hold: 1500, pax: [5, 12], seats: 30, every: 2 }
 ]
 export const stationLvl = s => Math.min(SHIPS.length - 1, (s.b && s.b.port) || 0)
 export const shipOf = s => SHIPS[stationLvl(s)]
@@ -26,6 +28,7 @@ export function shipCredits(s, ship = s.ship || {}) {
 
 // Czy można dopisać d ton (+ kupno, − sprzedaż); zwraca powód odmowy albo null
 export function shipCan(s, k, d) {
+  if (!s.dock) return 'away'
   const n = shipNet(s, k) + d
   if (Math.abs(n) > Math.abs(shipNet(s, k)) && shipLoad(s, { ...s.ship, [k]: n }) > shipOf(s).hold) return 'hold'
   if (n < 0 && -n > s[k]) return 'stock'
@@ -66,10 +69,31 @@ export function shipPax(s, room) {
   const base = s.mor > 55 ? sh.pax[0] + Math.random() * (sh.pax[1] - sh.pax[0]) : 0
   const camp = (s.camp || []).reduce((a, x) => a + (x.boost || 0), 0)
   const want = Math.min(sh.seats, base + camp), a = Math.max(0, Math.min(want, room))
-  if (want < 0.5) return null
+  if (want < 0.5) { for (const x of s.camp || []) x.boost = 0; return null }
   // kampanie dostają swoją część przybyłych (do podsumowania kampanii)
   const fromCamp = want > 0 ? a * camp / (base + camp) : 0
-  for (const x of s.camp || []) if (x.boost) x.got += fromCamp * x.boost / camp
+  for (const x of s.camp || []) { if (x.boost) x.got += fromCamp * x.boost / camp; x.boost = 0 }
   s.pop += a
   return { a, c: fromCamp, nr: want - a }
+}
+
+// dni do przylotu następnego statku (stare zapisy i świeżo zbudowana stacja – najwyżej tyle, co co ile przylatuje)
+export const shipIn = s => Math.min(s.shipIn ?? shipOf(s).every, shipOf(s).every)
+
+// Koniec dnia: odlicza dni do przylotu; gdy statek przylatuje, wysiadają pasażerowie (room – wolne miejsca w kolonii).
+// Zwraca { pax } w dniu przylotu albo null.
+export function tickShipArrival(s, room) {
+  if (s.dock) return null
+  s.shipIn = shipIn(s) - 1
+  if (s.shipIn > 0) return null
+  s.dock = true; delete s.shipIn
+  return { pax: shipPax(s, room) }
+}
+
+// Początek dnia: statek, który stał w dokach, wykonuje zlecenia i odlatuje
+export function shipDepart(s) {
+  if (!s.dock && !shipOn(s)) return null
+  const v = runShip(s)
+  if (s.dock) { s.dock = false; s.shipIn = shipOf(s).every }
+  return v
 }

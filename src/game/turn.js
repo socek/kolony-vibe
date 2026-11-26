@@ -14,7 +14,7 @@ import { lawFx } from './laws.js'
 import { CHOICES, CHOICE_KEYS, resolveChoice } from './choices.js'
 import { record } from './history.js'
 import { tickOrders } from './orders.js'
-import { runShip, shipPax } from './market.js'
+import { shipDepart, tickShipArrival, shipOf } from './market.js'
 import { syncCond, tickWear } from './wear.js'
 import { trackStats, bumpStat } from './badges.js'
 
@@ -38,9 +38,9 @@ export function endTurn(s, acc, auto = {}) {
   if (s.over) return ['over']
   // gra czeka na decyzję gracza – dzień się nie rozgrywa
   if (s.pending) return ['choice']
-  // statek handlowy z poprzedniego dnia – przed obliczeniami, żeby kupiona żywność chroniła już przed głodem
+  // statek handlowy z poprzedniego dnia odlatuje – przed obliczeniami, żeby kupiona żywność chroniła już przed głodem
   syncCond(s)
-  const prev = snapshot(s), ship = runShip(s)
+  const prev = snapshot(s), ship = shipDepart(s)
   const c = calc(s), r = [], stops = new Set(), was = s.was || {}, now = {}
   // edge: powód tylko w dniu, w którym problem się zaczyna
   const edge = (k, cond) => { now[k] = !!cond; if (cond && !was[k]) stops.add(k) }
@@ -102,7 +102,6 @@ export function endTurn(s, acc, auto = {}) {
     s.pop += g
     if (g > 0) add('born', { a: g })
   }
-  { const px = shipPax(s, Math.max(0, c.cap - s.pop)); if (px) add('imm', px) }
   edge('emig', s.mor < 25)
   if (s.mor < 25) {
     const em = s.pop * 0.01
@@ -121,6 +120,7 @@ export function endTurn(s, acc, auto = {}) {
   if (c.sciMissing > 0.5) add('nosci', { _n: Math.ceil(c.sciMissing) })
   // inżynierowie nie są wymagani, ale bez nich budowy, naprawy, kopalnie i elektrownie tracą premię
   { const n = specDeficit(s, c).by.eng; if (n > 0) add('noeng', { _n: n }) }
+  { const a = tickShipArrival(s, Math.max(0, c.cap - s.pop)); if (a) { add('shipIn', { _h: shipOf(s).hold, _l: s.b.port || 0 }); if (a.pax) add('imm', a.pax); stops.add('ship') } }
   if (tickExpeditions(s, note)) stops.add('exp')
   if (tickCampaigns(s, note)) stops.add('camp')
   for (const r of tickOrders(s, note)) stops.add(r)
