@@ -221,6 +221,16 @@ describe('praca', () => {
   })
 })
 
+describe('kafelek badań', () => {
+  it('pokazuje badaną technologię i za ile będzie gotowa, a bez projektu – ostrzeżenie', async () => {
+    game.s.b.lab = 1; game.s.spec.sci = 8; game.s.rs = 'hydro'; game.s.rp = { hydro: 0 }
+    const w = mount(ResourceTiles), tile = () => w.findAll('.tile').find(x => x.text().includes('Badania'))
+    expect(tile().find('.tnote').text()).toMatch(/^Aeroponika · za \d+ dn/)
+    game.s.rs = null; await nextTick()
+    expect(tile().find('.tnote').text()).toBe('brak projektu')
+  })
+})
+
 describe('rynek', () => {
   it('kupno jest zablokowane, gdy brak miejsca w chłodniach', () => {
     game.s.food = 390

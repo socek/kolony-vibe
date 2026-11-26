@@ -17,7 +17,7 @@ export default {
   'top.left': p => 'ZOSTAŁO ' + p.n + ' ' + plForm(p.n, 'DZIEŃ', 'DNI', 'DNI'),
 
   'tile.pop': 'Koloniści', 'tile.mor': 'Morale', 'tile.food': 'Żywność', 'tile.energy': 'Energia', 'tile.min': 'Minerały',
-  'tile.cr': 'Kredyty', 'tile.res': 'Badania', 'tile.work': 'Pracownicy',
+  'tile.cr': 'Kredyty', 'tile.res': 'Badania', 'tile.resNow': p => p.n + (p.d ? ' · za ' + p.d : ' · stoi'), 'tile.resNone': 'brak projektu', 'tile.work': 'Pracownicy',
   'tile.depNone': 'złoża: brak',
   'tile.dep': p => 'złoża: ' + p.t + ' t' + (p.days != null ? ' · ' + p.days : ''),
   'tile.enDays': 'baterie: starczy na {days}',

@@ -25,6 +25,10 @@ const tiles = computed(() => {
   const enBal = cc.enProd - cc.enNeed, enDays = enBal < 0 && s.energy > 0 ? Math.floor(s.energy / -enBal) : null
   const enNote = enDays !== null ? { text: t('tile.enDays', { days: daysTxt(enDays) }), cls: cc.f < 1 ? 'neg' : 'warn' } : null
   const resPerDay = s.rs && cc.resProd > 0 ? '+' + num(cc.resProd / TECH[s.rs].c * 100) + '%' : ''
+  // aktualnie badana technologia (i za ile dni będzie gotowa); bez projektu – ostrzeżenie, gdy są laboratoria
+  const resLeft = s.rs ? TECH[s.rs].c - ((s.rp || {})[s.rs] || 0) : 0
+  const resNote = s.rs ? { text: t('tile.resNow', { n: TECH[s.rs].n, d: cc.resProd > 0 ? daysTxt(Math.max(1, Math.ceil(resLeft / cc.resProd))) : null }), cls: cc.resProd > 0 ? '' : 'warn' }
+    : s.b.lab > 0 && nextTech(s) ? { text: t('tile.resNone'), cls: 'warn' } : null
   return [
     { icon: 'pop', label: t('tile.pop'), v: fmt(s.pop), of: '/' + cc.cap, cur: s.pop, prev: p.pop, neg: false, bar: [s.pop, cc.cap, s.pop > cc.cap ? 'neg' : fill(s.pop, cc.cap)] },
     { icon: 'mor', label: t('tile.mor'), v: Math.round(s.mor) + '%', cur: s.mor, prev: p.mor, neg: s.mor < 30, bar: [s.mor, 100, s.mor < 30 ? 'neg' : s.mor < 45 ? 'warn' : ''] },
@@ -32,7 +36,7 @@ const tiles = computed(() => {
     { icon: 'energy', label: t('tile.energy'), v: fmt(s.energy), of: '/' + cc.enCap + ' kWh', cur: enBal, prev: 0, neg: cc.f < 1, bar: [s.energy, cc.enCap, cc.f < 1 ? 'neg' : fill(s.energy, cc.enCap)], note: enNote },
     { icon: 'min', label: t('tile.min'), v: fmt(s.min), of: '/' + cc.minCap + ' t', cur: s.min, prev: p.min, neg: false, bar: [s.min, cc.minCap, fill(s.min, cc.minCap)], note: depNote },
     { icon: 'cr', label: t('tile.cr'), v: fmt(s.cr), cur: s.cr, prev: p.cr, neg: s.cr < 0, bar: s.cr < 0 ? [-s.cr, 500, 'neg'] : null },
-    { icon: 'res', label: t('tile.res'), v: s.rs ? Math.floor(techPct(s, s.rs)) + '%' : '—', extra: resPerDay, neg: !s.rs && s.b.lab > 0 && !!nextTech(s), bar: s.rs ? [techPct(s, s.rs), 100, ''] : null },
+    { icon: 'res', label: t('tile.res'), v: s.rs ? Math.floor(techPct(s, s.rs)) + '%' : '—', extra: resPerDay, neg: !s.rs && s.b.lab > 0 && !!nextTech(s), bar: s.rs ? [techPct(s, s.rs), 100, ''] : null, note: resNote },
     { icon: 'work', label: t('tile.work'), v: fmt(cc.workforce), of: '/' + fmt(cc.needed), neg: cc.e < 1, bar: [cc.workforce, cc.needed, cc.e < 1 ? 'neg' : ''] }
   ]
 })
