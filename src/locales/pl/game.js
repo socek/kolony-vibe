@@ -32,6 +32,8 @@ export default {
   'rep.trained': ({ v, d }, t) => 'Szkoły wykształciły ' + ws(d) + v.a + ' ' + (v.a === 1 ? 'specjalistę' : 'specjalistów') + ' (ostatnio: ' + t('spec.' + v._k + '.n').toLowerCase() + ').',
   'rep.nosci': ({ v, d }, t) => 'Brakuje naukowców' + dd(d, t) + ' (brakuje ' + v._n + ').',
   'rep.nosci.tip': 'Laboratoria i szpitale obsadzają tylko oni. Szkoły kształcą ich według celu (zakładka PRACOWNICY) – zbuduj szkołę albo podnieś cel naukowców.',
+  'rep.noeng': ({ v, d }, t) => 'Brakuje inżynierów' + dd(d, t) + ' (brakuje ' + v._n + ').',
+  'rep.noeng.tip': 'Budowy, naprawy, kopalnie, elektrownie i inne zakłady pracują z nimi o 50% wydajniej. Szkoły kształcą ich według celu (zakładka PRACOWNICY) – zbuduj szkołę albo obniż cel inżynierów.',
   'rep.broke': ({ v, d }, t) => (v.a === 1 ? 'Awaria budynku: ' + v._n : 'Awarie budynków: ' + v.a + ' (ostatnia: ' + v._n + ')') + dd(d, t) + '.',
   'rep.broke.tip': 'Zepsuty budynek nie pracuje, dopóki konserwatorzy go nie naprawią (zakładka PRACOWNICY).',
   'rep.tamed': ({ v, d }, t) => 'Zagrody oswoiły ' + ws(d) + v.a + ' ' + plForm(v.a, 'mruczka', 'mruczki', 'mruczków') + '.',

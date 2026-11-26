@@ -8,7 +8,7 @@ import { extract, tickExpeditions } from './expeditions.js'
 import { tickCampaigns } from './campaigns.js'
 import { nextResearch } from './research.js'
 import { scenarioOf } from './scenarios.js'
-import { trainPick } from './specialists.js'
+import { trainPick, specDeficit } from './specialists.js'
 import { lawFx } from './laws.js'
 
 import { CHOICES, CHOICE_KEYS, resolveChoice } from './choices.js'
@@ -114,6 +114,8 @@ export function endTurn(s, acc, auto = {}) {
   // gdy ludzi ubywa, specjalistów ubywa proporcjonalnie
   { const tot = specCount(s), max = s.pop * c.workRate; if (tot > max && tot > 0) for (const T in s.spec) s.spec[T] = Math.floor(s.spec[T] * max / tot) }
   if (c.sciMissing > 0.5) add('nosci', { _n: Math.ceil(c.sciMissing) })
+  // inżynierowie nie są wymagani, ale bez nich budowy, naprawy, kopalnie i elektrownie tracą premię
+  { const n = specDeficit(s, c).by.eng; if (n > 0) add('noeng', { _n: n }) }
   if (tickExpeditions(s, note)) stops.add('exp')
   if (tickCampaigns(s, note)) stops.add('camp')
   for (const r of tickOrders(s, note)) stops.add(r)

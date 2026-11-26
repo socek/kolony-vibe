@@ -10,7 +10,7 @@ export const REP = {
   waste: { c: 'warn' }, // dawny wpis (zapisy sprzed 0.4 mogą go jeszcze mieć w raporcie)
   hunger: { c: 'neg' }, hungerHold: { c: 'warn' }, stall: { c: 'warn' }, short: { c: 'warn' }, black: { c: 'neg' },
   crowd: { c: 'warn' }, born: { c: '' }, imm: { c: '' }, emig: { c: 'neg' }, debt: { c: 'neg' }, loss: { c: 'warn' },
-  nodep: { c: 'neg' }, trained: { c: 'pos' }, nosci: { c: 'warn' }, broke: { c: 'warn' }, tamed: { c: 'pos' }, ice: { c: 'pos' },
+  nodep: { c: 'neg' }, trained: { c: 'pos' }, nosci: { c: 'warn' }, noeng: { c: 'warn' }, broke: { c: 'warn' }, tamed: { c: 'pos' }, ice: { c: 'pos' },
   nores: { c: 'warn' }, synth: { c: '' }
 }
 for (const k in REP) {

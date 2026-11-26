@@ -12,6 +12,7 @@ export const versionLabel = (upper = false) => {
 // Lista zmian: treść w słownikach (log.v.<k> – nazwa wersji, log.items.<k> – punkty), d – data wydania (ISO) albo brak (w przygotowaniu).
 // Nowy punkt dopisuj w obu językach: src/locales/pl/changelog.js i src/locales/en/changelog.js.
 export const CHANGELOG = [
+  { k: '0.5' },
   { k: '0.4', d: '2026-11-21' },
   { k: '0.3', d: '2026-11-20' },
   { k: '0.2', d: '2026-11-19' },

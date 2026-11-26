@@ -32,6 +32,8 @@ export default {
   'rep.trained': ({ v, d }, t) => 'Schools trained ' + ws(d) + v.a + ' ' + enForm(v.a, 'specialist', 'specialists') + ' (latest: ' + t('spec.' + v._k + '.n').toLowerCase() + ').',
   'rep.nosci': ({ v, d }, t) => 'Scientists missing' + dd(d, t) + ' (' + v._n + ' short).',
   'rep.nosci.tip': 'Only they can staff labs and hospitals. Schools train them according to the target (WORKERS tab) – build a school or raise the scientist target.',
+  'rep.noeng': ({ v, d }, t) => 'Engineers missing' + dd(d, t) + ' (' + v._n + ' short).',
+  'rep.noeng.tip': 'Construction, repairs, mines, power plants and other works run 50% more efficiently with them. Schools train them according to the target (WORKERS tab) – build a school or lower the engineer target.',
   'rep.broke': ({ v, d }, t) => (v.a === 1 ? 'Building breakdown: ' + v._n : 'Building breakdowns: ' + v.a + ' (latest: ' + v._n + ')') + dd(d, t) + '.',
   'rep.broke.tip': 'A broken building does not work until the maintenance crews repair it (WORKERS tab).',
   'rep.tamed': ({ v, d }, t) => 'The pens tamed ' + ws(d) + v.a + ' ' + enForm(v.a, 'purrling', 'purrlings') + '.',

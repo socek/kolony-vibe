@@ -1,6 +1,10 @@
 // Lista zmian (ekran ZMIANY): log.v.<wersja> – nazwa wersji, log.items.<wersja> – punkty, od najnowszych
 export default {
   'log.wip': 'w przygotowaniu',
+  'log.v.0.5': '0.5',
+  'log.items.0.5': [
+    'Raport dnia ostrzega, gdy brakuje inżynierów do celu (budowy, naprawy, kopalnie i elektrownie tracą wtedy premię specjalistów).'
+  ],
   'log.v.0.4': '0.4',
   'log.items.0.4': [
     'Nowa zakładka ELEKTRYCZNOŚĆ: kolejność zasilania budynków (przeciąganie za ≡ albo ▲ ▼) i suwak, ile budynków danego typu dostaje prąd. Ogrzewanie i infrastruktura są zasilane zawsze jako pierwsze. Przy braku prądu stoją budynki z dołu listy – zamiast równego spadku produkcji wszędzie. Skrót klawiszowy 0 otwiera dziesiątą zakładkę.',
