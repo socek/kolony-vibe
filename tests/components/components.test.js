@@ -1,7 +1,7 @@
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest'
 import { mount } from '@vue/test-utils'
 import { nextTick } from 'vue'
-import { game, ui, decide } from '../../src/store.js'
+import { game, ui, decide, devAct } from '../../src/store.js'
 import { repLines } from '../../src/game/report.js'
 import { newState } from '../../src/game/state.js'
 import { calc } from '../../src/game/calc.js'
@@ -244,6 +244,13 @@ describe('rynek', () => {
     await btn('KUP').trigger('click')
     expect(w.find('[data-ship="food"]').exists()).toBe(false)
     expect(game.s.ship).toEqual({})
+  })
+  it('menu deweloperskie sprowadza statek handlowy do doków', () => {
+    devAct('ship')
+    expect(game.s.dock).toBe(true)
+    expect(ui.devMsg).toContain('Statek handlowy w dokach')
+    devAct('ship')
+    expect(ui.devMsg).toBe('Statek już stoi w dokach.')
   })
   it('przycisk STATEK jest aktywny tylko, gdy statek stoi w dokach', async () => {
     const w = mount(App)

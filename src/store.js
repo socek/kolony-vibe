@@ -10,7 +10,7 @@ import { dateOf } from './game/format.js'
 import { beep } from './game/audio.js'
 import { settings, stopWhy } from './game/stops.js'
 import { sendExpedition, addDeposit, nbTrade } from './game/expeditions.js'
-import { shipAdd, shipCancel } from './game/market.js'
+import { shipAdd, shipCancel, tickShipArrival } from './game/market.js'
 import { startCampaign } from './game/campaigns.js'
 import { accept, deliver, makeOffer, ensureOrders } from './game/orders.js'
 import { queueTech, unqueueTech, researchNow, nextResearch } from './game/research.js'
@@ -219,6 +219,10 @@ export function devAct(a) {
   else if (a === 'repairall') { syncCond(s); for (const k in s.cond) for (const x of s.cond[k]) { x.c = 100; x.broken = false } ui.devMsg = 'Wszystkie budynki naprawione.' }
   else if (a === 'order') { ensureOrders(s); makeOffer(s); ui.devMsg = 'Nowa oferta zlecenia LUJ (zakładka IMPERIUM).' }
   else if (a === 'dep') { addDeposit(s, 'Złoże deweloperskie', 1000); ui.devMsg = 'Dodano złoże 1000 t.' }
+  else if (a === 'ship') {
+    if (s.dock) ui.devMsg = 'Statek już stoi w dokach.'
+    else { s.shipIn = 1; const x = tickShipArrival(s, Math.max(0, calc(s).cap - s.pop)); ui.devMsg = 'Statek handlowy w dokach (zakładka STATEK)' + (x.pax && x.pax.a >= 0.5 ? ', wysiadło kolonistów: ' + Math.round(x.pax.a) : '') + '.' }
+  }
   else if (a === 'expback') { s.exp.forEach(x => x.left = 1); ui.devMsg = 'Wyprawy wrócą na koniec dnia.' }
   else if (a.startsWith('ch:')) { if (!s.pending) { s.pending = a.slice(3); ui.screen = 'choice'; persist(); return } ui.devMsg = 'Najpierw rozstrzygnij bieżącą decyzję.' }
   else if (a === 'revive') { s.over = null; ui.devMsg = 'Gra wznowiona.' }
