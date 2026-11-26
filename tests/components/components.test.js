@@ -235,15 +235,18 @@ describe('rynek', () => {
     expect(game.s.food).toBe(50)
     expect(game.s.cr).toBeGreaterThan(1000)
   })
-  it('statek: kupno i sprzedaż czekają na odlot, a ta sama ilość w obie strony się znosi', async () => {
-    game.s.food = 100; game.s.cr = 1000; game.s.dock = true; ui.qty = 50
+  it('statek: handel jest natychmiastowy, a pasażerów przyjmuje suwak', async () => {
+    game.s.food = 100; game.s.cr = 1000; game.s.dock = true; game.s.ship = {}; game.s.b.port = 1
+    game.s.dockPax = { n: 3, got: 0, camp: {} }; ui.qty = 50
+    const pop = game.s.pop
     const w = mount(ShipTab), btn = p => card(w, 'Żywność').findAll('button').find(b => b.text().startsWith(p))
     await btn('SPRZEDAJ').trigger('click')
-    expect([game.s.food, game.s.cr]).toEqual([100, 1000])
-    expect(w.find('[data-ship="food"]').text()).toContain('na statek: sprzedaż 50 t')
-    await btn('KUP').trigger('click')
-    expect(w.find('[data-ship="food"]').exists()).toBe(false)
-    expect(game.s.ship).toEqual({})
+    expect(game.s.food).toBe(50)
+    expect(w.find('[data-ship="food"]').text()).toContain('sprzedane na statek: 50 t')
+    expect(w.find('[data-pax]').text()).toContain('przyjęci 0/3')
+    await w.find('[data-pax] input').setValue(2)
+    expect(game.s.pop).toBe(pop + 2)
+    expect(w.find('[data-pax]').text()).toContain('przyjęci 2/3')
   })
   it('menu deweloperskie sprowadza statek handlowy do doków', () => {
     devAct('ship')

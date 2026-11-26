@@ -26,7 +26,7 @@ export default {
   'rep.crowd': (p, t) => 'Przeludnienie' + dd(p.d, t) + '.', 'rep.crowd.tip': 'Zbuduj moduły mieszkalne.',
   'rep.synth': ({ v, d }, t) => 'Syntezatory wytworzyły ' + ws(d) + R(v.a) + ' t żywności' + dd(d, t) + (R(v._m) > 0 ? ' – syntetyczne jedzenie obniża morale (−' + R(v._m) + ').' : '.'),
   'rep.born': ({ v, d }, t) => R(v.a) < 1 ? null : (R(v.a) === 1 ? 'Urodził się ' + ws(d) + '1 nowy kolonista.' : 'Urodziło się ' + ws(d) + R(v.a) + ' nowych kolonistów.'),
-  'rep.imm': ({ v, d }) => (R(v.a) < 1 ? '' : 'Statkiem handlowym ' + (R(v.a) === 1 ? 'przyleciał ' + ws(d) + '1 kolonista' : 'przyleciało ' + ws(d) + R(v.a) + ' ' + plForm(R(v.a), 'kolonista', 'kolonistów', 'kolonistów')) + (R(v.c) > 0 ? ' (' + R(v.c) + ' dzięki kampaniom reklamowym)' : '') + '.') + (R(v.nr) > 0 ? (R(v.a) < 1 ? '' : ' ') + 'Dla ' + R(v.nr) + ' pasażerów statku handlowego zabrakło miejsca – nie wysiedli.' : '') || null,
+  'rep.imm': ({ v, d }) => (R(v.a) < 1 ? '' : 'Ze statku handlowego przyjęto ' + ws(d) + R(v.a) + ' ' + plForm(R(v.a), 'kolonistę', 'kolonistów', 'kolonistów') + (R(v.c) > 0 ? ' (' + R(v.c) + ' dzięki kampaniom reklamowym)' : '') + '.') + (R(v.left) > 0 ? (R(v.a) < 1 ? '' : ' ') + R(v.left) + ' ' + plForm(R(v.left), 'chętny odleciał', 'chętnych odleciało', 'chętnych odleciało') + ' ze statkiem.' : '') || null,
   'rep.emig': ({ v, d }, t) => R(v.a) < 1 ? null : 'Niezadowoleni koloniści odlatują: ' + ws(d) + '−' + R(v.a) + dd(d, t) + '.',
   'rep.debt': (p, t) => 'Kolonia jest zadłużona' + dd(p.d, t) + '! Morale spada.',
   'rep.loss': ({ v, d }, t) => {
@@ -48,8 +48,8 @@ export default {
   'rep.ship': ({ v }, t) => { const a = [], c = v.cr >= 0 ? '+' : '−'
     if (v.sf + v.sm >= 0.5) a.push('sprzedał ' + [v.sf >= 0.5 && R(v.sf) + ' t żywności', v.sm >= 0.5 && R(v.sm) + ' t minerałów'].filter(Boolean).join(' i '))
     if (v.bf + v.bm >= 0.5) a.push('przywiózł ' + [v.bf >= 0.5 && R(v.bf) + ' t żywności', v.bm >= 0.5 && R(v.bm) + ' t minerałów'].filter(Boolean).join(' i '))
-    return (a.length ? 'Statek handlowy ' + a.join(', ') + ' (' + c + R(Math.abs(v.cr)) + ' kr).' : 'Statek handlowy wrócił pusty.') + (R(v.cut) > 0 ? ' Nie zabrał ' + R(v.cut) + ' t – zabrakło towaru, kredytów albo miejsca w magazynach.' : '') },
-  'rep.shipIn': ({ v, d }) => (v._l ? 'Przyleciał statek handlowy' : 'Przyleciał wahadłowiec') + (d > 1 ? ' (' + d + ' razy)' : '') + ' – ładownia ' + v._h + ' t.', 'rep.shipIn.tip': 'Handluj w zakładce STATEK do końca dnia.',
+    return (a.length ? 'Statek handlowy ' + a.join(', ') + ' (' + c + R(Math.abs(v.cr)) + ' kr).' : 'Statek handlowy wrócił pusty.') },
+  'rep.shipIn': ({ v, d }) => (v._l ? 'Przyleciał statek handlowy' : 'Przyleciał wahadłowiec') + (d > 1 ? ' (' + d + ' razy)' : '') + ' – ładownia ' + v._h + ' t' + (v._p ? ', na pokładzie ' + v._p + ' ' + plForm(v._p, 'chętny', 'chętnych', 'chętnych') + ' do osiedlenia się' : '') + '.', 'rep.shipIn.tip': 'Handluj i przyjmij kolonistów w zakładce STATEK do końca dnia.',
   'rep.nores': (p, t) => 'Laboratoria nie mają projektu' + dd(p.d, t) + '.', 'rep.nores.tip': 'Wybierz technologię w zakładce TECHNOLOGIE.',
   'rep.dayPrefix': 'Dzień {d}: ', 'rep.calmDay': 'Spokojny dzień w kolonii.', 'rep.calmDays': 'Spokojne dni w kolonii.',
   // powody zatrzymania przewijania i podpowiedzi samouczka

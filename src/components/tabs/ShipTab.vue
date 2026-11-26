@@ -1,14 +1,14 @@
 <script setup>
 import { t, locale } from '../../i18n.js'
 import { computed } from 'vue'
-import { game, ui, prices, shipSell, shipBuy, cancelShip } from '../../store.js'
-import { shipNet, shipCan, shipOf, shipLoad, stationLvl } from '../../game/market.js'
+import { game, ui, prices, shipSell, shipBuy, shipPax } from '../../store.js'
+import { shipNet, shipCan, shipOf, shipLoad, stationLvl, paxMax } from '../../game/market.js'
 import { RES, capOf } from '../../game/constants.js'
 import { fmt } from '../../game/format.js'
 import PixelIcon from '../PixelIcon.vue'
 import MeterBar from '../MeterBar.vue'
 
-// Statek handlowy w dokach: zlecenia kupna i sprzedaży wykonają się przy odlocie (początek następnej tury)
+// Statek handlowy w dokach: natychmiastowy handel w granicach ładowni i przyjmowanie pasażerów suwakiem
 const s = computed(() => game.s)
 const sh = computed(() => shipOf(s.value))
 const rows = computed(() => Object.entries(RES).map(([k, r]) => {
@@ -17,9 +17,11 @@ const rows = computed(() => Object.entries(RES).map(([k, r]) => {
   const sNo = shipCan(s.value, k, -ui.qty), bNo = shipCan(s.value, k, ui.qty)
   return {
     k, r, p, cap, n, sv: Math.round(p.sell * ui.qty), bv: Math.round(p.buy * ui.qty),
-    sNo: sNo && why[sNo], bNo: bNo && why[bNo], sum: Math.round(Math.abs(n) * (n > 0 ? p.buy : p.sell))
+    sNo: sNo && why[sNo], bNo: bNo && why[bNo]
   }
 }))
+const pax = computed(() => s.value.dockPax)
+const pMax = computed(() => paxMax(s.value))
 const num = v => v.toLocaleString(locale(), { minimumFractionDigits: 1, maximumFractionDigits: 1 })
 </script>
 
@@ -30,6 +32,12 @@ const num = v => v.toLocaleString(locale(), { minimumFractionDigits: 1, maximumF
     <div class="small">{{ t('mk.shipInfo') }}</div>
     <div class="row small" data-hold style="margin-top:4px"><span>{{ t('mk.hold', { a: shipLoad(s), b: sh.hold }) }}</span></div>
     <MeterBar :value="shipLoad(s)" :max="sh.hold" :cls="shipLoad(s) >= sh.hold ? 'warn' : ''" />
+  </div>
+  <div v-if="pax" class="card" data-pax>
+    <div class="row"><span class="t"><PixelIcon name="pop" />{{ t('sh.paxTitle') }}</span><span>{{ t('sh.paxGot', { a: pax.got, n: pax.n }) }}</span></div>
+    <div class="small">{{ t('sh.paxInfo') }}</div>
+    <input type="range" min="0" :max="pax.n" step="1" :value="pax.got" :aria-label="t('sh.paxTitle')" @input="shipPax(Math.min(+$event.target.value, pMax)); $event.target.value = pax.got">
+    <div v-if="pMax < pax.n" class="small warn">{{ t('sh.paxRoom', { n: pMax - pax.got }) }}</div>
   </div>
   <div class="row qty">
     <span>{{ t('mk.qty') }}</span>
@@ -45,9 +53,6 @@ const num = v => v.toLocaleString(locale(), { minimumFractionDigits: 1, maximumF
         <button :disabled="!!x.bNo" :title="x.bNo || null" @click="shipBuy(x.k)">{{ t('mk.buy', { n: x.bv }) }}</button>
       </span>
     </div>
-    <div v-if="x.n" class="row small" :data-ship="x.k">
-      <span class="warn">{{ t(x.n > 0 ? 'mk.shipBuy' : 'mk.shipSell', { a: Math.abs(x.n), n: x.sum }) }}</span>
-      <button @click="cancelShip(x.k)">{{ t('mk.shipCancel') }}</button>
-    </div>
+    <div v-if="x.n" class="small" :data-ship="x.k">{{ t(x.n > 0 ? 'mk.shipBuy' : 'mk.shipSell', { a: Math.abs(x.n) }) }}</div>
   </div>
 </template>

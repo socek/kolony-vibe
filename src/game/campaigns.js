@@ -41,7 +41,7 @@ export function tickCampaigns(s, note) {
   let total = 0
   for (const x of s.camp) {
     const c = campOf(x.k)
-    // chętni na najbliższy statek handlowy zbierają się do jego przylotu – rozliczani w shipPax (market.js)
+    // chętni na najbliższy statek handlowy zbierają się do jego przylotu – rozliczani w boardPax (market.js)
     x.boost = stationLvl(s) ? (x.boost || 0) + c.chance * c.max * 0.65 * (0.5 + Math.random()) : 0
     if (Math.random() < c.chance * CHARTER) {
       const want = Math.max(1, Math.round(c.max * (0.3 + 0.7 * Math.random())))
