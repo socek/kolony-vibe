@@ -1,7 +1,8 @@
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest'
 import { mount } from '@vue/test-utils'
 import { nextTick } from 'vue'
-import { game, ui } from '../../src/store.js'
+import { game, ui, decide } from '../../src/store.js'
+import { repLines } from '../../src/game/report.js'
 import { newState } from '../../src/game/state.js'
 import { calc } from '../../src/game/calc.js'
 import { TECH } from '../../src/game/constants.js'
@@ -67,6 +68,18 @@ describe('kafelki zasobów', () => {
     expect(tile().find('.d').text()).toBe(String(-Math.round(need)))
     expect(tile().find('.d').classes()).toContain('neg')
     expect(en()).toContain('baterie: starczy na ' + Math.floor(30 / need))
+  })
+})
+
+describe('raport', () => {
+  it('zdarzenia idą od najstarszych – wynik decyzji trafia za wcześniejsze wpisy', () => {
+    game.s.report = [{ k: 'txt', t: 'wcześniejszy wpis', top: 1, day: game.s.m }, { k: 'born', v: { a: 2 }, d: 1 }]
+    game.s.pending = 'trader'
+    decide(0)
+    const L = repLines(game.s).map(l => l.text)
+    expect(L[0]).toBe('wcześniejszy wpis')
+    expect(L[1]).toMatch(/^★ /) // po zdarzeniach dnia; podsumowanie dnia (liczby) zostaje pod zdarzeniami
+    expect(L[2]).toMatch(/Urodziło się/)
   })
 })
 
