@@ -123,7 +123,7 @@ export function endTurn(s, acc, auto = {}) {
   if (c.sciMissing > 0.5) add('nosci', { _n: Math.ceil(c.sciMissing) })
   // inżynierowie nie są wymagani, ale bez nich budowy, naprawy, kopalnie i elektrownie tracą premię
   { const n = specDeficit(s, c).by.eng; if (n > 0) add('noeng', { _n: n }) }
-  { const a = tickShipArrival(s); if (a) { add('shipIn', { _h: shipOf(s).hold, _l: s.b.port || 0, _p: a.pax }); stops.add('ship') } }
+  { const a = tickShipArrival(s); if (a) { add('shipIn', { _h: shipOf(s).hold, _l: s.dockLvl || 0, _p: a.pax }); stops.add('ship') } }
   if (tickExpeditions(s, note)) stops.add('exp')
   if (tickCampaigns(s, note)) stops.add('camp')
   for (const r of tickOrders(s, note)) stops.add(r)

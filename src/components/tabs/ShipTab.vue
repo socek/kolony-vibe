@@ -2,7 +2,7 @@
 import { t, locale } from '../../i18n.js'
 import { computed } from 'vue'
 import { game, ui, shipSell, shipBuy, shipPax } from '../../store.js'
-import { shipNet, shipCan, shipOf, shipLoad, stationLvl, paxMax, cargoOf } from '../../game/market.js'
+import { shipNet, shipCan, shipOf, shipLoad, shipEvery, paxMax, cargoOf } from '../../game/market.js'
 import { RES, capOf, shipPrices } from '../../game/constants.js'
 import { fmt } from '../../game/format.js'
 import PixelIcon from '../PixelIcon.vue'
@@ -28,8 +28,8 @@ const num = v => v.toLocaleString(locale(), { minimumFractionDigits: 1, maximumF
 
 <template>
   <div class="card" style="border-top:0">
-    <div class="t"><PixelIcon name="port" />{{ stationLvl(s) ? t('sh.title', { l: stationLvl(s) }) : t('sh.shuttle') }}</div>
-    <div class="small">{{ t(stationLvl(s) ? 'sh.info' : 'sh.infoShuttle', { h: sh.hold, p: sh.seats, e: sh.every }) }}</div>
+    <div class="t"><PixelIcon name="port" />{{ t('sh.n.' + (s.dockLvl || 0)) }}</div>
+    <div class="small">{{ t(s.b.port ? 'sh.info' : 'sh.infoShuttle', { h: sh.hold, p: sh.seats, e: shipEvery(s) }) }}</div>
     <div class="small">{{ t('mk.shipInfo') }}</div>
     <div class="row small" data-hold style="margin-top:4px"><span>{{ t('mk.hold', { a: shipLoad(s), b: sh.hold }) }}</span></div>
     <MeterBar :value="shipLoad(s)" :max="sh.hold" :cls="shipLoad(s) >= sh.hold ? 'warn' : ''" />

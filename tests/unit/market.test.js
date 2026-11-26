@@ -2,7 +2,7 @@ import { describe, it, expect, afterEach, vi } from 'vitest'
 import { newState } from '../../src/game/state.js'
 import { endTurn } from '../../src/game/turn.js'
 import { marketPrices, shipPrices, houseCapOf } from '../../src/game/constants.js'
-import { shipTrade, shipCan, shipLoad, rollCargo, shipDepart, tickShipArrival, boardPax, paxMax, setPax, SHIPS } from '../../src/game/market.js'
+import { shipTrade, shipCan, shipLoad, rollCargo, rollShipLvl, rollShipPrices, shipOf, shipDepart, tickShipArrival, boardPax, paxMax, setPax, SHIPS } from '../../src/game/market.js'
 import { startCampaign, tickCampaigns } from '../../src/game/campaigns.js'
 import { buildBlock, slotsInfo } from '../../src/game/scenarios.js'
 import { repLines } from '../../src/game/report.js'
@@ -10,7 +10,7 @@ import { fixRandom } from './helpers.js'
 
 afterEach(() => vi.restoreAllMocks())
 const st = (lvl = 3) => { const s = newState(); s.food = 100; s.min = 100; s.cr = 1000; s.b.port = lvl; s.dock = true; s.ship = {}; return s }
-const docked = (lvl, mor = 80) => { const s = st(lvl); s.dock = false; s.mor = mor; tickShipArrival(s, true); return s }
+const docked = (lvl, mor = 80) => { const s = st(lvl); s.dock = false; s.mor = mor; tickShipArrival(s, true); s.dockLvl = lvl; return s }
 
 describe('statek handlowy – handel', () => {
   it('handel ze statkiem jest natychmiastowy: kupno zabiera z ładowni, sprzedaż do niej dokłada', () => {
@@ -52,14 +52,25 @@ describe('statek handlowy – handel', () => {
     fixRandom(0); expect(shipLoad({ cargo: rollCargo(st(2)) })).toBe(0)
     fixRandom(0.99); expect(shipLoad({ cargo: rollCargo(st(2)) })).toBeGreaterThan(450)
   })
-  it('na statku ceny są korzystniejsze niż w Imperium, a zakup zawsze droższy od sprzedaży', () => {
-    for (const port of [0, 1]) for (const exchange of [false, true]) {
-      const s = { pr: { food: 4, min: 6 }, b: { port }, tech: { exchange } }
+  it('losowe ceny na statku są zawsze korzystniejsze niż w Imperium, a zakup zawsze droższy od sprzedaży', () => {
+    for (const r of [0, 0.5, 0.999]) for (const port of [0, 1]) for (const exchange of [false, true]) {
+      fixRandom(r)
+      const s = { pr: { food: 4, min: 6 }, b: { port }, tech: { exchange }, dockPr: rollShipPrices() }
       for (const k of ['food', 'min']) {
         const e = marketPrices(s, k), sh = shipPrices(s, k)
         expect(sh.sell).toBeGreaterThan(e.sell); expect(sh.buy).toBeLessThan(e.buy); expect(sh.buy).toBeGreaterThan(sh.sell)
       }
     }
+  })
+  it('ceny na statku są losowane przy przylocie i znikają przy odlocie', () => {
+    const s = st(); s.dock = false
+    fixRandom(0); tickShipArrival(s, true)
+    const lo = shipPrices(s, 'food').sell
+    shipDepart(s)
+    fixRandom(0.99); tickShipArrival(s, true)
+    expect(shipPrices(s, 'food').sell).toBeGreaterThan(lo)
+    shipDepart(s)
+    expect(s.dockPr).toBeUndefined()
   })
   it('przy odlocie raport podsumowuje handel z postoju', () => {
     fixRandom(0.99)
@@ -78,6 +89,16 @@ describe('statek handlowy – przyloty i pasażerowie', () => {
     expect(SHIPS.map(x => x.every)).toEqual([10, 6, 4, 2])
     expect(arrives(0, 0.09)).toBe(true); expect(arrives(0, 0.11)).toBe(false)
     expect(arrives(3, 0.49)).toBe(true); expect(arrives(3, 0.51)).toBe(false)
+  })
+  it('statek bywa mniejszy, niż przyjmuje stacja – nigdy większy', () => {
+    fixRandom(0.4); expect(rollShipLvl(st(3))).toBe(3)
+    fixRandom(0.6); expect(rollShipLvl(st(3))).toBe(1)
+    fixRandom(0.99); expect(rollShipLvl(st(3))).toBe(2)
+    expect(rollShipLvl(st(0))).toBe(0)
+    fixRandom(0.6)
+    const s = st(3); s.dock = false; tickShipArrival(s, true)
+    expect(shipOf(s).hold).toBe(SHIPS[1].hold)
+    expect(shipLoad(s)).toBeLessThanOrEqual(SHIPS[1].hold)
   })
   it('pasażerowie czekają na pokładzie – do kolonii trafiają dopiero po przyjęciu', () => {
     fixRandom(0.5)
@@ -110,8 +131,8 @@ describe('statek handlowy – przyloty i pasażerowie', () => {
     expect(v.pax).toMatchObject({ a: 1, left: n - 1 })
     expect(s.dockPax).toBeUndefined()
   })
-  it('bez stacji wahadłowiec nie ma pasażerów; im wyższy poziom, tym więcej chętnych', () => {
-    fixRandom(0.5)
+  it('bez stacji wahadłowiec nie ma pasażerów; im większy statek, tym więcej chętnych', () => {
+    fixRandom(0.4) // < 0,5 – przylatuje największy statek, jaki przyjmuje stacja
     expect(docked(0).dockPax).toBeFalsy()
     const n = [1, 2, 3].map(l => docked(l).dockPax.n)
     expect(n[0]).toBeLessThan(n[1]); expect(n[1]).toBeLessThan(n[2])

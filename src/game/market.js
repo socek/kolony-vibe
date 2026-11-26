@@ -1,4 +1,4 @@
-import { RES, capOf, shipPrices, houseCapOf } from './constants.js'
+import { RES, capOf, shipPrices, houseCapOf, SHIP_PR } from './constants.js'
 
 // Statek handlowy (zakładka STATEK) – osobny handel obok rynku Imperium. Statek przylatuje losowo, średnio co kilka dni
 // (szansa 1/every dziennie), i stoi w dokach przez jeden dzień (s.dock). Statek przywozi losowy
@@ -16,7 +16,21 @@ export const SHIPS = [
   { hold: 1500, pax: [5, 12], seats: 30, every: 2 }
 ]
 export const stationLvl = s => Math.min(SHIPS.length - 1, (s.b && s.b.port) || 0)
-export const shipOf = s => SHIPS[stationLvl(s)]
+// statek, który stoi w dokach (s.dockLvl – wylosowana wielkość), a poza postojem – największy, jaki przyjmuje stacja
+export const shipOf = s => SHIPS[s.dock && s.dockLvl != null ? s.dockLvl : stationLvl(s)]
+// co ile dni średnio przylatuje statek – zależy od poziomu stacji, nie od wielkości statku
+export const shipEvery = s => SHIPS[stationLvl(s)].every
+// wielkość przylatującego statku: połowa szans na największy, jaki przyjmuje stacja, reszta – losowo mniejszy
+export function rollShipLvl(s) {
+  const L = stationLvl(s)
+  return !L || Math.random() < 0.5 ? L : Math.floor(Math.random() * L)
+}
+// losowe ceny na czas postoju (mnożniki ceny bazowej, patrz SHIP_PR w constants.js)
+export function rollShipPrices() {
+  const r = ([a, b]) => a + Math.random() * (b - a), out = {}
+  for (const k in RES) { const sell = r(SHIP_PR.sell); out[k] = { sell, buy: sell + r(SHIP_PR.spread) } }
+  return out
+}
 export const shipNet = (s, k) => (s.ship && s.ship[k]) || 0
 // zajęte miejsce w ładowni (suma ładunku)
 export const shipLoad = s => Object.values(s.cargo || {}).reduce((a, n) => a + n, 0)
@@ -82,12 +96,13 @@ export function setPax(s, v) {
   return true
 }
 
-// Koniec dnia: statek przylatuje losowo (szansa 1/every); force – przylot na pewno (menu deweloperskie).
+// Koniec dnia: statek przylatuje losowo (szansa 1/every stacji), losowej wielkości i z losowymi cenami; force – przylot na pewno (menu deweloperskie).
 // Na pokładzie są chętni do osiedlenia się. Zwraca { pax: liczba chętnych } w dniu przylotu albo null.
 export function tickShipArrival(s, force = false) {
   if (s.dock) return null
-  if (!force && Math.random() >= 1 / shipOf(s).every) return null
+  if (!force && Math.random() >= 1 / shipEvery(s)) return null
   s.dock = true; delete s.shipIn // shipIn – odliczanie z wcześniejszej wersji
+  s.dockLvl = rollShipLvl(s); s.dockPr = rollShipPrices()
   s.ship = {}; s.shipCr = 0; s.cargo = rollCargo(s); s.dockPax = boardPax(s)
   return { pax: s.dockPax ? s.dockPax.n : 0 }
 }
@@ -100,6 +115,6 @@ export function shipDepart(s) {
   const trade = shipOn(s) ? { sf: Math.max(0, -n('food')), sm: Math.max(0, -n('min')), bf: Math.max(0, n('food')), bm: Math.max(0, n('min')), cr: s.shipCr || 0 } : null
   const pax = x ? { a: x.got, c: x.got * Object.values(x.camp).reduce((a, v) => a + v, 0) / x.n, left: x.n - x.got } : null
   s.dock = false
-  delete s.ship; delete s.shipCr; delete s.cargo; delete s.dockPax
+  delete s.ship; delete s.shipCr; delete s.cargo; delete s.dockPax; delete s.dockLvl; delete s.dockPr
   return { trade, pax }
 }
