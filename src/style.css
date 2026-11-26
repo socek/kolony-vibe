@@ -74,7 +74,10 @@ input[type=range]{width:100%;accent-color:var(--yellow)}
 .tile .l .ic{width:1.15em;height:1.15em}
 .btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
 .meter{height:10px;background:var(--deep);border:1px solid var(--text);margin-top:3px}
-.meter i{display:block;height:100%;background:var(--green)}
+.meter{display:flex}
+.meter i{display:block;flex:none;height:100%;background:var(--green)}
+.small .inc{color:var(--cyan)}.small .dec{color:var(--red)}
+.meter i.inc{background:repeating-linear-gradient(135deg,var(--cyan) 0 3px,transparent 3px 5px)}.meter i.dec{background:repeating-linear-gradient(135deg,var(--red) 0 3px,transparent 3px 5px)}
 .meter i.warn{background:var(--yellow)}.meter i.neg{background:var(--red)}
 .tile .meter{height:6px;margin:2px 0 3px}
 .card .meter{margin-top:5px}

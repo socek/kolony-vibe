@@ -59,7 +59,8 @@ const rows = computed(() => Object.entries(RES).map(([k, r]) => {
 
   <div v-for="x in rows" :key="x.k" class="card">
     <div class="row"><span class="t"><PixelIcon :name="x.k" />{{ x.r.n }}</span><span>{{ t('mk.have', { a: fmt(s[x.k]), b: x.cap }) }}</span></div>
-    <MeterBar :value="s[x.k]" :max="x.cap" :cls="s[x.k] >= x.cap ? 'warn' : ''" />
+    <MeterBar :value="s[x.k]" :max="x.cap" :cls="s[x.k] >= x.cap ? 'warn' : ''" :after="x.n ? s[x.k] + x.n : null" />
+    <div v-if="x.n" class="small" :data-after="x.k"><span :class="x.n > 0 ? 'inc' : 'dec'">▨</span> {{ t('mk.after', { a: fmt(s[x.k] + x.n), b: x.cap }) }}</div>
     <div class="row">
       <span class="small">{{ t('mk.prices', { s: x.p.sell.toLocaleString(locale(), { minimumFractionDigits: 1, maximumFractionDigits: 1 }), b: x.p.buy.toLocaleString(locale(), { minimumFractionDigits: 1, maximumFractionDigits: 1 }) }) }}</span>
       <span>

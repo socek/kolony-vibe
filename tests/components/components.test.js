@@ -234,6 +234,8 @@ describe('rynek', () => {
     await btn('WYŚLIJ').trigger('click')
     expect([game.s.food, game.s.cr]).toEqual([100, 1000])
     expect(w.find('[data-emp="food"]').text()).toContain('wysyłka 50 t')
+    expect(card(w, 'Żywność').find('.meter [data-after]').classes()).toContain('dec')
+    expect(w.find('[data-after="food"]').text()).toContain('po przylocie statku z Imperium: 50/')
     await btn('ZAMÓW').trigger('click')
     expect(w.find('[data-emp="food"]').exists()).toBe(false)
     await btn('ZAMÓW').trigger('click')
