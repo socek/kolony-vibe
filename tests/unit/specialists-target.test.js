@@ -1,4 +1,5 @@
-import { describe, it, expect } from 'vitest'
+import { describe, it, expect, afterEach, vi } from 'vitest'
+import { fixRandom } from './helpers.js'
 import { newState } from '../../src/game/state.js'
 import { calc } from '../../src/game/calc.js'
 import { endTurn } from '../../src/game/turn.js'
@@ -6,6 +7,7 @@ import { repLines } from '../../src/game/report.js'
 import { i18n } from '../../src/i18n.js'
 import { specPosts, specTargets, specDeficit, trainPick, setSpecTarget, dismissSpec, specOrder, moveSpec, shiftSpec } from '../../src/game/specialists.js'
 
+afterEach(() => vi.restoreAllMocks())
 const fresh = () => { const s = newState('moon'); s.mor = 60; return s }
 
 describe('cele specjalistów', () => {
@@ -63,6 +65,7 @@ describe('cele specjalistów', () => {
     expect(s.spec.eng + s.spec.sol).toBe(0)
   })
   it('raport: kilku wykształconych w jednym dniu to jedna linia z podziałem na specjalizacje', () => {
+    fixRandom(0.99) // bez losowych zdarzeń
     const s = fresh(); s.b.school = 3; s.spec = { sci: 0, eng: 0, sol: 0 }; s.trainProg = 2.5
     setSpecTarget(s, 'sci', 1); setSpecTarget(s, 'eng', 1); setSpecTarget(s, 'sol', 0)
     endTurn(s)
@@ -70,6 +73,7 @@ describe('cele specjalistów', () => {
     expect(L).toEqual(['Szkoły wykształciły 2 specjalistów (1 naukowiec i 1 inżynier).'])
   })
   it('raport: wykształceni z kilku dni sumują się, z odmianą', () => {
+    fixRandom(0.99) // bez losowych zdarzeń
     const s = fresh(); s.b.school = 3; s.spec = { sci: 0, eng: 0, sol: 0 }; s.trainProg = 0
     setSpecTarget(s, 'sci', 0); setSpecTarget(s, 'eng', 0); setSpecTarget(s, 'sol', 5)
     endTurn(s); s.pending = null
