@@ -3,6 +3,7 @@ import { mount } from '@vue/test-utils'
 import { nextTick } from 'vue'
 import { game, ui } from '../../src/store.js'
 import { newState } from '../../src/game/state.js'
+import { calc } from '../../src/game/calc.js'
 import { TECH } from '../../src/game/constants.js'
 import { settings, stopDefaults } from '../../src/game/stops.js'
 import App from '../../src/App.vue'
@@ -51,6 +52,16 @@ describe('kafelki zasobów', () => {
     game.s.hungerDays = 3
     await nextTick()
     expect(w.text()).toContain('głód: dzień 3/12')
+  })
+  it('kafelek energii pokazuje bilans i na ile dni starczy baterii', async () => {
+    const w = mount(ResourceTiles), en = () => w.findAll('.tile').find(x => x.text().includes('Energia')).text()
+    const c = calc(game.s), bal = c.enProd - c.enNeed
+    expect(en()).toContain('bilans: ' + (bal < 0 ? '−' : '+'))
+    game.s.b.power = 0; game.s.b.power2 = 0; game.s.b.geo = 0; game.s.energy = 30
+    await nextTick()
+    const need = calc(game.s).enNeed
+    expect(en()).toContain('bilans: −')
+    expect(en()).toContain('starczy na ' + Math.floor(30 / need))
   })
 })
 

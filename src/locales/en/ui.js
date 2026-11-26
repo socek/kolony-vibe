@@ -19,6 +19,7 @@ export default {
   'tile.cr': 'Credits', 'tile.res': 'Research', 'tile.work': 'Workers',
   'tile.depNone': 'deposits: none',
   'tile.dep': p => 'deposits: ' + p.t + ' t' + (p.days != null ? ' · ' + p.days : ''),
+  'tile.enBal': p => 'balance: ' + p.n + ' kWh/day' + (p.days != null ? ' · lasts ' + p.days : ''),
   'tile.hunger': 'famine: day {d}/{max}',
   'tile.hungerTomorrow': 'famine starts tomorrow',
 
