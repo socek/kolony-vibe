@@ -45,6 +45,9 @@ export const ICONS = {
   icefac: ['.aaaaaa.', 'aeeeeeea', 'aeaeeeea', 'aeeeeeea', 'aeeeeeea', 'aeeeeeea', 'aeeeeeea', '.aaaaaa.'],
   site: ['b......b', 'bbbbbbbb', 'b.b..b.b', 'bb.bb.bb', 'b.b..b.b', 'bbbbbbbb', 'b......b', 'b......b'],
   colonist: ['..aa....', '..aa....', '.aaaa...', 'a.aa.a..', '..aa....', '.a..a...', '.a..a...', '........'],
+  factory: ['........', 'a..a..a.', 'aa.aa.aa', 'aaaaaaaa', 'abbabbaa', 'aaaaaaaa', 'abbaadda', 'aaaaadda'],
+  hangar: ['...ee...', '..eeee..', '.eeeeee.', 'eeeeeeee', 'e......e', 'e.aaaa.e', 'e.aaaa.e', 'e.aaaa.e'],
+  robot: ['...bb...', '.aaaaaa.', '.aeaaea.', '.aaaaaa.', 'aaaaaaaa', 'a.aaaa.a', '..a..a..', '.aa..aa.'],
   port: ['...aa...', '..aaaa..', '..aeea..', '..aaaa..', '.aaaaaa.', 'aa.aa.aa', '...dd...', '..d..d..']
 }
 

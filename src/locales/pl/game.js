@@ -36,6 +36,11 @@ export default {
     return where + ' – stracono ' + ws(d) + (f >= 1 ? f + ' t żywności' : '') + (f >= 1 && m >= 1 ? ' i ' : '') + (m >= 1 ? m + ' t minerałów' : '') + '.'
   },
   'rep.nodep': (p, t) => 'Kopalnie stoją' + dd(p.d, t) + ' – wszystkie złoża są wyczerpane.', 'rep.nodep.tip': 'Wyślij wyprawę w zakładce WYPRAWY.',
+  'rep.robBuilt': ({ v, d }, t) => { const a = Object.keys(v).filter(k => k !== 'a' && v[k] > 0).map(k => v[k] + ' × ' + t('rob.' + k + '.n').toLowerCase())
+    return 'Fabryki zbudowały ' + ws(d) + v.a + ' ' + plForm(v.a, 'robota', 'roboty', 'robotów') + (a.length ? ' (' + a.join(', ') + ')' : '') + dd(d, t) + '.' },
+  'rep.robNoMin': ({ v }) => 'Fabrykom brakuje minerałów na kolejnego robota (' + v._mi + ' t).', 'rep.robNoMin.tip': 'Rozbuduj kopalnie albo zamów minerały.',
+  'rep.robNoRoom': (p, t) => 'Nie ma miejsca na kolejnego robota – fabryki czekają' + dd(p.d, t) + '.', 'rep.robNoRoom.tip': 'Zbuduj hangar.',
+  'rep.robRot': ({ v, d }, t) => 'Pod gołym niebem ' + (v.a === 1 ? 'rozpadł się ' + ws(d) + '1 robot' : 'rozpadło się ' + ws(d) + v.a + ' robotów') + dd(d, t) + '.', 'rep.robRot.tip': 'Zbuduj hangary – w nich roboty nie niszczeją.',
   'rep.trained': ({ v, d }, t) => 'Szkoły wykształciły ' + ws(d) + v.a + ' ' + (v.a === 1 ? 'specjalistę' : 'specjalistów') + trainedBy(v, t) + '.',
   'rep.nosci': ({ v, d }, t) => 'Brakuje naukowców' + dd(d, t) + ' (brakuje ' + v._n + ').',
   'rep.nosci.tip': 'Laboratoria i szpitale obsadzają tylko oni. Szkoły kształcą ich według celu (zakładka PRACOWNICY) – zbuduj szkołę albo podnieś cel naukowców.',

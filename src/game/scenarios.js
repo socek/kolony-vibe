@@ -1,6 +1,6 @@
 // Scenariusze: każdy ma własny cel, historię, stały poziom trudności (mnożnik wyniku) i może zmieniać zasady.
 // Wspólna fabuła: przygotowania do setnych urodzin Imperatora Gały, władcy Ludzkiej Unii Jedności.
-import { BLD, TECH, DAYS, techIn } from './constants.js'
+import { BLD, TECH, DAYS, techIn, robOut, ROB_PER_SLOT } from './constants.js'
 import { t, localize } from '../i18n.js'
 import { addDeposit, depositName } from './expeditions.js'
 
@@ -201,7 +201,10 @@ export function slotsInfo(s) {
   let max = sl.base, used = 0
   for (const k in BLD) { if (sl.per[k]) max += (s.b[k] || 0) * sl.per[k]; if (!free(k)) used += s.b[k] || 0 }
   used += s.q.filter(x => !free(x.k)).length
-  return { max, used, free }
+  // roboty poza hangarami zajmują miejsce jak budynki
+  const robots = Math.ceil(robOut(s) / ROB_PER_SLOT)
+  used += robots
+  return { max, used, free, robots }
 }
 export function buildBlock(s, k) {
   if (!bldAvail(s, k)) return t('sc.na')

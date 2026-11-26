@@ -21,6 +21,9 @@ export const BLD = {
   // handlowa stacja kosmiczna na orbicie (klucz „port” z dawnych wersji); każda kolejna to wyższy poziom stacji
   port: { cr: 600, mi: 250, w: 15, en: 3.5, p: 13, crew: 15, bt: 300, max: 3 },
   shield: { cr: 180, mi: 90, w: 0, en: 0.5, crew: 6, bt: 60, req: 'shield' },
+  // fabryka robotów: p – punkty produkcji dziennie (robot kosztuje kilka punktów i minerały); hangar mieści HANGAR_CAP robotów
+  factory: { cr: 400, mi: 200, w: 8, en: 5, p: 1, crew: 8, bt: 90, req: 'robotics' },
+  hangar: { cr: 120, mi: 80, w: 0, en: 0.5, crew: 4, bt: 20, req: 'robotics' },
   // --- budynki tylko w niektórych scenariuszach (sc) ---
   fence: { cr: 180, mi: 60, w: 3, en: 1, crew: 4, bt: 25, sc: ['purr'] },
   pen: { cr: 150, mi: 40, w: 3, en: 0.5, crew: 4, bt: 20, sc: ['purr'] },
@@ -37,7 +40,7 @@ export const BLD = {
 // Grupy budynków na liście budowy
 export const BLD_GROUPS = [
   { k: 'food', icon: 'food', color: 'var(--green)', ks: ['farm', 'farm2', 'synth', 'kelp', 'fridge'] },
-  { k: 'ind', icon: 'mine', color: 'var(--yellow)', ks: ['power', 'power2', 'geo', 'battery', 'mine', 'mine2', 'store', 'lab'] },
+  { k: 'ind', icon: 'mine', color: 'var(--yellow)', ks: ['power', 'power2', 'geo', 'battery', 'mine', 'mine2', 'store', 'lab', 'factory', 'hangar'] },
   { k: 'pop', icon: 'pop', color: 'var(--red)', ks: ['house', 'school', 'hosp', 'rec', 'pen', 'port', 'platform', 'module'] },
   { k: 'def', icon: 'shield', color: 'var(--cyan)', ks: ['shield', 'gun', 'fence'] },
   { k: 'goal', icon: 'res', color: 'var(--white)', ks: ['golf', 'gallery', 'icefac'] }
@@ -62,6 +65,8 @@ export const TECH = {
   drill: { g: 'ind', c: 60, req: [], nosc: ['sill'] }, // kopalnia głębinowa – bez sensu na stacji bez kopalń
   supercap: { g: 'ind', c: 70, req: ['graph'] },
   auto: { g: 'ind', c: 90, req: ['graph'] },
+  robotics: { g: 'ind', c: 110, req: ['auto'] },
+  autonomy: { g: 'ind', c: 160, req: ['robotics', 'supercap'] },
   med: { g: 'pop', c: 80, req: [] },
   stack: { g: 'pop', c: 70, req: [] },
   creche: { g: 'pop', c: 90, req: ['med', 'auto'] },
@@ -97,18 +102,24 @@ export const BATCAP = 25, STBASE = 150, STCAP = 250, MAINT = 1, MORK = 0.11
 export const HUNGER_MAX = 12 // po tylu dniach głodu kolonia wymiera
 export const DAYS = 365, YEAR = 2150, KEY = 'kolony-vibe-v2'
 
-export const INFRA = ['battery', 'fridge', 'store', 'house', 'shield', 'platform', 'module', 'golf']
-export const JOBS = ['build', 'repair', 'farm', 'farm2', 'synth', 'power', 'power2', 'mine', 'mine2', 'school', 'hosp', 'rec', 'lab', 'port', 'gun', 'hunt', 'kelp', 'geo', 'icefac', 'fence', 'pen', 'gallery']
+export const INFRA = ['battery', 'fridge', 'store', 'house', 'shield', 'platform', 'module', 'golf', 'hangar']
+// Roboty: s.rob – liczba robotów każdego typu (robots.js). Hangar mieści HANGAR_CAP robotów, reszta stoi pod gołym niebem
+// (niszczeje), a w scenariuszach z ograniczonym miejscem zajmuje miejsce: ROB_PER_SLOT robotów na jedno miejsce.
+export const HANGAR_CAP = 10, ROB_PER_SLOT = 5
+export const robTotal = s => Object.values(s.rob || {}).reduce((a, n) => a + n, 0)
+export const hangarCap = s => ((s.b && s.b.hangar) || 0) * HANGAR_CAP
+export const robOut = s => Math.max(0, robTotal(s) - hangarCap(s))
+export const JOBS = ['build', 'repair', 'farm', 'farm2', 'synth', 'power', 'power2', 'mine', 'mine2', 'school', 'hosp', 'rec', 'lab', 'port', 'gun', 'hunt', 'kelp', 'geo', 'icefac', 'fence', 'pen', 'gallery', 'factory']
 // domyślna kolejność zadań (wyżej = pierwsze dostaje ludzi); gracz zmienia ją w zakładce PRACOWNICY
-export const JOB_ORDER = ['repair', 'farm', 'farm2', 'synth', 'kelp', 'hunt', 'power', 'power2', 'geo', 'build', 'mine', 'mine2', 'icefac', 'lab', 'hosp', 'school', 'rec', 'port', 'gun', 'fence', 'pen', 'gallery']
-export const TABS = [['raport'], ['budowa'], ['praca'], ['prad'], ['wyprawy'], ['rynek'], ['polityka'], ['nauka'], ['statystyki'], ['kolonia'], ['statek']]
+export const JOB_ORDER = ['repair', 'farm', 'farm2', 'synth', 'kelp', 'hunt', 'power', 'power2', 'geo', 'build', 'mine', 'mine2', 'icefac', 'factory', 'lab', 'hosp', 'school', 'rec', 'port', 'gun', 'fence', 'pen', 'gallery']
+export const TABS = [['raport'], ['budowa'], ['praca'], ['prad'], ['wyprawy'], ['rynek'], ['polityka'], ['nauka'], ['statystyki'], ['kolonia'], ['statek'], ['fabryka']]
 export const RATIONS = [[0.75], [1], [1.25]]
 export const MDAYS = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31]
 
 // Specjaliści: jobs – stanowiska, na których dają premię; req – stanowiska tylko dla nich
 export const SPEC = {
   sci: { jobs: ['lab', 'hosp'], req: ['lab', 'hosp'] },
-  eng: { jobs: ['build', 'repair', 'geo', 'icefac', 'power', 'power2', 'mine', 'mine2', 'synth', 'port'], req: [] },
+  eng: { jobs: ['build', 'repair', 'geo', 'icefac', 'power', 'power2', 'mine', 'mine2', 'synth', 'port', 'factory'], req: [] },
   sol: { jobs: ['gun', 'fence', 'hunt'], req: [] }
 }
 export const SPEC_BONUS = 1.5 // sprawność specjalisty na swoim stanowisku (zwykły kolonista = 1)
@@ -120,7 +131,7 @@ export const limOf = (s, k) => INFRA.includes(k) ? Infinity : ((s.lim || {})[k] 
 export const jobOn = (s, k) => limOf(s, k) > 0
 // Prąd (zakładka ELEKTRYCZNOŚĆ): odbiorcy w kolejności gracza; s.plim[k] – ile budynków danego typu dostaje prąd
 // (brak = wszystkie). Ogrzewanie i pozostałe budynki (mieszkania, chłodnie, osłony…) są zasilane zawsze jako pierwsze.
-export const PWR_ORDER = ['farm', 'farm2', 'kelp', 'synth', 'hosp', 'mine', 'mine2', 'icefac', 'lab', 'school', 'port', 'rec', 'gun', 'fence', 'pen']
+export const PWR_ORDER = ['farm', 'farm2', 'kelp', 'synth', 'hosp', 'mine', 'mine2', 'icefac', 'factory', 'lab', 'school', 'port', 'rec', 'gun', 'fence', 'pen']
 export const pwrOrder = s => { const o = (s.pwr || []).filter(k => PWR_ORDER.includes(k)); return [...o, ...PWR_ORDER.filter(k => !o.includes(k))] }
 export const plimOf = (s, k) => (s.plim || {})[k] ?? Infinity
 export const jobName = k => k === 'build' || k === 'repair' || k === 'hunt' ? t('job.' + k) : BLD[k].n

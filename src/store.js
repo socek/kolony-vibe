@@ -12,6 +12,7 @@ import { settings, stopWhy } from './game/stops.js'
 import { sendExpedition, addDeposit, nbTrade } from './game/expeditions.js'
 import { shipTrade, setPax, tickShipArrival } from './game/market.js'
 import { empAdd, empCancel } from './game/empireTrade.js'
+import { moveRob, shiftRob, setRobTarget, robTarget } from './game/robots.js'
 import { startCampaign } from './game/campaigns.js'
 import { accept, deliver, makeOffer, ensureOrders } from './game/orders.js'
 import { queueTech, unqueueTech, researchNow, nextResearch } from './game/research.js'
@@ -41,7 +42,7 @@ export const c = computed(() => calc(game.s))
 const persist = () => save(game.s)
 
 // TECHNOLOGIE bez laboratorium są nieaktywne (także skrót klawiszowy)
-export function setTab(t) { if (t === 'nauka' && !(game.s && game.s.b.lab > 0)) return; if (t === 'statek' && !(game.s && game.s.dock)) return; ui.tab = t; beep(880, 0.03) }
+export function setTab(t) { if (t === 'nauka' && !(game.s && game.s.b.lab > 0)) return; if (t === 'fabryka' && !(game.s && game.s.b.factory > 0)) return; if (t === 'statek' && !(game.s && game.s.dock)) return; ui.tab = t; beep(880, 0.03) }
 // from – ekran, z którego przyszliśmy (ZASADY, O GRZE i ZMIANY wracają tam, skąd je otwarto: ekran startowy albo menu)
 export function showScreen(name) { ui.from = ui.screen; ui.screen = name }
 export function closeScreen() { ui.screen = null; ui.from = null }
@@ -88,6 +89,11 @@ export const prices = k => marketPrices(game.s, k)
 // Imperium: wysyłka i zamówienie trafiają na statek, który odleci na koniec dnia (rozliczenie w następnej turze)
 export function empSend(k) { if (empAdd(game.s, k, -ui.qty)) { beep(740, 0.05); persist() } }
 export function empRequest(k) { if (empAdd(game.s, k, ui.qty)) { beep(740, 0.05); persist() } }
+// fabryki: cele produkcji robotów i priorytet
+export function robTgt(k, v) { setRobTarget(game.s, k, v); persist() }
+export function robStep(k, d) { setRobTarget(game.s, k, robTarget(game.s, k) + d); beep(660, 0.03); persist() }
+export function robTo(k, before) { if (moveRob(game.s, k, before)) { beep(660, 0.03); persist() } }
+export function robShift(k, d) { if (shiftRob(game.s, k, d)) { beep(660, 0.03); persist() } }
 export function cancelEmp(k) { empCancel(game.s, k); beep(440, 0.05); persist() }
 // statek handlowy w dokach: handel natychmiastowy (w granicach ładowni) i przyjmowanie pasażerów
 export function shipSell(k) { if (shipTrade(game.s, k, -ui.qty)) { beep(740, 0.05); persist() } }

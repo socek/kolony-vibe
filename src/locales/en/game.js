@@ -36,6 +36,11 @@ export default {
     return where + ' – ' + ws(d) + (f >= 1 ? f + ' t of food' : '') + (f >= 1 && m >= 1 ? ' and ' : '') + (m >= 1 ? m + ' t of minerals' : '') + ' lost.'
   },
   'rep.nodep': (p, t) => 'The mines are idle' + dd(p.d, t) + ' – all deposits are exhausted.', 'rep.nodep.tip': 'Send an expedition in the EXPEDITIONS tab.',
+  'rep.robBuilt': ({ v, d }, t) => { const a = Object.keys(v).filter(k => k !== 'a' && v[k] > 0).map(k => v[k] + ' × ' + t('rob.' + k + '.n').toLowerCase())
+    return 'The factories built ' + ws(d) + v.a + ' ' + enForm(v.a, 'robot', 'robots') + (a.length ? ' (' + a.join(', ') + ')' : '') + dd(d, t) + '.' },
+  'rep.robNoMin': ({ v }) => 'The factories are short of minerals for the next robot (' + v._mi + ' t).', 'rep.robNoMin.tip': 'Expand the mines or request minerals.',
+  'rep.robNoRoom': (p, t) => 'There is no room for another robot – the factories are waiting' + dd(p.d, t) + '.', 'rep.robNoRoom.tip': 'Build a hangar.',
+  'rep.robRot': ({ v, d }, t) => 'Out in the open ' + ws(d) + v.a + ' ' + enForm(v.a, 'robot', 'robots') + ' fell apart' + dd(d, t) + '.', 'rep.robRot.tip': 'Build hangars – robots inside them do not wear out.',
   'rep.trained': ({ v, d }, t) => 'Schools trained ' + ws(d) + v.a + ' ' + enForm(v.a, 'specialist', 'specialists') + trainedBy(v, t) + '.',
   'rep.nosci': ({ v, d }, t) => 'Scientists missing' + dd(d, t) + ' (' + v._n + ' short).',
   'rep.nosci.tip': 'Only they can staff labs and hospitals. Schools train them according to the target (WORKERS tab) – build a school or raise the scientist target.',

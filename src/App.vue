@@ -6,17 +6,22 @@ watchEffect(syncMusic)
 import { TABS } from './game/constants.js'
 import { techTabState } from './game/research.js'
 import { shipEvery } from './game/market.js'
+import { facTabState } from './game/robots.js'
 // liczniki na przyciskach zakładek: budynki w budowie, trwające wyprawy, zlecenia LUJ (oferty i przyjęte)
 // przycisk TECHNOLOGIE: nieaktywny bez laboratorium, zielony – wszystko zbadane, czerwony – brak naukowców, żółty – brak projektu
 const techTab = computed(() => techTabState(game.s, c.value))
 const TECH_CLS = { done: 'alldone', nosci: 'tneg', idle: 'twarn' }
-const tabCls = k => [{ on: ui.tab === k }, k === 'nauka' && TECH_CLS[techTab.value], k === 'statek' && game.s.dock && 'alldone']
+// przycisk FABRYKA: nieaktywny bez fabryki, zielony – cele osiągnięte, czerwony – fabryki stoją, żółty – brak celów
+const facTab = computed(() => facTabState(game.s, c.value))
+const FAC_CLS = { done: 'alldone', stall: 'tneg', idle: 'twarn' }
+watch(facTab, v => { if (v === 'nofac' && ui.tab === 'fabryka') ui.tab = 'raport' })
+const tabCls = k => [{ on: ui.tab === k }, k === 'nauka' && TECH_CLS[techTab.value], k === 'statek' && game.s.dock && 'alldone', k === 'fabryka' && FAC_CLS[facTab.value]]
 // przycisk STATEK: aktywny tylko, gdy statek handlowy stoi w dokach; odleciał, gdy zakładka była otwarta – wracamy do raportu
-const tabOff = k => (k === 'nauka' && techTab.value === 'nolab') || (k === 'statek' && !game.s.dock)
+const tabOff = k => (k === 'nauka' && techTab.value === 'nolab') || (k === 'fabryka' && facTab.value === 'nofac') || (k === 'statek' && !game.s.dock)
 watch(() => game.s && game.s.dock, v => { if (!v && ui.tab === 'statek') ui.tab = 'raport' })
 // rozebrano ostatnie laboratorium, gdy była otwarta zakładka TECHNOLOGIE – wracamy do raportu
 watch(techTab, v => { if (v === 'nolab' && ui.tab === 'nauka') ui.tab = 'raport' })
-const tabTitle = k => counts.value[k] ? t('tab.count.' + k, { n: counts.value[k] }) : k === 'nauka' && techTab.value ? t('tab.tech.' + techTab.value) : k === 'statek' ? (game.s.dock ? t('tab.ship.dock') : t('tab.ship.away', { d: shipEvery(game.s) })) : null
+const tabTitle = k => counts.value[k] ? t('tab.count.' + k, { n: counts.value[k] }) : k === 'nauka' && techTab.value ? t('tab.tech.' + techTab.value) : k === 'fabryka' && facTab.value ? t('tab.fac.' + facTab.value) : k === 'statek' ? (game.s.dock ? t('tab.ship.dock') : t('tab.ship.away', { d: shipEvery(game.s) })) : null
 const counts = computed(() => ({ budowa: game.s.q.length, wyprawy: (game.s.exp || []).length, rynek: game.s.ord ? game.s.ord.offers.length + game.s.ord.active.length : 0 }))
 import TopStatus from './components/TopStatus.vue'
 import ResourceTiles from './components/ResourceTiles.vue'
@@ -29,13 +34,14 @@ import WorkTab from './components/tabs/WorkTab.vue'
 import PowerTab from './components/tabs/PowerTab.vue'
 import MarketTab from './components/tabs/MarketTab.vue'
 import ShipTab from './components/tabs/ShipTab.vue'
+import FactoryTab from './components/tabs/FactoryTab.vue'
 import PolicyTab from './components/tabs/PolicyTab.vue'
 import ResearchTab from './components/tabs/ResearchTab.vue'
 import ExpeditionsTab from './components/tabs/ExpeditionsTab.vue'
 import StatsTab from './components/tabs/StatsTab.vue'
 import MapTab from './components/tabs/MapTab.vue'
 
-const PANELS = { raport: ReportTab, budowa: BuildTab, praca: WorkTab, prad: PowerTab, wyprawy: ExpeditionsTab, rynek: MarketTab, statek: ShipTab, polityka: PolicyTab, nauka: ResearchTab, statystyki: StatsTab, kolonia: MapTab }
+const PANELS = { raport: ReportTab, budowa: BuildTab, praca: WorkTab, prad: PowerTab, wyprawy: ExpeditionsTab, rynek: MarketTab, statek: ShipTab, fabryka: FactoryTab, polityka: PolicyTab, nauka: ResearchTab, statystyki: StatsTab, kolonia: MapTab }
 import ConsentBar from './components/ConsentBar.vue'
 
 // po rozegraniu dni przewiń tak, żeby początek raportu był na górze ekranu

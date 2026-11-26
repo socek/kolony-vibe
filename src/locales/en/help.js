@@ -16,6 +16,7 @@ export default {
     'The population only grows when people have somewhere to live and something to eat.',
     'Famine: each day without food kills more and more people, and on the 12th day of famine everyone dies. A day of full food on at least normal rations ends the famine. Starvation rations only stop the dying.',
     'Magnetic guns (after researching the technology) reduce losses from pirates and meteorites – only when staffed and powered. They can be destroyed during an attack.',
+    'Robot factories (after researching Robotics) build robots to the targets and order set in the FACTORY tab; each robot costs minerals. Operated robots help colonists (a farmer or miner in an exosuit works for two, a battle mech needs a soldier), autonomous ones replace them at their posts or defend by themselves. Keep robots in hangars – out in the open they slowly fall apart, and where space is short they take it up like buildings.',
     'Some events require a decision – time stands still until you make it. You can set automatic answers in the settings.',
     'The Human Union of Unity gives the colony tasks (EMPIRE tab): deliveries, sending people or researching a technology. An accepted task has a deadline and a penalty, while a completed one brings a reward and reputation.',
     'Advertising campaigns (POLICY tab) can attract new colonists. You only know their cost and duration – you have to find out how well they work yourself.',

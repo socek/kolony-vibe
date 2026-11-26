@@ -16,6 +16,7 @@ import { record } from './history.js'
 import { tickOrders } from './orders.js'
 import { shipDepart, tickShipArrival, shipOf } from './market.js'
 import { runEmp } from './empireTrade.js'
+import { tickRobots } from './robots.js'
 import { syncCond, tickWear } from './wear.js'
 import { trackStats, bumpStat } from './badges.js'
 
@@ -124,6 +125,7 @@ export function endTurn(s, acc, auto = {}) {
   // inżynierowie nie są wymagani, ale bez nich budowy, naprawy, kopalnie i elektrownie tracą premię
   { const n = specDeficit(s, c).by.eng; if (n > 0) add('noeng', { _n: n }) }
   { const a = tickShipArrival(s); if (a) { add('shipIn', { _h: shipOf(s).hold, _l: s.dockLvl || 0, _p: a.pax }); stops.add('ship') } }
+  tickRobots(s, c, add)
   if (tickExpeditions(s, note)) stops.add('exp')
   if (tickCampaigns(s, note)) stops.add('camp')
   for (const r of tickOrders(s, note)) stops.add(r)

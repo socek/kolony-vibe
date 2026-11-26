@@ -16,6 +16,7 @@ export default {
     'Ludzie rosną w liczbie tylko, gdy mają gdzie mieszkać i co jeść.',
     'Głód: każdy dzień braku jedzenia zabija coraz więcej osób, a 12. dnia głodu umierają wszyscy. Głód kończy dzień pełnego jedzenia przy co najmniej normalnych racjach. Racje głodowe tylko wstrzymują umieranie.',
     'Działa magnetyczne (po zbadaniu technologii) zmniejszają straty od piratów i meteorytów – tylko obsadzone i zasilone. Mogą zostać zniszczone w czasie ataku.',
+    'Fabryki robotów (po zbadaniu Robotyki) produkują roboty według celów i kolejności z zakładki FABRYKA; każdy robot kosztuje minerały. Roboty z operatorem pomagają kolonistom (rolnik czy górnik w egzoszkielecie pracuje za dwóch, mech bojowy potrzebuje żołnierza), autonomiczne zastępują ich na stanowiskach albo bronią same. Roboty trzymaj w hangarach – pod gołym niebem powoli niszczeją, a tam, gdzie miejsca jest mało, zajmują je jak budynki.',
     'Niektóre zdarzenia wymagają decyzji – dopóki jej nie podejmiesz, czas stoi. W ustawieniach możesz ustawić odpowiedzi automatyczne.',
     'Ludzka Unia Jedności zleca kolonii zadania (zakładka IMPERIUM): dostawy, wysłanie ludzi albo zbadanie technologii. Przyjęte zlecenie ma termin i karę, a wykonane daje nagrodę i reputację.',
     'Kampanie reklamowe (zakładka POLITYKA) mogą przyciągnąć nowych kolonistów. Znasz tylko ich koszt i czas trwania – skuteczność trzeba sprawdzić samemu.',
