@@ -52,7 +52,7 @@ export default {
 
   'bldgrp.food': 'FOOD', 'bldgrp.ind': 'INDUSTRY AND SCIENCE', 'bldgrp.pop': 'POPULATION', 'bldgrp.def': 'DEFENCE', 'bldgrp.goal': 'SCENARIO GOAL',
   'branch.food': 'FOOD', 'branch.ind': 'INDUSTRY AND ENERGY', 'branch.pop': 'POPULATION', 'branch.def': 'DEFENCE', 'branch.exp': 'EXPEDITIONS', 'branch.trade': 'TRADE AND POLICY',
-  'tab.allDone': 'All technologies researched', 'tab.count.budowa': 'under construction: {n}', 'tab.count.wyprawy': 'expeditions away: {n}', 'tab.count.rynek': 'orders (offers and accepted): {n}',
+  'tab.tech.done': 'All technologies researched', 'tab.tech.nolab': 'Build a lab to do research', 'tab.tech.nosci': 'The labs are short of scientists', 'tab.tech.idle': 'The labs have no project – choose a technology', 'tab.count.budowa': 'under construction: {n}', 'tab.count.wyprawy': 'expeditions away: {n}', 'tab.count.rynek': 'orders (offers and accepted): {n}',
   'tab.raport': 'REPORT', 'tab.budowa': 'BUILD', 'tab.praca': 'WORKERS', 'tab.prad': 'POWER', 'tab.wyprawy': 'EXPEDITIONS', 'tab.rynek': 'EMPIRE', 'tab.polityka': 'POLICY', 'tab.nauka': 'TECHNOLOGIES', 'tab.statystyki': 'STATISTICS',
   'tab.kolonia': 'COLONY',
   'map.info': 'A top-down view of the colony. Buildings arrange themselves in zones; broken ones blink red, worn ones are darker, and construction sites show their progress. Hover over a building to see its condition.',

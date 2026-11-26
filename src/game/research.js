@@ -61,3 +61,13 @@ export function techDepth(k) {
   const r = TECH[k].req
   return r.length ? 1 + Math.max(...r.map(techDepth)) : 0
 }
+
+// Stan przycisku TECHNOLOGIE (od najważniejszego): nolab – brak laboratorium (przycisk nieaktywny),
+// done – wszystko zbadane, nosci – laboratoriom brakuje naukowców, idle – nic nie jest badane; null – w porządku
+export function techTabState(s, c) {
+  if (!(s.b.lab > 0)) return 'nolab'
+  if (Object.keys(TECH).every(k => !techAvail(s, k) || s.tech[k])) return 'done'
+  if ((c.wCap.lab || 0) - (c.specA.lab || 0) > 0.5) return 'nosci'
+  if (!s.rs) return 'idle'
+  return null
+}

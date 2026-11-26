@@ -38,7 +38,8 @@ export const c = computed(() => calc(game.s))
 
 const persist = () => save(game.s)
 
-export function setTab(t) { ui.tab = t; beep(880, 0.03) }
+// TECHNOLOGIE bez laboratorium są nieaktywne (także skrót klawiszowy)
+export function setTab(t) { if (t === 'nauka' && !(game.s && game.s.b.lab > 0)) return; ui.tab = t; beep(880, 0.03) }
 // from – ekran, z którego przyszliśmy (ZASADY, O GRZE i ZMIANY wracają tam, skąd je otwarto: ekran startowy albo menu)
 export function showScreen(name) { ui.from = ui.screen; ui.screen = name }
 export function closeScreen() { ui.screen = null; ui.from = null }

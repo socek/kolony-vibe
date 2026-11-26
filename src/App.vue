@@ -1,13 +1,18 @@
 <script setup>
 import { watchEffect, watch, ref, nextTick, computed } from 'vue'
-import { ui, game, setTab, syncMusic } from './store.js'
+import { ui, game, c, setTab, syncMusic } from './store.js'
 import { t } from './i18n.js'
 watchEffect(syncMusic)
-import { TABS, TECH } from './game/constants.js'
-import { techAvail } from './game/scenarios.js'
+import { TABS } from './game/constants.js'
+import { techTabState } from './game/research.js'
 // liczniki na przyciskach zakładek: budynki w budowie, trwające wyprawy, zlecenia LUJ (oferty i przyjęte)
-// wszystkie technologie dostępne w scenariuszu są zbadane – przycisk TECHNOLOGIE ma inny kolor
-const allDone = computed(() => Object.keys(TECH).every(k => !techAvail(game.s, k) || game.s.tech[k]))
+// przycisk TECHNOLOGIE: nieaktywny bez laboratorium, zielony – wszystko zbadane, czerwony – brak naukowców, żółty – brak projektu
+const techTab = computed(() => techTabState(game.s, c.value))
+const TECH_CLS = { done: 'alldone', nosci: 'tneg', idle: 'twarn' }
+const tabCls = k => ({ on: ui.tab === k, [TECH_CLS[techTab.value]]: k === 'nauka' && !!TECH_CLS[techTab.value] })
+// rozebrano ostatnie laboratorium, gdy była otwarta zakładka TECHNOLOGIE – wracamy do raportu
+watch(techTab, v => { if (v === 'nolab' && ui.tab === 'nauka') ui.tab = 'raport' })
+const tabTitle = k => counts.value[k] ? t('tab.count.' + k, { n: counts.value[k] }) : k === 'nauka' && techTab.value ? t('tab.tech.' + techTab.value) : null
 const counts = computed(() => ({ budowa: game.s.q.length, wyprawy: (game.s.exp || []).length, rynek: game.s.ord ? game.s.ord.offers.length + game.s.ord.active.length : 0 }))
 import TopStatus from './components/TopStatus.vue'
 import ResourceTiles from './components/ResourceTiles.vue'
@@ -47,7 +52,7 @@ watch(() => ui.turnsDone, async () => {
     <!-- zakładki: na szerokim ekranie menu boczne po lewej, na telefonie rząd przycisków nad treścią -->
     <div class="main">
       <nav class="tabs" :aria-label="t('ui.tabs')">
-        <button v-for="[k, l] in TABS" :key="k" :class="{ on: ui.tab === k, alldone: k === 'nauka' && allDone }" :title="counts[k] ? t('tab.count.' + k, { n: counts[k] }) : k === 'nauka' && allDone ? t('tab.allDone') : null" @click="setTab(k)">{{ l }}<span v-if="counts[k]" class="tcount" aria-hidden="true">{{ counts[k] }}</span></button>
+        <button v-for="[k, l] in TABS" :key="k" :class="tabCls(k)" :disabled="k === 'nauka' && techTab === 'nolab'" :title="tabTitle(k)" @click="setTab(k)">{{ l }}<span v-if="counts[k]" class="tcount" aria-hidden="true">{{ counts[k] }}</span></button>
       </nav>
       <div ref="panel" class="panel"><component :is="PANELS[ui.tab]" /></div>
     </div>

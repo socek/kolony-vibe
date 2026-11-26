@@ -149,13 +149,33 @@ describe('liczniki na zakładkach', () => {
     const w = mount(App)
     expect(w.findAll('.tabs button').find(b => b.text().startsWith('IMPERIUM')).find('.tcount').text()).toBe('3')
   })
-  it('TECHNOLOGIE zmienia kolor, gdy wszystko zbadane', async () => {
+  it('TECHNOLOGIE: nieaktywne bez laboratorium, czerwone bez naukowców, żółte bez projektu, zielone gdy wszystko zbadane', async () => {
     const w = mount(App)
     const tech = () => w.findAll('.tabs button').find(b => b.text() === 'TECHNOLOGIE')
-    expect(tech().classes()).not.toContain('alldone')
+    const cls = () => ['alldone', 'tneg', 'twarn'].filter(x => tech().classes().includes(x))
+    expect(tech().attributes('disabled')).toBeDefined()
+    await tech().trigger('click')
+    expect(ui.tab).toBe('raport')
+    game.s.b.lab = 1; game.s.spec.sci = 0
+    await nextTick()
+    expect(tech().attributes('disabled')).toBeUndefined()
+    expect(cls()).toEqual(['tneg'])
+    expect(tech().attributes('title')).toBe('Laboratoriom brakuje naukowców')
+    game.s.spec.sci = 20
+    await nextTick()
+    expect(cls()).toEqual(['twarn'])
+    game.s.rs = 'graph'
+    await nextTick()
+    expect(cls()).toEqual([])
+    await tech().trigger('click')
+    expect(ui.tab).toBe('nauka')
     for (const k of Object.keys(TECH)) game.s.tech[k] = true
     await nextTick()
-    expect(tech().classes()).toContain('alldone')
+    expect(cls()).toEqual(['alldone'])
+    game.s.b.lab = 0 // rozebrane laboratorium – powrót do raportu
+    await nextTick(); await nextTick()
+    expect(tech().attributes('disabled')).toBeDefined()
+    expect(ui.tab).toBe('raport')
   })
 })
 

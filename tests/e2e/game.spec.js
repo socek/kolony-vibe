@@ -22,6 +22,14 @@ const newGame = async page => {
   await page.getByRole('button', { name: 'ROZPOCZNIJ' }).click()
   await page.getByRole('button', { name: 'DO DZIEŁA!' }).click()
 }
+// bez laboratorium zakładka TECHNOLOGIE jest nieaktywna – laboratorium z menu deweloperskiego
+const giveLab = async page => {
+  await page.evaluate(() => { location.hash = '#iddqd' })
+  await page.getByRole('button', { name: 'DEV' }).click()
+  await page.getByLabel('Laboratorium', { exact: true }).fill('1')
+  await page.getByLabel('Laboratorium', { exact: true }).press('Enter')
+  await page.getByRole('button', { name: 'ZAMKNIJ' }).click()
+}
 const tab = (page, name) => page.locator('.tabs').getByRole('button', { name, exact: true }).click()
 const card = (page, text) => page.locator('.card', { hasText: text })
 
@@ -107,6 +115,7 @@ test('na telefonie dolny pasek mieści się w jednym rzędzie', async ({ page })
 
 test('kolejka badań w zakładce TECHNOLOGIE', async ({ page }) => {
   await newGame(page)
+  await giveLab(page)
   await tab(page, 'TECHNOLOGIE')
   for (const k of ['graph', 'auto']) {
     await page.locator('[data-tech="' + k + '"]').click()
@@ -296,6 +305,7 @@ test('O GRZE: wstążka GitHub i linki do YouTube i Twitcha', async ({ page }) =
 test('na telefonie dolny pasek jest nad listą technologii', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 })
   await newGame(page)
+  await giveLab(page)
   await tab(page, 'TECHNOLOGIE')
   // przewiń tak, żeby kafelek technologii znalazł się dokładnie pod dolnym paskiem
   const hit = await page.evaluate(() => {
@@ -314,6 +324,7 @@ test('na telefonie dolny pasek jest nad listą technologii', async ({ page }) =>
 test('opis wybranej technologii otwiera się w okienku na wierzchu drzewa', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 })
   await newGame(page)
+  await giveLab(page)
   await tab(page, 'TECHNOLOGIE')
   await page.locator('[data-tech="cannon"]').click()
   const pop = page.getByRole('dialog', { name: 'Działa magnetyczne' })
@@ -393,8 +404,8 @@ test('skróty klawiszowe: spacja, W, cyfry i Esc', async ({ page }) => {
   await expect(page.locator('.tabs button.on')).toHaveText('BUDOWA')
   await page.keyboard.press('0')
   await expect(page.locator('.tabs button.on')).toHaveText('KOLONIA')
-  await page.keyboard.press('8')
-  await expect(page.locator('.tabs button.on')).toHaveText('TECHNOLOGIE')
+  await page.keyboard.press('8') // bez laboratorium TECHNOLOGIE są nieaktywne
+  await expect(page.locator('.tabs button.on')).toHaveText('KOLONIA')
   await page.keyboard.press('Escape')
   await expect(page.getByRole('heading', { name: 'MENU' })).toBeVisible()
   await page.keyboard.press('Escape')
@@ -576,3 +587,16 @@ test('ELEKTRYCZNOŚĆ: odłączenie farm zatrzymuje ich zużycie prądu', async 
   await farm.locator('input[type=range]').fill('0')
   await expect(farm).toContainText('WYŁĄCZONE')
 })
+
+test('TECHNOLOGIE: nieaktywne bez laboratorium, potem żółte bez projektu', async ({ page }) => {
+  await newGame(page)
+  const btn = page.locator('.tabs').getByRole('button', { name: 'TECHNOLOGIE', exact: true })
+  await expect(btn).toBeDisabled()
+  await expect(btn).toHaveAttribute('title', 'Zbuduj laboratorium, żeby prowadzić badania')
+  await giveLab(page)
+  await expect(btn).toBeEnabled()
+  await expect(btn).toHaveClass(/tneg|twarn/)
+  await btn.click()
+  await expect(page.locator('.tabs button.on')).toHaveText('TECHNOLOGIE')
+})
+

@@ -97,7 +97,7 @@ export default {
   'tech.propa.n': 'Propaganda holo\u00adgraficzna',
   'tech.propa.d': 'Kampanie reklamowe są o 30% tańsze. Odblokowuje kampanię: Loteria biletów kolonijnych',  'bldgrp.food': 'ŻYWNOŚĆ', 'bldgrp.ind': 'PRZEMYSŁ I NAUKA', 'bldgrp.pop': 'LUDNOŚĆ', 'bldgrp.def': 'OBRONA', 'bldgrp.goal': 'CEL SCENARIUSZA',
   'branch.food': 'ŻYWNOŚĆ', 'branch.ind': 'PRZEMYSŁ I ENERGIA', 'branch.pop': 'LUDNOŚĆ', 'branch.def': 'OBRONA', 'branch.exp': 'WYPRAWY', 'branch.trade': 'HANDEL I POLITYKA',
-  'tab.allDone': 'Wszystkie technologie zbadane', 'tab.count.budowa': 'w budowie: {n}', 'tab.count.wyprawy': 'wypraw w drodze: {n}', 'tab.count.rynek': 'zlecenia (oferty i przyjęte): {n}',
+  'tab.tech.done': 'Wszystkie technologie zbadane', 'tab.tech.nolab': 'Zbuduj laboratorium, żeby prowadzić badania', 'tab.tech.nosci': 'Laboratoriom brakuje naukowców', 'tab.tech.idle': 'Laboratoria nie mają projektu – wybierz technologię', 'tab.count.budowa': 'w budowie: {n}', 'tab.count.wyprawy': 'wypraw w drodze: {n}', 'tab.count.rynek': 'zlecenia (oferty i przyjęte): {n}',
   'tab.raport': 'RAPORT', 'tab.budowa': 'BUDOWA', 'tab.praca': 'PRACOWNICY', 'tab.prad': 'ELEKTRYCZNOŚĆ', 'tab.wyprawy': 'WYPRAWY', 'tab.rynek': 'IMPERIUM', 'tab.polityka': 'POLITYKA', 'tab.nauka': 'TECHNOLOGIE', 'tab.statystyki': 'STATYSTYKI',
   'tab.kolonia': 'KOLONIA',
   'map.info': 'Widok kolonii z góry. Budynki ustawiają się same w strefach; zepsute migają na czerwono, zużyte są ciemniejsze, a place budowy pokazują postęp. Najedź na budynek, żeby zobaczyć jego stan.',
