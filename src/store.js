@@ -1,7 +1,7 @@
 import { moveJob, shiftJob, setLim, movePwr, shiftPwr, setPlim, newSite, moveSite, shiftSite, setSiteLim } from './game/jobs.js'
 import { t } from './i18n.js'
 import { reactive, computed } from 'vue'
-import { BLD, TECH, DAYS, batCapOf } from './game/constants.js'
+import { BLD, TECH, DAYS, batCapOf, marketPrices } from './game/constants.js'
 import { calc } from './game/calc.js'
 import { newState, save, load } from './game/state.js'
 import { endTurn, clampStore, snapshot } from './game/turn.js'
@@ -82,11 +82,7 @@ export function demolish(k) {
   beep(180, 0.08); persist()
 }
 
-export function prices(k) {
-  const s = game.s, p = s.pr[k]
-  const ex = s.tech.exchange
-  return { sell: p * (s.b.port ? 1.15 : 1) * (ex ? 1.1 : 1), buy: p * 1.3 * (s.b.port ? 0.9 : 1) * (ex ? 0.9 : 1) }
-}
+export const prices = k => marketPrices(game.s, k)
 export function sell(k) { const s = game.s; s[k] -= ui.qty; s.cr += prices(k).sell * ui.qty; beep(740, 0.05); persist() }
 export function buy(k) { const s = game.s; s.cr -= prices(k).buy * ui.qty; s[k] += ui.qty; beep(740, 0.05); persist() }
 

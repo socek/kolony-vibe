@@ -3,6 +3,7 @@ export default {
   'log.wip': 'in preparation',
   'log.v.0.5': '0.5 (in development)',
   'log.items.0.5': [
+    'On the market buying is always more expensive than selling. Before, the spaceport together with the Interstellar exchange flipped the prices, so buying and reselling made money. Now the spaceport and the exchange each improve every price by 5%.',
     'The TECHNOLOGIES button shows the research state: disabled without a lab (the 8 key too), red – the labs are short of scientists, yellow – nothing is being researched, green – everything researched. The button tooltip explains which.',
     'In the WORKERS tab each job shows its effect at the current people limit – e.g. “effect: +24 t of food/day”, “+23 kWh/day”, “1 specialist every 4 days”, and for builders “2 of 3 buildings under construction – crews: Farm 100%, Module 40%, Store 0%” – and it updates live as you move the slider.',
     'HUU orders no longer ask for the technologies of the scenario goal (on Asteroid Tick-Tock: Quantum chronometry, Time loops, Day Stretcher). Such offers also disappear from saved games; orders already accepted stay.',

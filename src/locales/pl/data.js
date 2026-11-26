@@ -93,7 +93,7 @@ export default {
   'tech.stretch.n': 'Rozciągacz Doby',
   'tech.stretch.d': 'Rozciąga dzień Jubileuszu do 48 godzin – cel scenariusza Asteroida Tik-Tak.',
   'tech.exchange.n': 'Giełda między\u00adgwiezdna',
-  'tech.exchange.d': 'Ceny na rynku lepsze o 10% i handel partiami po 500 t',
+  'tech.exchange.d': 'Ceny na rynku lepsze o 5% i handel partiami po 500 t',
   'tech.propa.n': 'Propaganda holo\u00adgraficzna',
   'tech.propa.d': 'Kampanie reklamowe są o 30% tańsze. Odblokowuje kampanię: Loteria biletów kolonijnych',  'bldgrp.food': 'ŻYWNOŚĆ', 'bldgrp.ind': 'PRZEMYSŁ I NAUKA', 'bldgrp.pop': 'LUDNOŚĆ', 'bldgrp.def': 'OBRONA', 'bldgrp.goal': 'CEL SCENARIUSZA',
   'branch.food': 'ŻYWNOŚĆ', 'branch.ind': 'PRZEMYSŁ I ENERGIA', 'branch.pop': 'LUDNOŚĆ', 'branch.def': 'OBRONA', 'branch.exp': 'WYPRAWY', 'branch.trade': 'HANDEL I POLITYKA',

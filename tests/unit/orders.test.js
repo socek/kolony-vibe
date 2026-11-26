@@ -1,6 +1,6 @@
 import { describe, it, expect, afterEach, vi } from 'vitest'
 import { newState, migrate } from '../../src/game/state.js'
-import { TECH } from '../../src/game/constants.js'
+import { TECH, marketPrices } from '../../src/game/constants.js'
 import { makeOffer, accept, canAccept, deliver, canDeliver, tickOrders, ensureOrders } from '../../src/game/orders.js'
 import { fixRandom } from './helpers.js'
 
@@ -84,5 +84,14 @@ describe('zlecenia LUJ', () => {
     const { s } = migrate(o)
     expect(s.ord.offers.map(x => x.id)).toEqual([2, 3])
     expect(s.ord.active).toHaveLength(1)
+  })
+})
+
+describe('ceny rynkowe', () => {
+  it('zakup jest droższy od sprzedaży przy każdym połączeniu portu i giełdy', () => {
+    for (const port of [0, 1]) for (const exchange of [false, true]) {
+      const s = { pr: { food: 4, min: 6 }, b: { port }, tech: { exchange } }
+      for (const k of ['food', 'min']) { const p = marketPrices(s, k); expect(p.buy).toBeGreaterThan(p.sell) }
+    }
   })
 })

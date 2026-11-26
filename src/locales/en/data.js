@@ -47,7 +47,7 @@ export default {
   'tech.chrono1.n': 'Quantum chronometry', 'tech.chrono1.d': 'The first step towards the Day Stretcher. Labs cope better with time anomalies (half the losses).',
   'tech.chrono2.n': 'Time loops', 'tech.chrono2.d': 'Tames the time loops – anomalies help more often than they harm.',
   'tech.stretch.n': 'Day Stretcher', 'tech.stretch.d': 'Stretches the Jubilee day to 48 hours – the goal of the Asteroid Tick-Tock scenario.',
-  'tech.exchange.n': 'Interstellar exchange', 'tech.exchange.d': 'Market prices 10% better and trading in batches of 500 t',
+  'tech.exchange.n': 'Interstellar exchange', 'tech.exchange.d': 'Market prices 5% better and trading in batches of 500 t',
   'tech.propa.n': 'Holographic propaganda', 'tech.propa.d': 'Advertising campaigns are 30% cheaper. Unlocks the campaign: Colony ticket lottery',
 
   'bldgrp.food': 'FOOD', 'bldgrp.ind': 'INDUSTRY AND SCIENCE', 'bldgrp.pop': 'POPULATION', 'bldgrp.def': 'DEFENCE', 'bldgrp.goal': 'SCENARIO GOAL',
