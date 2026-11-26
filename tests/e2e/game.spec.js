@@ -403,9 +403,9 @@ test('skróty klawiszowe: spacja, W, cyfry i Esc', async ({ page }) => {
   await page.keyboard.press('2')
   await expect(page.locator('.tabs button.on')).toHaveText('BUDOWA')
   await page.keyboard.press('0')
-  await expect(page.locator('.tabs button.on')).toHaveText('KOLONIA')
+  await expect(page.locator('.tabs button.on')).toHaveText('MAPA')
   await page.keyboard.press('8') // bez laboratorium TECHNOLOGIE są nieaktywne
-  await expect(page.locator('.tabs button.on')).toHaveText('KOLONIA')
+  await expect(page.locator('.tabs button.on')).toHaveText('MAPA')
   await page.keyboard.press('Escape')
   await expect(page.getByRole('heading', { name: 'MENU' })).toBeVisible()
   await page.keyboard.press('Escape')
@@ -508,11 +508,11 @@ test('udostępnianie wyniku: tekst w schowku i obrazek', async ({ page, context 
   if (process.env.SHOT) await d.saveAs(process.env.SHOT)
 })
 
-test('zakładka KOLONIA: mapa z budynkami i placem budowy', async ({ page }) => {
+test('zakładka MAPA: mapa z budynkami i placem budowy', async ({ page }) => {
   await newGame(page)
   await tab(page, 'BUDOWA')
   await page.getByRole('button', { name: 'BUDUJ' }).first().click()
-  await tab(page, 'KOLONIA')
+  await tab(page, 'MAPA')
   // Księżyc na starcie: 3 farmy, 2 elektrownie, 4 baterie, chłodnia, magazyn, kopalnia, 2 moduły = 14 budynków
   await expect(page.locator('.mtile:not(.site)')).toHaveCount(14)
   await expect(page.locator('.mtile.site')).toHaveCount(1)

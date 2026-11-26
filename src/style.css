@@ -189,7 +189,7 @@ html[data-contrast] .card{border-top-color:#888}
 .law{margin-top:8px;padding:4px 6px;border-left:3px solid transparent}.law.on{border-left-color:var(--yellow);background:var(--deep)}
 .savecode{width:100%;min-height:70px;margin-top:6px;font-family:'VT323',monospace;font-size:15px;background:var(--deep);color:var(--white);border:1px solid var(--text);word-break:break-all}
 .filebtn{font-size:21px;background:var(--text);color:var(--screen);padding:4px 10px;cursor:pointer}.filebtn:hover{background:var(--white)}.filebtn input{display:none}
-/* mapa kolonii (zakładka KOLONIA) */
+/* mapa kolonii (zakładka MAPA) */
 .cmap{position:relative;overflow:hidden;padding:10px;border:2px solid var(--text);background:#4a4a5a;background-image:radial-gradient(rgba(255,255,255,.08) 1px,transparent 1px);background-size:12px 12px;min-height:200px}
 .cmap.ground-purr{background-color:#3d6b3a}.cmap.ground-splash{background-color:#2a5d8a}.cmap.ground-sill{background-color:#101030;background-image:radial-gradient(#fff 1px,transparent 1px);background-size:37px 29px}
 .cmap.ground-ice{background-color:#7c9cb0}.cmap.ground-ticktock{background-color:#4b3a6e}.cmap.ground-sandbox{background-color:#9a8450}

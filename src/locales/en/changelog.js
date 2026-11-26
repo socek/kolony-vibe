@@ -3,6 +3,7 @@ export default {
   'log.wip': 'in preparation',
   'log.v.0.5': '0.5 (in development)',
   'log.items.0.5': [
+    'The COLONY tab is now called MAP and is always last on the bar (the 0 key still opens it). Hangars can be built without the Robotics technology.',
     'New ROBOTS tab (active when the colony has robots or hangars): how many robots of which type there are, how many work, how many hangars, how many robots are in hangars and how many outside, and what they add – food and minerals per day and defence points – and how much power they use.',
     'The Research tile at the top shows the technology being researched and in how many days it will be done (or “stalled” when the labs are not working), and “no project” when the labs have nothing to do.',
     'Docked ships trade robots – one at a time, at a price based on minerals and factory work, with a random multiplier for each stay. A ship sometimes brings robots for sale, and each robot takes 5 t of the hold. Bought robots work at once, even without the technology. The Empire does not trade robots.',

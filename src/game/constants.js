@@ -23,7 +23,7 @@ export const BLD = {
   shield: { cr: 180, mi: 90, w: 0, en: 0.5, crew: 6, bt: 60, req: 'shield' },
   // fabryka robotów: p – punkty produkcji dziennie (robot kosztuje kilka punktów i minerały); hangar mieści HANGAR_CAP robotów
   factory: { cr: 400, mi: 200, w: 8, en: 5, p: 1, crew: 8, bt: 90, req: 'robotics' },
-  hangar: { cr: 120, mi: 80, w: 0, en: 0.5, crew: 4, bt: 20, req: 'robotics' },
+  hangar: { cr: 120, mi: 80, w: 0, en: 0.5, crew: 4, bt: 20 },
   // --- budynki tylko w niektórych scenariuszach (sc) ---
   fence: { cr: 180, mi: 60, w: 3, en: 1, crew: 4, bt: 25, sc: ['purr'] },
   pen: { cr: 150, mi: 40, w: 3, en: 0.5, crew: 4, bt: 20, sc: ['purr'] },
@@ -112,7 +112,8 @@ export const robOut = s => Math.max(0, robTotal(s) - hangarCap(s))
 export const JOBS = ['build', 'repair', 'farm', 'farm2', 'synth', 'power', 'power2', 'mine', 'mine2', 'school', 'hosp', 'rec', 'lab', 'port', 'gun', 'hunt', 'kelp', 'geo', 'icefac', 'fence', 'pen', 'gallery', 'factory']
 // domyślna kolejność zadań (wyżej = pierwsze dostaje ludzi); gracz zmienia ją w zakładce PRACOWNICY
 export const JOB_ORDER = ['repair', 'farm', 'farm2', 'synth', 'kelp', 'hunt', 'power', 'power2', 'geo', 'build', 'mine', 'mine2', 'icefac', 'factory', 'lab', 'hosp', 'school', 'rec', 'port', 'gun', 'fence', 'pen', 'gallery']
-export const TABS = [['raport'], ['budowa'], ['praca'], ['prad'], ['wyprawy'], ['rynek'], ['polityka'], ['nauka'], ['statystyki'], ['kolonia'], ['statek'], ['fabryka'], ['roboty']]
+export const TABS = [['raport'], ['budowa'], ['praca'], ['prad'], ['wyprawy'], ['rynek'], ['polityka'], ['nauka'], ['statystyki'], ['statek'], ['fabryka'], ['roboty'], ['kolonia']]
+// zakładka „kolonia” (MAPA) jest zawsze ostatnia
 export const RATIONS = [[0.75], [1], [1.25]]
 export const MDAYS = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31]
 

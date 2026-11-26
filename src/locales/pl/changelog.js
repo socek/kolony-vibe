@@ -3,6 +3,7 @@ export default {
   'log.wip': 'w przygotowaniu',
   'log.v.0.5': '0.5 (in development)',
   'log.items.0.5': [
+    'Zakładka KOLONIA nazywa się teraz MAPA i jest zawsze ostatnia na pasku (skrót 0 nadal ją otwiera). Hangary można budować bez technologii Robotyka.',
     'Nowa zakładka ROBOTY (aktywna, gdy kolonia ma roboty albo hangary): ile i jakich robotów jest, ile pracuje, ile hangarów, ile robotów stoi w hangarach, a ile na zewnątrz, oraz ile dodają – żywności i minerałów dziennie oraz punktów obrony – i ile prądu zużywają.',
     'Kafelek Badania na górze pokazuje aktualnie badaną technologię i za ile dni będzie gotowa (albo „stoi”, gdy laboratoria nie pracują), a gdy laboratoria nie mają projektu – „brak projektu”.',
     'Na statkach w doku można handlować robotami – po sztuce, za cenę zależną od minerałów i pracy fabryki, z losowym mnożnikiem na każdy postój. Statek czasem przywozi roboty na sprzedaż, a każdy robot zajmuje 5 t ładowni. Kupione roboty działają od razu, także bez technologii. W Imperium robotami się nie handluje.',
