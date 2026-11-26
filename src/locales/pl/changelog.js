@@ -3,6 +3,7 @@ export default {
   'log.wip': 'w przygotowaniu',
   'log.v.0.5': '0.5 (in development)',
   'log.items.0.5': [
+    'Zlecenia LUJ nie żądają technologii z celu scenariusza (na Asteroidzie Tik-Tak: Chronometria kwantowa, Pętle czasowe, Rozciągacz Doby). Takie oferty znikają też z zapisanych gier; już przyjęte zlecenia zostają.',
     'Na Stacji Parapet-3 (bez kopalń) nie ma już technologii Wiertła głębinowe – sonary geologiczne można tam badać bez niej. W zapisanych grach wiertła wypadają z kolejki badań.',
     'Cele wypraw i miejsca nowych złóż mają własne nazwy w każdym scenariuszu – np. nory mruczków na Mruczysku, podwodne groty na Chlupotce, kometa przy Stacji Parapet-3. Czas, szansa i ryzyko wypraw się nie zmieniły.',
     'Komunikat o zatrzymaniu przewijania jest w wybranym języku (wcześniej zawsze po polsku).',

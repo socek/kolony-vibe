@@ -30,7 +30,8 @@ export function makeOffer(s) {
   const kinds = ['food', 'min', 'people', 'tech', ...(s.b.port ? ['energy'] : [])]
   let kind = pick(kinds), tech = null
   if (kind === 'tech') {
-    tech = pick(Object.keys(TECH).filter(k => techIn(s, k) && !s.tech[k] && k !== s.rs)) || null
+    // bez technologii scenariuszowych – to droga do celu scenariusza (np. Rozciągacz Doby), za którą LUJ nie powinna płacić
+    tech = pick(Object.keys(TECH).filter(k => techIn(s, k) && !TECH[k].sc && !s.tech[k] && k !== s.rs)) || null
     if (!tech) kind = 'food'
   }
   const amount = { food: R(120 * scale / 10) * 10, min: R(100 * scale / 10) * 10, energy: R(80 * scale / 10) * 10, people: R(5 + 5 * scale), tech: 0 }[kind]

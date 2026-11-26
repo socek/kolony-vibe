@@ -1,5 +1,6 @@
 import { describe, it, expect, afterEach, vi } from 'vitest'
-import { newState } from '../../src/game/state.js'
+import { newState, migrate } from '../../src/game/state.js'
+import { TECH } from '../../src/game/constants.js'
 import { makeOffer, accept, canAccept, deliver, canDeliver, tickOrders, ensureOrders } from '../../src/game/orders.js'
 import { fixRandom } from './helpers.js'
 
@@ -68,5 +69,20 @@ describe('zlecenia LUJ', () => {
     for (let i = 0; i < 3; i++) { const x = makeOffer(s); accept(s, x.id) }
     const x = makeOffer(s)
     expect(canAccept(s, x.id)).toMatch(/najwyżej 3/)
+  })
+
+  it('zlecenia nie dotyczą technologii z celu scenariusza (Tik-Tak: Rozciągacz Doby)', () => {
+    const s = newState('ticktock'), seen = new Set()
+    for (let i = 0; i < 400; i++) { const x = makeOffer(s); if (x.kind === 'tech') seen.add(x.tech) }
+    expect(seen.size).toBeGreaterThan(5)
+    for (const k of seen) expect(TECH[k].sc, k).toBeUndefined()
+  })
+
+  it('stary zapis: oferty na technologię scenariuszową znikają, przyjęte zostają', () => {
+    const o = JSON.parse(JSON.stringify(newState('ticktock')))
+    o.ord = { rep: 50, next: 15, seq: 3, offers: [{ id: 1, kind: 'tech', tech: 'stretch' }, { id: 2, kind: 'tech', tech: 'med' }, { id: 3, kind: 'food' }], active: [{ id: 4, kind: 'tech', tech: 'chrono1' }] }
+    const { s } = migrate(o)
+    expect(s.ord.offers.map(x => x.id)).toEqual([2, 3])
+    expect(s.ord.active).toHaveLength(1)
   })
 })
