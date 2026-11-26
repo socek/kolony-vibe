@@ -2,8 +2,8 @@
 import { t, locale } from '../../i18n.js'
 import { computed } from 'vue'
 import { useDragList } from '../../dragList.js'
-import { game, c, specTarget, dismiss, moveTo, shift, limit } from '../../store.js'
-import { specDeficit, specPosts, trainPick, isAuto } from '../../game/specialists.js'
+import { game, c, specTarget, dismiss, specTo, specShift, moveTo, shift, limit } from '../../store.js'
+import { specDeficit, specPosts, trainPick, isAuto, specOrder } from '../../game/specialists.js'
 import { INFRA, SPEC, jobOrder, limOf, jobName } from '../../game/constants.js'
 import { scenarioOf } from '../../game/scenarios.js'
 import { fmt } from '../../game/format.js'
@@ -18,6 +18,10 @@ const s = computed(() => game.s)
 const def = computed(() => specDeficit(s.value, c.value))
 const posts = computed(() => specPosts(s.value, c.value))
 const pick = computed(() => trainPick(s.value, c.value))
+// priorytet szkół: kolejność specjalizacji (przeciąganie jak w kolejce budowy)
+const specKeys = () => specOrder(s.value)
+const { drag: sDrag, view: sView, start: startSpecDrag } = useDragList(specKeys, 'spec', specTo)
+const specs = computed(() => (sView.value || specKeys()).map(T => ({ T, x: SPEC[T] })))
 // ile dni szkoły będą nadrabiać brak przy obecnym tempie
 const catchUp = computed(() => c.value.train > 0 ? Math.ceil(def.value.total / c.value.train) : Infinity)
 // ostrzeżenie: stoją laboratoria/szpitale albo szkoły nie nadążają z celem ustawionym ręcznie (ponad 30 dni nadrabiania).
@@ -54,11 +58,13 @@ const setLimit = (j, v) => limit(j.k, v >= j.max ? null : v)
   <div class="card">
     <div class="t">{{ t('wt.spec') }}</div>
     <div class="small">{{ t('wt.specInfo') }}</div>
-    <div v-for="(x, T) in SPEC" :key="T" class="spec">
-      <div class="row"><span>{{ x.n }}: {{ (s.spec || {})[T] || 0 }} / {{ t('wt.target', { n: def.tg[T] }) }} <span class="small" :class="isAuto(s, T) ? 'sub' : 'warn'">({{ isAuto(s, T) ? 'AUTO' : t('wt.manual') }}, {{ t('wt.posts', { n: posts[T] }) }})</span></span>
+    <div v-for="({ T, x }, i) in specs" :key="T" class="spec job" :class="{ dragging: sDrag === T }" :data-spec="T">
+      <div class="row"><span><span class="drag" :title="t('wt.drag')" :aria-label="t('wt.drag')" @pointerdown="startSpecDrag($event, T)">≡</span>{{ i + 1 }}. {{ x.n }}: {{ (s.spec || {})[T] || 0 }} / {{ t('wt.target', { n: def.tg[T] }) }} <span class="small" :class="isAuto(s, T) ? 'sub' : 'warn'">({{ isAuto(s, T) ? 'AUTO' : t('wt.manual') }}, {{ t('wt.posts', { n: posts[T] }) }})</span></span>
         <span v-if="def.by[T] > 0" class="small" :class="T === 'sci' ? 'neg' : 'warn'">{{ t('wt.lack', { n: def.by[T] }) }}</span></div>
       <div class="small">{{ x.jobs.map(j => jobName(j)).join(', ') }}</div>
       <div class="pr">
+        <button :disabled="i === 0" :title="t('wt.specUp')" :aria-label="t('wt.specUp')" @click="specShift(T, -1)">▲</button>
+        <button :disabled="i === specs.length - 1" :title="t('wt.specDown')" :aria-label="t('wt.specDown')" @click="specShift(T, 1)">▼</button>
         <button :title="t('wt.lower')" @click="specTarget(T, -1)">−</button>
         <button :title="t('wt.raise')" @click="specTarget(T, 1)">+</button>
         <button :class="{ on: isAuto(s, T) }" @click="specTarget(T, null)">AUTO</button>

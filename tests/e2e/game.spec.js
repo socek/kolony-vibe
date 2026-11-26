@@ -532,6 +532,25 @@ test('PRACOWNICY: przeciąganie zmienia kolejność zadań', async ({ page }) =>
   expect(await page.evaluate(() => JSON.parse(localStorage.getItem('kolony-vibe-v2')).order.indexOf(document.querySelector('[data-job]').dataset.job))).toBeLessThan(2)
 })
 
+test('PRACOWNICY: priorytet szkół – naukowcy pierwsi, przeciąganie i ▲ ▼ zmieniają kolejność', async ({ page }) => {
+  await newGame(page)
+  await page.getByRole('button', { name: 'PRACOWNICY', exact: true }).click()
+  const order = () => page.locator('[data-spec]').evaluateAll(els => els.map(e => e.dataset.spec))
+  expect(await order()).toEqual(['sci', 'eng', 'sol'])
+  const h = page.locator('[data-spec="sol"] .drag'), top = page.locator('[data-spec="sci"]')
+  await top.evaluate(el => el.scrollIntoView({ block: 'start' }))
+  const hb = await h.boundingBox(), tb = await top.boundingBox()
+  await page.mouse.move(hb.x + hb.width / 2, hb.y + hb.height / 2)
+  await page.mouse.down()
+  await page.mouse.move(tb.x + 20, tb.y + 4, { steps: 12 })
+  await page.mouse.up()
+  expect(await order()).toEqual(['sol', 'sci', 'eng'])
+  await page.locator('[data-spec="eng"]').getByRole('button', { name: 'Wyżej (szkoły kształcą wcześniej)' }).click()
+  expect(await order()).toEqual(['sol', 'eng', 'sci'])
+  expect(await page.evaluate(() => JSON.parse(localStorage.getItem('kolony-vibe-v2')).specOrd)).toEqual(['sol', 'eng', 'sci'])
+  await page.locator('.card', { has: page.locator('[data-spec]') }).screenshot({ path: process.env.SHOT || 'test-results/spec-order.png' })
+})
+
 test('BUDOWA: przeciąganie zmienia kolejność placów budowy', async ({ page }) => {
   await newGame(page)
   await tab(page, 'BUDOWA')

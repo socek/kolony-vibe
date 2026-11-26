@@ -19,7 +19,7 @@ import { pickHint } from './game/hints.js'
 import { toggleLaw } from './game/laws.js'
 import { saveSlot, loadSlot, deleteSlot, importText } from './game/saves.js'
 import { track } from './analytics.js'
-import { specTargets, setSpecTarget, dismissSpec } from './game/specialists.js'
+import { specTargets, setSpecTarget, dismissSpec, moveSpec, shiftSpec } from './game/specialists.js'
 import { playTheme, themeFor } from './game/music.js'
 import { buildBlock, endless } from './game/scenarios.js'
 import { BADGES, newBadges } from './game/badges.js'
@@ -100,6 +100,9 @@ export function specTarget(T, d) {
   beep(600, 0.03); persist()
 }
 export function dismiss(T) { if (dismissSpec(game.s, T)) { beep(300, 0.06); persist() } }
+// priorytet szkół: kolejność specjalizacji
+export function specTo(T, before) { if (moveSpec(game.s, T, before)) { beep(600, 0.03); persist() } }
+export function specShift(T, d) { if (shiftSpec(game.s, T, d)) { beep(600, 0.03); persist() } }
 // kolejność zadań i limity ludzi
 export function moveTo(k, before) { moveJob(game.s, k, before); beep(600, 0.03); persist() }
 export function shift(k, d, visible) { if (shiftJob(game.s, k, d, visible)) { beep(600, 0.03); persist() } }

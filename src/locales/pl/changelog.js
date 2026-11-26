@@ -3,6 +3,7 @@ export default {
   'log.wip': 'w przygotowaniu',
   'log.v.0.5': '0.5 (in development)',
   'log.items.0.5': [
+    'Priorytet szkół: w zakładce PRACOWNICY ustawisz kolejność specjalizacji (przeciąganie za ≡ albo ▲ ▼) – szkoły kształcą najpierw pierwszą z listy, której brakuje do celu. Domyślnie najważniejsi są naukowcy, potem inżynierowie i żołnierze (wcześniej szkoły wybierały specjalizację z największym brakiem).',
     'Raport dnia ostrzega, gdy brakuje inżynierów do celu (budowy, naprawy, kopalnie i elektrownie tracą wtedy premię specjalistów).'
   ],
   'log.v.0.4': '0.4',

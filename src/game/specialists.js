@@ -26,12 +26,27 @@ export function specDeficit(s, c) {
   return { by, total, tg }
 }
 
-// kogo szkolić: specjalizację z największym brakiem (względem celu), albo null, gdy cele są osiągnięte
+// Priorytet szkół (s.specOrd): kolejność specjalizacji – szkoły kształcą pierwszą z listy, której brakuje do celu.
+// Brakujące w zapisie (stare gry) – na końcu w domyślnej kolejności SPEC (naukowcy, inżynierowie, żołnierze).
+export const specOrder = s => { const K = Object.keys(SPEC), o = (s.specOrd || []).filter(k => K.includes(k)); return [...o, ...K.filter(k => !o.includes(k))] }
+// przesuwa specjalizację k tuż przed before (null = na koniec)
+export function moveSpec(s, k, before) {
+  if (k === before) return false
+  const o = specOrder(s).filter(x => x !== k), i = before == null ? -1 : o.indexOf(before)
+  o.splice(i < 0 ? o.length : i, 0, k)
+  s.specOrd = o
+  return true
+}
+export function shiftSpec(s, k, d) {
+  const o = specOrder(s), i = o.indexOf(k), j = i + d
+  if (i < 0 || j < 0 || j >= o.length) return false
+  return moveSpec(s, k, d < 0 ? o[j] : (o[j + 1] ?? null))
+}
+
+// kogo szkolić: pierwszą według priorytetu specjalizację poniżej celu, albo null, gdy cele są osiągnięte
 export function trainPick(s, c) {
-  const { by, tg } = specDeficit(s, c)
-  let best = null, bv = 0
-  for (const T in SPEC) { const v = by[T] / Math.max(1, tg[T]); if (by[T] > 0 && v > bv) { best = T; bv = v } }
-  return best
+  const { by } = specDeficit(s, c)
+  return specOrder(s).find(T => by[T] > 0) ?? null
 }
 
 export function setSpecTarget(s, T, v) {

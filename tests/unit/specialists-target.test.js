@@ -2,7 +2,7 @@ import { describe, it, expect } from 'vitest'
 import { newState } from '../../src/game/state.js'
 import { calc } from '../../src/game/calc.js'
 import { endTurn } from '../../src/game/turn.js'
-import { specPosts, specTargets, specDeficit, trainPick, setSpecTarget, dismissSpec } from '../../src/game/specialists.js'
+import { specPosts, specTargets, specDeficit, trainPick, setSpecTarget, dismissSpec, specOrder, moveSpec, shiftSpec } from '../../src/game/specialists.js'
 
 const fresh = () => { const s = newState('moon'); s.mor = 60; return s }
 
@@ -19,8 +19,29 @@ describe('cele specjalistów', () => {
     s.lim.lab = 0
     expect(specPosts(s, calc(s)).sci).toBeLessThan(before)
   })
-  it('szkoły kształcą specjalizację z największym brakiem', () => {
-    const s = fresh(); s.spec = { sci: 0, eng: 10, sol: 10 }
+  it('domyślny priorytet szkół: naukowcy, inżynierowie, żołnierze', () => {
+    expect(specOrder(fresh())).toEqual(['sci', 'eng', 'sol'])
+  })
+  it('szkoły kształcą pierwszą według priorytetu specjalizację poniżej celu', () => {
+    const s = fresh(); s.spec = { sci: 4, eng: 0, sol: 0 }
+    setSpecTarget(s, 'sci', 5); setSpecTarget(s, 'eng', 10); setSpecTarget(s, 'sol', 10)
+    expect(trainPick(s, calc(s))).toBe('sci')
+    moveSpec(s, 'sol', 'sci')
+    expect(specOrder(s)).toEqual(['sol', 'sci', 'eng'])
+    expect(trainPick(s, calc(s))).toBe('sol')
+    s.spec.sol = 10
+    expect(trainPick(s, calc(s))).toBe('sci')
+  })
+  it('przesuwanie priorytetu ▲ ▼', () => {
+    const s = fresh()
+    expect(shiftSpec(s, 'sci', -1)).toBe(false)
+    expect(shiftSpec(s, 'sol', -1)).toBe(true)
+    expect(specOrder(s)).toEqual(['sci', 'sol', 'eng'])
+    expect(shiftSpec(s, 'sci', 1)).toBe(true)
+    expect(specOrder(s)).toEqual(['sol', 'sci', 'eng'])
+  })
+  it('naukowcy domyślnie przed innymi, nawet przy mniejszym względnym braku', () => {
+    const s = fresh(); s.spec = { sci: 4, eng: 10, sol: 0 }
     setSpecTarget(s, 'sci', 5); setSpecTarget(s, 'eng', 10); setSpecTarget(s, 'sol', 12)
     expect(trainPick(s, calc(s))).toBe('sci')
   })
