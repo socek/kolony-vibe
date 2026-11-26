@@ -180,7 +180,7 @@ test('wyprawa do ruin z żołnierzem', async ({ page }) => {
 test('konserwatorzy i stan budynków', async ({ page }) => {
   await newGame(page)
   await tab(page, 'PRACOWNICY')
-  await expect(page.locator('.card', { hasText: 'Konserwatorzy (naprawy' })).toBeVisible()
+  await expect(page.locator('[data-job="repair"]')).toContainText(/Konserwatorzy[\s\S]*efekt: \d+ pkt napraw\/dzień/)
   await tab(page, 'RAPORT')
   await expect(page.getByText('Stan budynków')).toBeVisible()
 })
@@ -208,7 +208,7 @@ test('scenariusz Mruczysko: pora roku, zagroda i myśliwi', async ({ page }) => 
   await tab(page, 'BUDOWA')
   await expect(page.locator('.card', { hasText: 'Zagroda' })).toBeVisible()
   await tab(page, 'PRACOWNICY')
-  await expect(page.locator('.card', { hasText: 'Myśliwi (+' })).toBeVisible()
+  await expect(page.locator('[data-job="hunt"]')).toContainText(/Myśliwi[\s\S]*fauna jest przez nich agresywniejsza[\s\S]*efekt: \+[\d,]+ t żywności\/dzień/)
 })
 
 test('scenariusz Chlupotka: limit miejsc na budynki', async ({ page }) => {
