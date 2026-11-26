@@ -99,7 +99,7 @@ export default {
   'branch.food': 'ŻYWNOŚĆ', 'branch.ind': 'PRZEMYSŁ I ENERGIA', 'branch.pop': 'LUDNOŚĆ', 'branch.def': 'OBRONA', 'branch.exp': 'WYPRAWY', 'branch.trade': 'HANDEL I POLITYKA',
   'tab.tech.done': 'Wszystkie technologie zbadane', 'tab.tech.nolab': 'Zbuduj laboratorium, żeby prowadzić badania', 'tab.tech.nosci': 'Laboratoriom brakuje naukowców', 'tab.tech.idle': 'Laboratoria nie mają projektu – wybierz technologię', 'tab.count.budowa': 'w budowie: {n}', 'tab.count.wyprawy': 'wypraw w drodze: {n}', 'tab.count.rynek': 'zlecenia (oferty i przyjęte): {n}',
   'tab.raport': 'RAPORT', 'tab.budowa': 'BUDOWA', 'tab.praca': 'PRACOWNICY', 'tab.prad': 'ELEKTRYCZNOŚĆ', 'tab.wyprawy': 'WYPRAWY', 'tab.rynek': 'IMPERIUM', 'tab.polityka': 'POLITYKA', 'tab.nauka': 'TECHNOLOGIE', 'tab.statystyki': 'STATYSTYKI', 'tab.statek': 'STATEK',
-  'tab.ship.dock': 'Statek handlowy jest w dokach do końca dnia', 'tab.ship.away': p => 'Następny statek handlowy: ' + (p.d === 1 ? 'jutro' : 'za ' + p.d + ' dni'),
+  'tab.ship.dock': 'Statek handlowy jest w dokach do końca dnia', 'tab.ship.away': 'Statek handlowy przylatuje średnio co {d} dni – nie wiadomo kiedy',
   'tab.kolonia': 'KOLONIA',
   'map.info': 'Widok kolonii z góry. Budynki ustawiają się same w strefach; zepsute migają na czerwono, zużyte są ciemniejsze, a place budowy pokazują postęp. Najedź na budynek, żeby zobaczyć jego stan.',
   'map.totals': p => 'budynki: ' + p.b + ' · place budowy: ' + p.q + ' · awarie: ' + p.br,

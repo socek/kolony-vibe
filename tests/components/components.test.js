@@ -259,7 +259,7 @@ describe('rynek', () => {
     const w = mount(App)
     const b = () => w.findAll('.tabs button').find(x => x.text() === 'STATEK')
     expect(b().attributes('disabled')).toBeDefined()
-    expect(b().attributes('title')).toMatch(/Następny statek handlowy/)
+    expect(b().attributes('title')).toMatch(/przylatuje średnio co 10 dni/)
     game.s.dock = true; await nextTick()
     expect(b().attributes('disabled')).toBeUndefined()
     await b().trigger('click'); expect(ui.tab).toBe('statek')

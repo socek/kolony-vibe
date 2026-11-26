@@ -221,7 +221,7 @@ export function devAct(a) {
   else if (a === 'dep') { addDeposit(s, 'Złoże deweloperskie', 1000); ui.devMsg = 'Dodano złoże 1000 t.' }
   else if (a === 'ship') {
     if (s.dock) ui.devMsg = 'Statek już stoi w dokach.'
-    else { s.shipIn = 1; const x = tickShipArrival(s); ui.devMsg = 'Statek handlowy w dokach (zakładka STATEK)' + (x.pax ? ', na pokładzie chętnych: ' + x.pax : '') + '.' }
+    else { const x = tickShipArrival(s, true); ui.devMsg = 'Statek handlowy w dokach (zakładka STATEK)' + (x.pax ? ', na pokładzie chętnych: ' + x.pax : '') + '.' }
   }
   else if (a === 'expback') { s.exp.forEach(x => x.left = 1); ui.devMsg = 'Wyprawy wrócą na koniec dnia.' }
   else if (a.startsWith('ch:')) { if (!s.pending) { s.pending = a.slice(3); ui.screen = 'choice'; persist(); return } ui.devMsg = 'Najpierw rozstrzygnij bieżącą decyzję.' }

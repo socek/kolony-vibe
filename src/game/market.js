@@ -1,12 +1,12 @@
 import { RES, capOf, marketPrices, houseCapOf } from './constants.js'
 
-// Statek handlowy (zakładka STATEK) – osobny handel obok rynku Imperium. Statek przylatuje co kilka dni (s.shipIn – dni do
-// przylotu) i stoi w dokach przez jeden dzień (s.dock). Handel jest natychmiastowy, ale ograniczony ładownią: s.ship to
+// Statek handlowy (zakładka STATEK) – osobny handel obok rynku Imperium. Statek przylatuje losowo, średnio co kilka dni
+// (szansa 1/every dziennie), i stoi w dokach przez jeden dzień (s.dock). Handel jest natychmiastowy, ale ograniczony ładownią: s.ship to
 // tony netto przewiezione w tym postoju ({ surowiec: + kupione, − sprzedane }), s.shipCr – saldo kredytów z handlu.
 // Kupno tego, co się sprzedało, zwalnia miejsce w ładowni. Na pokładzie przylatują chętni do osiedlenia się (s.dockPax);
 // gracz przyjmuje ich suwakiem, a przyjętych nie można odesłać. Kto zostanie na pokładzie, odlatuje ze statkiem.
 // Poziom stacji handlowej (0 – brak stacji, przylatuje wahadłowiec) wyznacza wielkość statku: ładownię (t), miejsca dla
-// kolonistów i co ile dni przylatuje (every). pax – zwykli imigranci na statku [od, do] (przy morale powyżej 55),
+// kolonistów i co ile dni średnio przylatuje (every). pax – zwykli imigranci na statku [od, do] (przy morale powyżej 55),
 // seats – maks. liczba pasażerów razem z chętnymi z kampanii
 export const SHIPS = [
   { hold: 50, pax: [0, 0], seats: 0, every: 10 },
@@ -71,16 +71,12 @@ export function setPax(s, v) {
   return true
 }
 
-// dni do przylotu następnego statku (stare zapisy i świeżo zbudowana stacja – najwyżej tyle, co co ile przylatuje)
-export const shipIn = s => Math.min(s.shipIn ?? shipOf(s).every, shipOf(s).every)
-
-// Koniec dnia: odlicza dni do przylotu; gdy statek przylatuje, na pokładzie są chętni do osiedlenia się.
-// Zwraca { pax: liczba chętnych } w dniu przylotu albo null.
-export function tickShipArrival(s) {
+// Koniec dnia: statek przylatuje losowo (szansa 1/every); force – przylot na pewno (menu deweloperskie).
+// Na pokładzie są chętni do osiedlenia się. Zwraca { pax: liczba chętnych } w dniu przylotu albo null.
+export function tickShipArrival(s, force = false) {
   if (s.dock) return null
-  s.shipIn = shipIn(s) - 1
-  if (s.shipIn > 0) return null
-  s.dock = true; delete s.shipIn
+  if (!force && Math.random() >= 1 / shipOf(s).every) return null
+  s.dock = true; delete s.shipIn // shipIn – odliczanie z wcześniejszej wersji
   s.ship = {}; s.shipCr = 0; s.dockPax = boardPax(s)
   return { pax: s.dockPax ? s.dockPax.n : 0 }
 }
@@ -92,7 +88,7 @@ export function shipDepart(s) {
   const sh = s.ship || {}, x = s.dockPax, n = k => sh[k] || 0
   const trade = shipLoad(s) > 0 ? { sf: Math.max(0, -n('food')), sm: Math.max(0, -n('min')), bf: Math.max(0, n('food')), bm: Math.max(0, n('min')), cr: s.shipCr || 0 } : null
   const pax = x ? { a: x.got, c: x.got * Object.values(x.camp).reduce((a, v) => a + v, 0) / x.n, left: x.n - x.got } : null
-  s.dock = false; s.shipIn = shipOf(s).every
+  s.dock = false
   delete s.ship; delete s.shipCr; delete s.dockPax
   return { trade, pax }
 }

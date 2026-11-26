@@ -5,7 +5,7 @@ import { t } from './i18n.js'
 watchEffect(syncMusic)
 import { TABS } from './game/constants.js'
 import { techTabState } from './game/research.js'
-import { shipIn } from './game/market.js'
+import { shipOf } from './game/market.js'
 // liczniki na przyciskach zakładek: budynki w budowie, trwające wyprawy, zlecenia LUJ (oferty i przyjęte)
 // przycisk TECHNOLOGIE: nieaktywny bez laboratorium, zielony – wszystko zbadane, czerwony – brak naukowców, żółty – brak projektu
 const techTab = computed(() => techTabState(game.s, c.value))
@@ -16,7 +16,7 @@ const tabOff = k => (k === 'nauka' && techTab.value === 'nolab') || (k === 'stat
 watch(() => game.s && game.s.dock, v => { if (!v && ui.tab === 'statek') ui.tab = 'raport' })
 // rozebrano ostatnie laboratorium, gdy była otwarta zakładka TECHNOLOGIE – wracamy do raportu
 watch(techTab, v => { if (v === 'nolab' && ui.tab === 'nauka') ui.tab = 'raport' })
-const tabTitle = k => counts.value[k] ? t('tab.count.' + k, { n: counts.value[k] }) : k === 'nauka' && techTab.value ? t('tab.tech.' + techTab.value) : k === 'statek' ? (game.s.dock ? t('tab.ship.dock') : t('tab.ship.away', { d: shipIn(game.s) })) : null
+const tabTitle = k => counts.value[k] ? t('tab.count.' + k, { n: counts.value[k] }) : k === 'nauka' && techTab.value ? t('tab.tech.' + techTab.value) : k === 'statek' ? (game.s.dock ? t('tab.ship.dock') : t('tab.ship.away', { d: shipOf(game.s).every })) : null
 const counts = computed(() => ({ budowa: game.s.q.length, wyprawy: (game.s.exp || []).length, rynek: game.s.ord ? game.s.ord.offers.length + game.s.ord.active.length : 0 }))
 import TopStatus from './components/TopStatus.vue'
 import ResourceTiles from './components/ResourceTiles.vue'

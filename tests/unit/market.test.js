@@ -10,7 +10,7 @@ import { fixRandom } from './helpers.js'
 
 afterEach(() => vi.restoreAllMocks())
 const st = (lvl = 3) => { const s = newState(); s.food = 100; s.min = 100; s.cr = 1000; s.b.port = lvl; s.dock = true; s.ship = {}; return s }
-const docked = (lvl, mor = 80) => { const s = st(lvl); s.dock = false; s.shipIn = 1; s.mor = mor; tickShipArrival(s); return s }
+const docked = (lvl, mor = 80) => { const s = st(lvl); s.dock = false; s.mor = mor; tickShipArrival(s, true); return s }
 
 describe('statek handlowy – handel', () => {
   it('handel ze statkiem jest natychmiastowy', () => {
@@ -57,10 +57,11 @@ describe('statek handlowy – handel', () => {
 })
 
 describe('statek handlowy – przyloty i pasażerowie', () => {
-  it('im większa stacja, tym częściej przylatuje statek', () => {
-    fixRandom(0.99)
-    const every = l => { const s = st(l); s.dock = false; delete s.shipIn; let n = 0; while (!s.dock && n < 50) { endTurn(s); n++ } return n }
-    expect([0, 1, 2, 3].map(every)).toEqual([10, 6, 4, 2])
+  it('statek przylatuje losowo – im większa stacja, tym większa dzienna szansa', () => {
+    const arrives = (l, r) => { fixRandom(r); const s = st(l); s.dock = false; return !!tickShipArrival(s) }
+    expect(SHIPS.map(x => x.every)).toEqual([10, 6, 4, 2])
+    expect(arrives(0, 0.09)).toBe(true); expect(arrives(0, 0.11)).toBe(false)
+    expect(arrives(3, 0.49)).toBe(true); expect(arrives(3, 0.51)).toBe(false)
   })
   it('pasażerowie czekają na pokładzie – do kolonii trafiają dopiero po przyjęciu', () => {
     fixRandom(0.5)
