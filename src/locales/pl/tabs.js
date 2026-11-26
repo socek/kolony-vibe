@@ -75,7 +75,7 @@ export default {
   'sh.title': 'STATEK HANDLOWY (STACJA POZIOMU {l})', 'sh.shuttle': 'WAHADŁOWIEC',
   'sh.info': 'Ładownia {h} t, miejsca dla {p} kolonistów. Statek przylatuje losowo, średnio co {e} dni – im większa stacja handlowa, tym częściej i tym większy statek.',
   'sh.infoShuttle': 'Bez handlowej stacji kosmicznej przylatuje tylko mały wahadłowiec: ładownia {h} t, bez pasażerów, średnio co {e} dni. Stacja sprowadzi większe statki, częściej.',
-  'mk.hold': 'Ładownia statku: {a}/{b} t', 'mk.noHold': 'Ładownia statku jest pełna – nie zmieści więcej towaru.', 'mk.noCargo': 'Statek nie ma tyle tego towaru.', 'mk.cargo': 'na statku: {a} t',
+  'mk.hold': 'Ładownia statku: {a}/{b} t', 'mk.noHold': 'Ładownia statku jest pełna – nie zmieści więcej towaru.', 'mk.noCargo': 'Statek nie ma tyle tego towaru.', 'mk.cargo': 'na statku {a}/{b} t', 'mk.colony': 'w kolonii: {a}/{b} t',
   'mk.have': 'masz {a}/{b} t', 'mk.prices': 'sprzedaż {s} · kupno {b} kr/t', 'mk.sell': 'SPRZEDAJ +{n} kr', 'mk.buy': 'KUP −{n} kr',
   'mk.send': 'WYŚLIJ +{n} kr', 'mk.request': 'ZAMÓW −{n} kr',
   'mk.empInfo': 'Handel z Imperium idzie statkiem: towar wysyłasz albo zamawiasz, a statek odlatuje na koniec dnia. Zapasy i kredyty rozliczą się w następnej turze, po dzisiejszych cenach. Do tego czasu zlecenie możesz zmniejszyć albo anulować.',

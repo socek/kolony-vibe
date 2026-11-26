@@ -75,7 +75,7 @@ export default {
   'sh.title': 'TRADE SHIP (LEVEL {l} STATION)', 'sh.shuttle': 'SHUTTLE',
   'sh.info': 'A {h} t hold, seats for {p} colonists. The ship comes at random, every {e} days on average – the bigger the trade station, the more often and the bigger the ship.',
   'sh.infoShuttle': 'Without an orbital trade station only a small shuttle comes: a {h} t hold, no passengers, every {e} days on average. A station brings bigger ships, more often.',
-  'mk.hold': 'Ship hold: {a}/{b} t', 'mk.noHold': 'The ship hold is full – it cannot take more goods.', 'mk.noCargo': 'The ship does not have that much of it.', 'mk.cargo': 'on the ship: {a} t',
+  'mk.hold': 'Ship hold: {a}/{b} t', 'mk.noHold': 'The ship hold is full – it cannot take more goods.', 'mk.noCargo': 'The ship does not have that much of it.', 'mk.cargo': 'on the ship {a}/{b} t', 'mk.colony': 'in the colony: {a}/{b} t',
   'mk.have': 'you have {a}/{b} t', 'mk.prices': 'sell {s} · buy {b} cr/t', 'mk.sell': 'SELL +{n} cr', 'mk.buy': 'BUY −{n} cr',
   'mk.send': 'SEND +{n} cr', 'mk.request': 'REQUEST −{n} cr',
   'mk.empInfo': 'Trade with the Empire goes by ship: you send goods or request them, and the ship leaves at the end of the day. Stock and credits are settled next turn, at today\'s prices. Until then you can reduce or cancel the order.',

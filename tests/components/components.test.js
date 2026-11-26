@@ -248,6 +248,8 @@ describe('rynek', () => {
     await btn('SPRZEDAJ').trigger('click')
     expect(game.s.food).toBe(50)
     expect(w.find('[data-ship="food"]').text()).toContain('sprzedane na statek: 50 t')
+    expect(w.find('[data-cargo="food"]').text()).toBe('na statku 50/200 t')
+    expect(card(w, 'Żywność').text()).toContain('w kolonii: 50/')
     expect(w.find('[data-pax]').text()).toContain('zaproszeni 0/3')
     await w.find('[data-pax] input').setValue(2)
     expect(game.s.pop).toBe(pop + 2)

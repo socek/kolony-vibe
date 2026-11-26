@@ -44,8 +44,9 @@ const num = v => v.toLocaleString(locale(), { minimumFractionDigits: 1, maximumF
     <span><button v-for="q in (s.tech.exchange ? [10, 50, 100, 500] : [10, 50, 100])" :key="q" :class="{ on: ui.qty === q }" @click="ui.qty = q">{{ q }} t</button></span>
   </div>
   <div v-for="x in rows" :key="x.k" class="card">
-    <div class="row"><span class="t"><PixelIcon :name="x.k" />{{ x.r.n }}</span><span>{{ t('mk.have', { a: fmt(s[x.k]), b: x.cap }) }}</span></div>
-    <MeterBar :value="s[x.k]" :max="x.cap" :cls="s[x.k] >= x.cap ? 'warn' : ''" />
+    <div class="row"><span class="t"><PixelIcon :name="x.k" />{{ x.r.n }}</span><span :data-cargo="x.k">{{ t('mk.cargo', { a: cargoOf(s, x.k), b: sh.hold }) }}</span></div>
+    <MeterBar :value="cargoOf(s, x.k)" :max="sh.hold" :cls="cargoOf(s, x.k) ? '' : 'warn'" />
+    <div class="small">{{ t('mk.colony', { a: fmt(s[x.k]), b: x.cap }) }}</div>
     <div class="row">
       <span class="small">{{ t('mk.prices', { s: num(x.p.sell), b: num(x.p.buy) }) }}</span>
       <span>
@@ -53,7 +54,6 @@ const num = v => v.toLocaleString(locale(), { minimumFractionDigits: 1, maximumF
         <button :disabled="!!x.bNo" :title="x.bNo || null" @click="shipBuy(x.k)">{{ t('mk.buy', { n: x.bv }) }}</button>
       </span>
     </div>
-    <div class="small" :data-cargo="x.k">{{ t('mk.cargo', { a: cargoOf(s, x.k) }) }}</div>
     <div v-if="x.n" class="small" :data-ship="x.k">{{ t(x.n > 0 ? 'mk.shipBuy' : 'mk.shipSell', { a: Math.abs(x.n) }) }}</div>
   </div>
 </template>
