@@ -55,13 +55,18 @@ describe('kafelki zasobów', () => {
   })
   it('kafelek energii pokazuje bilans i na ile dni starczy baterii', async () => {
     const w = mount(ResourceTiles), en = () => w.findAll('.tile').find(x => x.text().includes('Energia')).text()
-    const c = calc(game.s), bal = c.enProd - c.enNeed
-    expect(en()).toContain('bilans: ' + (bal < 0 ? '−' : '+'))
+    const tile = () => w.findAll('.tile').find(x => x.text().includes('Energia'))
+    const c = calc(game.s), bal = Math.round(c.enProd - c.enNeed)
+    expect(bal).toBeGreaterThan(0)
+    expect(tile().find('.d').text()).toBe('+' + bal)
+    expect(tile().find('.d').classes()).toContain('pos')
+    expect(en()).not.toContain('starczy')
     game.s.b.power = 0; game.s.b.power2 = 0; game.s.b.geo = 0; game.s.energy = 30
     await nextTick()
     const need = calc(game.s).enNeed
-    expect(en()).toContain('bilans: −')
-    expect(en()).toContain('starczy na ' + Math.floor(30 / need))
+    expect(tile().find('.d').text()).toBe(String(-Math.round(need)))
+    expect(tile().find('.d').classes()).toContain('neg')
+    expect(en()).toContain('baterie: starczy na ' + Math.floor(30 / need))
   })
 })
 

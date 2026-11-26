@@ -19,7 +19,7 @@ export default {
   'tile.cr': 'Kredyty', 'tile.res': 'Badania', 'tile.work': 'Pracownicy',
   'tile.depNone': 'złoża: brak',
   'tile.dep': p => 'złoża: ' + p.t + ' t' + (p.days != null ? ' · ' + p.days : ''),
-  'tile.enBal': p => 'bilans: ' + p.n + ' kWh/dzień' + (p.days != null ? ' · starczy na ' + p.days : ''),
+  'tile.enDays': 'baterie: starczy na {days}',
   'tile.hunger': 'głód: dzień {d}/{max}',
   'tile.hungerTomorrow': 'jutro zacznie się głód',
 

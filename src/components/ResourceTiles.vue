@@ -20,15 +20,16 @@ const tiles = computed(() => {
     : { text: t('tile.dep', { t: fmt(cc.deps), days: depDays !== null ? daysTxt(depDays) : null }), cls: depDays !== null && depDays < 30 ? 'warn' : '' }
   const hd = s.hungerDays || 0
   const foodNote = hd ? { text: t('tile.hunger', { d: hd, max: HUNGER_MAX }), cls: 'neg' } : cc.hungerNext ? { text: t('tile.hungerTomorrow'), cls: 'neg' } : null
-  // bilans energii na dzień (produkcja − zapotrzebowanie); przy minusie – na ile dni starczy baterii
+  // bilans energii na dzień (produkcja − zapotrzebowanie) – obok stanu, jak zmiana żywności czy kredytów
+  // (zmiana stanu baterii względem wczoraj byłaby zerowa przy pełnych bateriach); przy minusie – na ile dni starczy baterii
   const enBal = cc.enProd - cc.enNeed, enDays = enBal < 0 && s.energy > 0 ? Math.floor(s.energy / -enBal) : null
-  const enNote = { text: t('tile.enBal', { n: (enBal < 0 ? '−' : '+') + num(Math.abs(enBal)), days: enDays !== null ? daysTxt(enDays) : null }), cls: cc.f < 1 ? 'neg' : enBal < 0 ? 'warn' : '' }
+  const enNote = enDays !== null ? { text: t('tile.enDays', { days: daysTxt(enDays) }), cls: cc.f < 1 ? 'neg' : 'warn' } : null
   const resPerDay = s.rs && cc.resProd > 0 ? '+' + num(cc.resProd / TECH[s.rs].c * 100) + '%' : ''
   return [
     { icon: 'pop', label: t('tile.pop'), v: fmt(s.pop), of: '/' + cc.cap, cur: s.pop, prev: p.pop, neg: false, bar: [s.pop, cc.cap, s.pop > cc.cap ? 'neg' : fill(s.pop, cc.cap)] },
     { icon: 'mor', label: t('tile.mor'), v: Math.round(s.mor) + '%', cur: s.mor, prev: p.mor, neg: s.mor < 30, bar: [s.mor, 100, s.mor < 30 ? 'neg' : s.mor < 45 ? 'warn' : ''] },
     { icon: 'food', label: t('tile.food'), v: fmt(s.food), of: '/' + cc.foodCap + ' t', cur: s.food, prev: p.food, neg: s.food < cc.foodCons, bar: [s.food, cc.foodCap, s.food < cc.foodCons ? 'neg' : fill(s.food, cc.foodCap)], note: foodNote },
-    { icon: 'energy', label: t('tile.energy'), v: fmt(s.energy), of: '/' + cc.enCap + ' kWh', cur: s.energy, prev: p.energy, neg: cc.f < 1, bar: [s.energy, cc.enCap, cc.f < 1 ? 'neg' : fill(s.energy, cc.enCap)], note: enNote },
+    { icon: 'energy', label: t('tile.energy'), v: fmt(s.energy), of: '/' + cc.enCap + ' kWh', cur: enBal, prev: 0, neg: cc.f < 1, bar: [s.energy, cc.enCap, cc.f < 1 ? 'neg' : fill(s.energy, cc.enCap)], note: enNote },
     { icon: 'min', label: t('tile.min'), v: fmt(s.min), of: '/' + cc.minCap + ' t', cur: s.min, prev: p.min, neg: false, bar: [s.min, cc.minCap, fill(s.min, cc.minCap)], note: depNote },
     { icon: 'cr', label: t('tile.cr'), v: fmt(s.cr), cur: s.cr, prev: p.cr, neg: s.cr < 0, bar: s.cr < 0 ? [-s.cr, 500, 'neg'] : null },
     { icon: 'res', label: t('tile.res'), v: s.rs ? Math.floor(techPct(s, s.rs)) + '%' : '—', extra: resPerDay, neg: !s.rs && s.b.lab > 0 && !!nextTech(s), bar: s.rs ? [techPct(s, s.rs), 100, ''] : null },
