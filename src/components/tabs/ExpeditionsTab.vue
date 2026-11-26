@@ -2,7 +2,7 @@
 import { t } from '../../i18n.js'
 import { computed } from 'vue'
 import { game, c, ui, sendExp } from '../../store.js'
-import { RANGES, TEAMS, GOALS, OTHER_CHANCE, MAX_SPEC_IN_TEAM, rangeOf, teamOf, expChance, expCost, expDays, expRisk, canSend, busyRange, depTotal, MIN_POP_LEFT } from '../../game/expeditions.js'
+import { RANGES, TEAMS, GOALS, OTHER_CHANCE, MAX_SPEC_IN_TEAM, rangeOf, rangeName, teamOf, expChance, expCost, expDays, expRisk, canSend, busyRange, depTotal, MIN_POP_LEFT } from '../../game/expeditions.js'
 import { TECH } from '../../game/constants.js'
 import { fmt, daysTxt } from '../../game/format.js'
 import PixelIcon from '../PixelIcon.vue'
@@ -39,7 +39,7 @@ const plan = computed(() => {
     <div class="t"><PixelIcon name="exp" />{{ t('ex.new') }}</div>
     <div class="small" style="margin-top:4px">{{ t('ex.dest') }}</div>
     <div class="pr">
-      <button v-for="r in RANGES" :key="r.k" :class="{ on: ui.expRange === r.k, lockedbtn: (r.req && !s.tech[r.req]) || busyRange(s, r.k) }" :title="r.req && !s.tech[r.req] ? t('ex.needTech', { n: TECH[r.req].n }) : busyRange(s, r.k) ? t('exp.why.busy') : null" @click="ui.expRange = r.k">{{ r.n.toUpperCase() }}</button>
+      <button v-for="r in RANGES" :key="r.k" :class="{ on: ui.expRange === r.k, lockedbtn: (r.req && !s.tech[r.req]) || busyRange(s, r.k) }" :title="r.req && !s.tech[r.req] ? t('ex.needTech', { n: TECH[r.req].n }) : busyRange(s, r.k) ? t('exp.why.busy') : null" @click="ui.expRange = r.k">{{ rangeName(s, r).toUpperCase() }}</button>
     </div>
     <div class="small" style="margin-top:6px">{{ t('ex.what') }}</div>
     <div class="pr">
@@ -69,7 +69,7 @@ const plan = computed(() => {
   <div v-if="s.exp.length" class="card">
     <div class="row"><span class="t"><PixelIcon name="exp" />{{ t('ex.field') }}</span><span>{{ t('ex.away', { n: away }) }}</span></div>
     <div v-for="(x, i) in s.exp" :key="i" style="margin-top:4px">
-      <div class="row small"><span>{{ t('ex.line', { r: rangeOf(x.r).n, g: GOALS.find(g => g.k === (x.goal || 'dep')).n.toLowerCase(), n: x.team, sol: x.sol || 0, eng: x.eng || 0 }) }}</span><span>{{ t('ex.back', { d: daysTxt(x.left) }) }}</span></div>
+      <div class="row small"><span>{{ t('ex.line', { r: rangeName(s, rangeOf(x.r)), g: GOALS.find(g => g.k === (x.goal || 'dep')).n.toLowerCase(), n: x.team, sol: x.sol || 0, eng: x.eng || 0 }) }}</span><span>{{ t('ex.back', { d: daysTxt(x.left) }) }}</span></div>
       <MeterBar :value="(x.days || rangeOf(x.r).days) - x.left" :max="x.days || rangeOf(x.r).days" />
     </div>
   </div>

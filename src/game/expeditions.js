@@ -1,7 +1,7 @@
 // Złoża minerałów i wyprawy poszukiwawcze
 import { bumpStat } from './badges.js'
 import { TECH, techReady, techIn, houseCapOf } from './constants.js'
-import { t as tr, localize } from '../i18n.js'
+import { t as tr, has, localize } from '../i18n.js'
 
 export const START_DEPOSIT = 1200
 export const MIN_POP_LEFT = 20 // tylu kolonistów musi zostać w kolonii
@@ -21,6 +21,11 @@ export const RANGES = [
 export const TEAMS = [{ n: 5, bonus: 0, mult: 1 }, { n: 10, bonus: 0.1, mult: 1.2 }, { n: 20, bonus: 0.2, mult: 1.5 }]
 
 export const rangeOf = k => RANGES.find(r => r.k === k)
+// nazwy celów i miejsca złóż zależą od scenariusza: exp.r.<scenariusz>.<k>.n / .places,
+// a gdy scenariusz ich nie ma (Księżyc) – wspólne exp.r.<k>.*; mechanika celów jest wszędzie ta sama
+const scText = (s, r, f) => { const k = 'exp.r.' + ((s && s.sc) || 'moon') + '.' + r.k + '.' + f; return has(k) ? tr(k) : r[f] }
+export const rangeName = (s, r) => scText(s, r, 'n')
+export const rangePlaces = (s, r) => scText(s, r, 'places')
 export const teamOf = n => TEAMS.find(t => t.n === n)
 // sonary geologiczne: +15 p.p. szansy; łaziki terenowe: krótsze wyprawy i połowa ryzyka
 export const expChance = (r, t, s) => Math.min(0.95, r.chance + t.bonus + (s && s.tech.sonar ? 0.15 : 0))
@@ -100,7 +105,7 @@ function find(s, kind, x, r, t) {
     const mods = s.mods || {}, amount = (r.size[0] + rnd() * (r.size[1] - r.size[0])) * t.mult * (1 + 0.1 * eng) * (mods.depMul || 1)
     // na stacji bez kopalń wyprawa przywozi minerały z asteroidy prosto do magazynu
     if (mods.noMines) { const v = Math.round(amount * 0.5); s.min += v; return tr('exp.f.asteroid', { v }) }
-    const places = r.places, name = depositName(places[Math.floor(rnd() * places.length)])
+    const places = rangePlaces(s, r), name = depositName(places[Math.floor(rnd() * places.length)])
     const size = addDeposit(s, name, amount)
     return tr('exp.f.dep', { n: name, v: size })
   }
@@ -150,8 +155,8 @@ export function tickExpeditions(s, note) {
     if (Math.random() < main) finds.push(find(s, goal, x, r, t))
     for (const g of GOALS) if (g.k !== goal && Math.random() < OTHER_CHANCE) finds.push(tr('exp.also') + ' ' + find(s, g.k, x, r, t))
     const what = GOALS.find(g => g.k === goal).n.toLowerCase()
-    if (finds.length) note(tr('exp.back', { r: r.n, g: what, f: finds.join('; ') }) + lostTxt, lost ? 'warn' : 'pos')
-    else note(tr('exp.backEmpty', { r: r.n, g: what }) + lostTxt, lost ? 'neg' : 'warn')
+    if (finds.length) note(tr('exp.back', { r: rangeName(s, r), g: what, f: finds.join('; ') }) + lostTxt, lost ? 'warn' : 'pos')
+    else note(tr('exp.backEmpty', { r: rangeName(s, r), g: what }) + lostTxt, lost ? 'neg' : 'warn')
     return false
   })
   return back

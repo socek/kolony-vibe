@@ -4,7 +4,9 @@ import { nextTech } from '../../src/game/calc.js'
 import { describe, it, expect, afterEach, vi } from 'vitest'
 import { newState, load, score } from '../../src/game/state.js'
 import { EVENTS } from '../../src/game/events.js'
-import { sendExpedition, canSend, tickExpeditions, extract, MIN_POP_LEFT } from '../../src/game/expeditions.js'
+import { sendExpedition, canSend, tickExpeditions, extract, MIN_POP_LEFT, RANGES, rangeName, rangePlaces } from '../../src/game/expeditions.js'
+import { SCENARIOS } from '../../src/game/scenarios.js'
+import { i18n } from '../../src/i18n.js'
 import { startCampaign, canStart, tickCampaigns } from '../../src/game/campaigns.js'
 import { mergeRep, repLines } from '../../src/game/report.js'
 import { KEY } from '../../src/game/constants.js'
@@ -47,6 +49,40 @@ describe('wyprawy', () => {
     expect(s.dep).toHaveLength(2)
     expect(s.dep[1].n).toMatch(/^Złoże minerałów/)
     expect(out[0].t).toContain('odkryto')
+  })
+
+  it('miejsca wypraw zależą od scenariusza (Księżyc – wspólne)', () => {
+    const moon = newState('moon'), purr = newState('purr'), r = RANGES.find(x => x.k === 'caves')
+    expect(rangeName(moon, r)).toBe('Jaskinie lawowe')
+    expect(rangeName(purr, r)).toBe('Nory mruczków')
+    expect(rangePlaces(purr, r)).toContain('w Tunelu Wąsów')
+    i18n.lang = 'en'
+    try { expect(rangeName(purr, r)).toBe('Purrling burrows') } finally { i18n.lang = 'pl' }
+  })
+
+  it('każdy scenariusz poza Księżycem ma własne, różne nazwy wszystkich celów i po 3 miejsca', () => {
+    for (const lang of ['pl', 'en']) {
+      i18n.lang = lang
+      try {
+        for (const sc of SCENARIOS.filter(x => x.k !== 'moon')) {
+          const s = newState(sc.k), names = RANGES.map(r => rangeName(s, r))
+          expect(new Set(names).size).toBe(RANGES.length)
+          for (const r of RANGES) {
+            expect(rangeName(s, r), sc.k + '/' + r.k).not.toBe(r.n)
+            expect(rangePlaces(s, r)).toHaveLength(3)
+          }
+        }
+      } finally { i18n.lang = 'pl' }
+    }
+  })
+
+  it('powrót wyprawy i nowe złoże używają nazw ze scenariusza', () => {
+    fixRandom(0.1)
+    const s = newState('splash'); s.exp = [{ r: 'near', team: 5, left: 1 }]; s.pop = 95
+    const { out, note } = notes()
+    tickExpeditions(s, note)
+    expect(out[0].t).toContain('Płycizny')
+    expect(rangePlaces(s, RANGES[0]).some(p => s.dep[s.dep.length - 1].n.includes(p))).toBe(true)
   })
 
   it('wydobycie zjada złoża po kolei', () => {
