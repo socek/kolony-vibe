@@ -38,14 +38,15 @@ export default {
   'wt.warn': p => '⚠ Brakuje specjalistów: ' + p.n + (p.sci > 0 ? ' (w tym ' + p.sci + ' naukowców – bez nich laboratoria i szpitale nie działają w pełni)' : '') + '. ' + (p.days ? 'Przy obecnym tempie szkoły nadrobią to za ok. ' + p.days + ' dni – zbuduj kolejną szkołę albo przesuń ją wyżej na liście zadań.' : 'Zbuduj szkołę (albo obsadź istniejącą), żeby kształcić specjalistów.'),
   'wt.toTarget': p => 'Do celu brakuje ' + p.n + ' specjalistów' + (p.days ? ' – szkoły nadrobią to za ok. ' + p.days + ' dni.' : ' – szkoła pozwoli ich wykształcić.'),
   'wt.infra': 'Infrastruktura', 'wt.infraInfo': 'Mieszkania, chłodnie, magazyny, baterie i osłony są zawsze obsadzane jako pierwsze.',
-  'wt.synth': 'wykorzystanie {p}%', 'wt.hunt': 'fauna jest przez nich agresywniejsza',
+  'wt.synth': 'wykorzystanie {p}%',
+  'wt.fxBuild': p => p.b ? 'efekt: budowane ' + p.a + ' z ' + p.b + ' ' + plForm(p.b, 'budynku', 'budynków', 'budynków') + ' (' + p.p + '%)' : 'efekt: brak budów', 'wt.hunt': 'fauna jest przez nich agresywniejsza',
   // efekt zadania przy obecnej obsadzie i limicie: k – zadanie, v – wartość (sformatowana), d – co ile dni (szkoła, zagroda)
   'wt.fx': p => 'efekt: ' + ({
     farm: '+{v} t żywności/dzień', farm2: '+{v} t żywności/dzień', kelp: '+{v} t żywności/dzień', synth: '+{v} t żywności/dzień', hunt: '+{v} t żywności/dzień',
     power: '+{v} kWh/dzień', power2: '+{v} kWh/dzień', geo: '+{v} kWh/dzień', mine: '+{v} t minerałów/dzień', mine2: '+{v} t minerałów/dzień',
     lab: '+{v} pkt badań/dzień', port: '+{v} kr/dzień', icefac: '+{v} t lodu/dzień', rec: '+{v} morale',
     hosp: 'epidemie słabsze o {v}%', gun: 'straty od ataków mniejsze o {v}%', fence: 'szkody od fauny mniejsze o {v}%',
-    build: '{v} osobodni pracy na budowach/dzień', repair: '{v} pkt napraw/dzień',
+    repair: '{v} pkt napraw/dzień',
     school: p.d ? '1 specjalista co ' + p.d : 'szkoły nie kształcą', pen: p.d ? '1 mruczek co ' + p.d : 'zagrody nie oswajają'
   }[p.k] || '').replace('{v}', p.v),
   'wt.orderInfo': 'Kolejność zadań: przeciągnij za ≡ (albo użyj ▲ ▼) – wyżej znaczy ważniej.', 'wt.drag': 'Przeciągnij, żeby zmienić kolejność', 'wt.up': 'Wyżej (ważniejsze)', 'wt.down': 'Niżej (mniej ważne)', 'wt.limitOf': 'Limit ludzi: {n}', 'wt.limit': 'limit: {n}', 'wt.noLimit': 'bez limitu', 'wt.stop': 'STOP',

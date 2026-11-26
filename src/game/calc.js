@@ -151,7 +151,7 @@ export function calc(s) {
     power: out('power') * sea.solar, power2: out('power2') * sea.solar, geo: out('geo'),
     mine: pOut('mine'), mine2: pOut('mine2'), lab: resProd, port: trade, icefac: iceProd,
     school: train, hosp: hospRed * 100, rec: recB, gun: defRed * 100, fence: faunaRed * 100, pen: tameRate,
-    build: sites.reduce((a, x) => a + x.rate, 0), repair: repairPts
+    build: sites.filter(x => x.rate > 0).length, repair: repairPts
   }
   const enStore = Math.max(0, Math.min(enCap, s.energy + enProd - enDone)), enWaste = Math.max(0, s.energy + enProd - enDone - enCap)
   return { fx, faunaRed, tameRate, tameMor, iceProd, huntFood, season: seasonOf(s),  repairPts, E, M, specA, ordA, wCap, synthPot, synthUse, synthFood, synthMor, sciMissing, train, hospRed, spTot, wNeed, builders, sites, foodCap, minCap, foodWaste, minWaste, enCap, enStore, enWaste, cap, workforce, workRate: workRateV, needed, e, f, P, enWant, enGot, enInfra, gotInfra, heat, enProd, enNeed, foodProd, foodCons, minPot, deps, minProd, resProd, taxInc, trade, maint, unemp, shortRatio, hungerNext, hungerDeaths, mt, crowd, unempPen, black, starv, recB, def, defRed }
