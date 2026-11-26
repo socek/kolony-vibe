@@ -18,7 +18,8 @@ export const BLD = {
   hosp: { cr: 280, mi: 90, w: 3, en: 2, crew: 6, bt: 50 },
   rec: { cr: 200, mi: 60, w: 6, en: 1.5, crew: 6, bt: 50 },
   lab: { cr: 250, mi: 80, w: 8, en: 2, p: 2, crew: 8, bt: 80 },
-  port: { cr: 600, mi: 250, w: 15, en: 3.5, p: 13, crew: 15, bt: 300, max: 1 },
+  // handlowa stacja kosmiczna na orbicie (klucz „port” z dawnych wersji); każda kolejna to wyższy poziom stacji
+  port: { cr: 600, mi: 250, w: 15, en: 3.5, p: 13, crew: 15, bt: 300, max: 3 },
   shield: { cr: 180, mi: 90, w: 0, en: 0.5, crew: 6, bt: 60, req: 'shield' },
   // --- budynki tylko w niektórych scenariuszach (sc) ---
   fence: { cr: 180, mi: 60, w: 3, en: 1, crew: 4, bt: 25, sc: ['purr'] },
@@ -78,7 +79,7 @@ export const TECH = {
 }
 
 export const RES = { food: { base: 4 }, min: { base: 6 } }
-// Ceny rynkowe: port i giełda poprawiają obie strony o 5%, ale zakup zawsze zostaje droższy od sprzedaży
+// Ceny rynkowe: stacja handlowa i giełda poprawiają obie strony o 5%, ale zakup zawsze zostaje droższy od sprzedaży
 export const marketPrices = (s, k) => {
   const p = s.pr[k], m = (s.b.port ? 1 : 0) + (s.tech.exchange ? 1 : 0)
   return { sell: p * 1.05 ** m, buy: p * 1.3 * 0.95 ** m }

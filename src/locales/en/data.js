@@ -15,7 +15,7 @@ export default {
   'bld.hosp.n': 'Hospital', 'bld.hosp.d': 'weakens epidemics, reduces famine deaths, speeds up growth, more people able to work – staffed by scientists only',
   'bld.rec.n': 'Recreation centre', 'bld.rec.d': 'raises morale',
   'bld.lab.n': 'Laboratory', 'bld.lab.d': '+2 research points per day',
-  'bld.port.n': 'Spaceport', 'bld.port.d': '+13 cr of trade per day, immigrants, better prices',
+  'bld.port.n': 'Orbital trade station', 'bld.port.d': 'A station in orbit: +13 cr of trade per day, better prices and bigger trade ships that also bring colonists. Each further station upgrades it by a level, with bigger ships',
   'bld.shield.n': 'Orbital shield', 'bld.shield.d': 'intercepts one meteor shower and is destroyed',
   'bld.fence.n': 'Sonic fence', 'bld.fence.d': 'reduces losses from harmful fauna when staffed (soldiers work more efficiently)',
   'bld.pen.n': 'Pen', 'bld.pen.d': 'tames purrlings: 1 every 5 days (up to 20 per pen); tame purrlings improve morale',

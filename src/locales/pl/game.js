@@ -26,7 +26,7 @@ export default {
   'rep.crowd': (p, t) => 'Przeludnienie' + dd(p.d, t) + '.', 'rep.crowd.tip': 'Zbuduj moduły mieszkalne.',
   'rep.synth': ({ v, d }, t) => 'Syntezatory wytworzyły ' + ws(d) + R(v.a) + ' t żywności' + dd(d, t) + (R(v._m) > 0 ? ' – syntetyczne jedzenie obniża morale (−' + R(v._m) + ').' : '.'),
   'rep.born': ({ v, d }, t) => R(v.a) < 1 ? null : (R(v.a) === 1 ? 'Urodził się ' + ws(d) + '1 nowy kolonista.' : 'Urodziło się ' + ws(d) + R(v.a) + ' nowych kolonistów.'),
-  'rep.imm': ({ v, d }, t) => R(v.a) < 1 ? null : 'Port: ' + (R(v.a) === 1 ? 'przybył ' + ws(d) + '1 imigrant.' : 'przybyło ' + ws(d) + R(v.a) + ' imigrantów.'),
+  'rep.imm': ({ v, d }) => (R(v.a) < 1 ? '' : 'Statkiem handlowym ' + (R(v.a) === 1 ? 'przyleciał ' + ws(d) + '1 kolonista' : 'przyleciało ' + ws(d) + R(v.a) + ' ' + plForm(R(v.a), 'kolonista', 'kolonistów', 'kolonistów')) + (R(v.c) > 0 ? ' (' + R(v.c) + ' dzięki kampaniom reklamowym)' : '') + '.') + (R(v.nr) > 0 ? (R(v.a) < 1 ? '' : ' ') + 'Dla ' + R(v.nr) + ' pasażerów statku handlowego zabrakło miejsca – nie wysiedli.' : '') || null,
   'rep.emig': ({ v, d }, t) => R(v.a) < 1 ? null : 'Niezadowoleni koloniści odlatują: ' + ws(d) + '−' + R(v.a) + dd(d, t) + '.',
   'rep.debt': (p, t) => 'Kolonia jest zadłużona' + dd(p.d, t) + '! Morale spada.',
   'rep.loss': ({ v, d }, t) => {

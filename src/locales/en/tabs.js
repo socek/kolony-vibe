@@ -71,7 +71,8 @@ export default {
   'mk.noOrders': 'No orders for now.', 'mk.deadline': 'deadline: {d}', 'mk.today': 'today', 'mk.reward': 'Reward:', 'mk.penalty': 'penalty:',
   'mk.deliver': 'DELIVER', 'mk.offer': 'OFFER: {n}', 'mk.expires': 'expires in {d}', 'mk.time': 'Time to complete: {d}.', 'mk.accept': 'ACCEPT',
   'mk.nb': 'NEIGHBOURING SETTLEMENT “{n}”', 'mk.nbInfo': 'The neighbours are happy to trade, but each exchange can only be repeated after 7 days.',
-  'mk.in': 'in {d}', 'mk.trade': 'TRADE', 'mk.qty': 'Amount:', 'mk.port': 'The spaceport gives better prices.', 'mk.noPort': 'A spaceport would improve prices.',
+  'mk.in': 'in {d}', 'mk.trade': 'TRADE', 'mk.qty': 'Amount:', 'mk.port': 'Level {l} trade station: better prices, ships with a {h} t hold and seats for {p} colonists.', 'mk.noPort': 'Without an orbital trade station only a small shuttle comes – a {h} t hold, no passengers. A station brings bigger ships and better prices.',
+  'mk.hold': 'Ship hold: {a}/{b} t', 'mk.noHold': 'The ship hold is full – upgrading the trade station brings bigger ships.',
   'mk.have': 'you have {a}/{b} t', 'mk.prices': 'sell {s} · buy {b} cr/t', 'mk.sell': 'SELL +{n} cr', 'mk.buy': 'BUY −{n} cr',
   'mk.shipInfo': 'Trade with the Empire goes by ship: buying and selling happen next turn, at today\'s prices. Buying and selling the same amount cancel out.',
   'mk.shipSell': 'on the ship: selling {a} t (+{n} cr)', 'mk.shipBuy': 'on the ship: buying {a} t (−{n} cr)', 'mk.shipCancel': 'CANCEL',
@@ -80,7 +81,7 @@ export default {
   // policy
   'po.tax': 'Taxes', 'po.taxInfo': 'Income: {n} cr/day. Every point above 10% lowers morale.',
   'po.rations': 'Food rations', 'po.rationsInfo': 'Consumption: {n} t of food/day. Generous rations raise morale, starvation rations lower it. During a famine, starvation rations stop the dying but do not end the famine.',
-  'po.camps': 'Advertising campaigns', 'po.campsInfo': 'A campaign costs credits and lasts for a set time. During it new colonists may arrive – how many and how often you will only find out in practice. Newcomers only stay if they have somewhere to live.',
+  'po.camps': 'Advertising campaigns', 'po.campsInfo': 'A campaign costs credits and lasts for a set time. During it trade ships bring more colonists – but only if the colony has an orbital trade station. Now and then a charter ship also brings a bigger group. How many and how often you will only find out in practice. Newcomers only stay if they have somewhere to live.',
   'po.running': 'running · {d} left', 'po.launch': 'LAUNCH −{n} cr', 'po.got': 'arrived so far: {n}',
   'po.moods': 'Moods', 'po.base': 'Base',
   'po.m.tax': 'Taxes', 'po.m.ration': 'Rations', 'po.m.rec': 'Recreation', 'po.m.crowd': 'Overcrowding', 'po.m.unemp': 'Unemployment', 'po.m.synth': 'Synthetic food', 'po.m.black': 'Power shortages', 'po.m.starv': 'Famine', 'po.m.debt': 'Debt',

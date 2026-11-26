@@ -14,7 +14,7 @@ import { lawFx } from './laws.js'
 import { CHOICES, CHOICE_KEYS, resolveChoice } from './choices.js'
 import { record } from './history.js'
 import { tickOrders } from './orders.js'
-import { runShip } from './market.js'
+import { runShip, shipPax } from './market.js'
 import { syncCond, tickWear } from './wear.js'
 import { trackStats, bumpStat } from './badges.js'
 
@@ -102,11 +102,7 @@ export function endTurn(s, acc, auto = {}) {
     s.pop += g
     if (g > 0) add('born', { a: g })
   }
-  if (s.b.port && s.mor > 55 && s.pop < c.cap) {
-    const im = Math.min(1.5 + Math.random() * 3.5, c.cap - s.pop)
-    s.pop += im
-    if (im > 0) add('imm', { a: im })
-  }
+  { const px = shipPax(s, Math.max(0, c.cap - s.pop)); if (px) add('imm', px) }
   edge('emig', s.mor < 25)
   if (s.mor < 25) {
     const em = s.pop * 0.01

@@ -26,7 +26,7 @@ export default {
   'rep.crowd': (p, t) => 'Overcrowding' + dd(p.d, t) + '.', 'rep.crowd.tip': 'Build housing modules.',
   'rep.synth': ({ v, d }, t) => 'Synthesizers produced ' + ws(d) + R(v.a) + ' t of food' + dd(d, t) + (R(v._m) > 0 ? ' – synthetic food lowers morale (−' + R(v._m) + ').' : '.'),
   'rep.born': ({ v, d }, t) => R(v.a) < 1 ? null : (R(v.a) === 1 ? ws(d).replace(/^a/, 'A') + '1 new colonist was born.' : ws(d).replace(/^a/, 'A') + R(v.a) + ' new colonists were born.'),
-  'rep.imm': ({ v, d }, t) => R(v.a) < 1 ? null : 'Spaceport: ' + ws(d) + R(v.a) + ' ' + enForm(R(v.a), 'immigrant', 'immigrants') + ' arrived.',
+  'rep.imm': ({ v, d }) => (R(v.a) < 1 ? '' : 'The trade ship brought ' + ws(d) + R(v.a) + ' ' + enForm(R(v.a), 'colonist', 'colonists') + (R(v.c) > 0 ? ' (' + R(v.c) + ' thanks to advertising campaigns)' : '') + '.') + (R(v.nr) > 0 ? (R(v.a) < 1 ? '' : ' ') + R(v.nr) + ' trade ship ' + enForm(R(v.nr), 'passenger', 'passengers') + ' found no room and stayed aboard.' : '') || null,
   'rep.emig': ({ v, d }, t) => R(v.a) < 1 ? null : 'Unhappy colonists are leaving: ' + ws(d) + '−' + R(v.a) + dd(d, t) + '.',
   'rep.debt': (p, t) => 'The colony is in debt' + dd(p.d, t) + '! Morale is falling.',
   'rep.loss': ({ v, d }, t) => {

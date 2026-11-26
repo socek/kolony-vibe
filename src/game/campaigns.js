@@ -1,9 +1,13 @@
 import { t, localize } from '../i18n.js'
 import { houseCapOf } from './constants.js'
+import { stationLvl } from './market.js'
+
+export const CHARTER = 0.25
 
 // Kampanie reklamowe zachęcające nowych kolonistów do przybycia.
-// Gracz zna tylko koszt (cr) i czas trwania (days). Szansa dzienna (chance) i maksymalna
-// liczba przybyszów w jednym zdarzeniu (max) są ukryte.
+// Gracz zna tylko koszt (cr) i czas trwania (days). chance i max są ukryte: średnio chance·max·0,65 osób dziennie
+// dosiada się do statków handlowych (tylko przy stacji handlowej), a z szansą chance·CHARTER dziennie przylatuje
+// statek czarterowy z grupą do max osób (także bez stacji).
 export const CAMPAIGNS = [
   { k: 'posters', cr: 150, days: 10, chance: 0.15, max: 8 },
   { k: 'influencer', cr: 400, days: 7, chance: 0.25, max: 12 },
@@ -37,19 +41,21 @@ export function tickCampaigns(s, note) {
   let total = 0
   for (const x of s.camp) {
     const c = campOf(x.k)
-    if (Math.random() < c.chance) {
+    // chętni na kolejny statek handlowy – rozliczani w shipPax (market.js) następnego dnia
+    x.boost = stationLvl(s) ? c.chance * c.max * 0.65 * (0.5 + Math.random()) : 0
+    if (Math.random() < c.chance * CHARTER) {
       const want = Math.max(1, Math.round(c.max * (0.3 + 0.7 * Math.random())))
       const free = Math.max(0, Math.floor(houseCapOf(s) - s.pop))
       const n = Math.min(want, free)
       s.pop += n; x.got += n; total += n
-      if (n) note(t('camp.got', { c: c.n, n }) + (n < want ? ' ' + t('camp.noRoom', { n: want - n }) : ''), 'pos')
+      if (n) note(t('camp.charter', { c: c.n, n }) + (n < want ? ' ' + t('camp.noRoom', { n: want - n }) : ''), 'pos')
       else note(t('camp.none', { c: c.n, n: want }), 'warn')
     }
     x.left--
   }
   s.camp = s.camp.filter(x => {
     if (x.left > 0) return true
-    note(t('camp.end', { c: campOf(x.k).n, n: x.got }), 'sub')
+    note(t('camp.end', { c: campOf(x.k).n, n: Math.round(x.got) }), 'sub')
     return false
   })
   return total

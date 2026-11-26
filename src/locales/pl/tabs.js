@@ -71,7 +71,8 @@ export default {
   'mk.noOrders': 'Na razie brak zleceń.', 'mk.deadline': 'termin: {d}', 'mk.today': 'dziś', 'mk.reward': 'Nagroda:', 'mk.penalty': 'kara:',
   'mk.deliver': 'DOSTARCZ', 'mk.offer': 'OFERTA: {n}', 'mk.expires': 'wygasa za {d}', 'mk.time': 'Czas na wykonanie: {d}.', 'mk.accept': 'PRZYJMIJ',
   'mk.nb': 'OSADA SĄSIEDZKA „{n}”', 'mk.nbInfo': 'Sąsiedzi chętnie handlują, ale każdą wymianę można powtórzyć dopiero po 7 dniach.',
-  'mk.in': 'za {d}', 'mk.trade': 'WYMIEŃ', 'mk.qty': 'Ilość:', 'mk.port': 'Port kosmiczny daje lepsze ceny.', 'mk.noPort': 'Port kosmiczny poprawiłby ceny.',
+  'mk.in': 'za {d}', 'mk.trade': 'WYMIEŃ', 'mk.qty': 'Ilość:', 'mk.port': 'Stacja handlowa poziomu {l}: lepsze ceny, statki z ładownią {h} t i miejscami dla {p} kolonistów.', 'mk.noPort': 'Bez handlowej stacji kosmicznej przylatuje tylko mały wahadłowiec – ładownia {h} t, bez pasażerów. Stacja sprowadzi większe statki i poprawi ceny.',
+  'mk.hold': 'Ładownia statku: {a}/{b} t', 'mk.noHold': 'Ładownia statku jest pełna – większe statki sprowadzi rozbudowa stacji handlowej.',
   'mk.have': 'masz {a}/{b} t', 'mk.prices': 'sprzedaż {s} · kupno {b} kr/t', 'mk.sell': 'SPRZEDAJ +{n} kr', 'mk.buy': 'KUP −{n} kr',
   'mk.shipInfo': 'Handel z Imperium idzie statkiem: kupno i sprzedaż wykonają się w następnej turze, po dzisiejszych cenach. Kupno i sprzedaż tej samej ilości się znoszą.',
   'mk.shipSell': 'na statek: sprzedaż {a} t (+{n} kr)', 'mk.shipBuy': 'na statek: kupno {a} t (−{n} kr)', 'mk.shipCancel': 'ANULUJ',
@@ -80,7 +81,7 @@ export default {
   // polityka
   'po.tax': 'Podatki', 'po.taxInfo': 'Przychód: {n} kr/dzień. Każdy punkt powyżej 10% obniża morale.',
   'po.rations': 'Racje żywnościowe', 'po.rationsInfo': 'Zużycie: {n} t żywności/dzień. Obfite racje podnoszą morale, głodowe je obniżają. Podczas głodu racje głodowe wstrzymują umieranie, ale nie kończą głodu.',
-  'po.camps': 'Kampanie reklamowe', 'po.campsInfo': 'Kampania kosztuje kredyty i trwa określony czas. W tym czasie mogą przybyć nowi koloniści – ile i jak często, okaże się dopiero w praktyce. Przybysze zostają tylko, jeśli mają gdzie mieszkać.',
+  'po.camps': 'Kampanie reklamowe', 'po.campsInfo': 'Kampania kosztuje kredyty i trwa określony czas. W tym czasie statki handlowe przywożą więcej kolonistów – ale tylko, jeśli kolonia ma handlową stację kosmiczną. Rzadko przylatuje też statek czarterowy z większą grupą. Ile osób i jak często, okaże się dopiero w praktyce. Przybysze zostają tylko, jeśli mają gdzie mieszkać.',
   'po.running': 'trwa · jeszcze {d}', 'po.launch': 'URUCHOM −{n} kr', 'po.got': 'przybyło dotąd: {n}',
   'po.moods': 'Nastroje', 'po.base': 'Bazowo',
   'po.m.tax': 'Podatki', 'po.m.ration': 'Racje', 'po.m.rec': 'Rekreacja', 'po.m.crowd': 'Przeludnienie', 'po.m.unemp': 'Bezrobocie', 'po.m.synth': 'Syntetyczne jedzenie', 'po.m.black': 'Braki energii', 'po.m.starv': 'Głód', 'po.m.debt': 'Dług',

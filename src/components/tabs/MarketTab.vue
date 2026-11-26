@@ -2,7 +2,7 @@
 import { t, locale } from '../../i18n.js'
 import { computed } from 'vue'
 import { game, ui, prices, sell, buy, cancelShip, acceptOrder, deliverOrder } from '../../store.js'
-import { shipNet, shipCan } from '../../game/market.js'
+import { shipNet, shipCan, shipOf, shipLoad, stationLvl } from '../../game/market.js'
 import { orderTitle, rewardText, penaltyText, canAccept, canDeliver } from '../../game/orders.js'
 import { NB_TRADES, nbWait } from '../../game/expeditions.js'
 import { neighborTrade } from '../../store.js'
@@ -16,7 +16,7 @@ const s = computed(() => game.s)
 const ord = computed(() => s.value.ord || { rep: 50, offers: [], active: [] })
 const rows = computed(() => Object.entries(RES).map(([k, r]) => {
   const p = prices(k), cap = capOf(s.value, k), n = shipNet(s.value, k)
-  const why = { stock: t('mk.noStock'), room: t(k === 'food' ? 'mk.noRoomFood' : 'mk.noRoomMin'), cr: t('mk.noCr') }
+  const why = { hold: t('mk.noHold'), stock: t('mk.noStock'), room: t(k === 'food' ? 'mk.noRoomFood' : 'mk.noRoomMin'), cr: t('mk.noCr') }
   const sNo = shipCan(s.value, k, -ui.qty), bNo = shipCan(s.value, k, ui.qty)
   return {
     k, r, p, cap, n, sv: Math.round(p.sell * ui.qty), bv: Math.round(p.buy * ui.qty),
@@ -54,8 +54,10 @@ const rows = computed(() => Object.entries(RES).map(([k, r]) => {
     <span><button v-for="q in (s.tech.exchange ? [10, 50, 100, 500] : [10, 50, 100])" :key="q" :class="{ on: ui.qty === q }" @click="ui.qty = q">{{ q }} t</button></span>
   </div>
   <div class="small">{{ t('mk.shipInfo') }}</div>
-  <div v-if="s.b.port" class="small pos">{{ t('mk.port') }}</div>
-  <div v-else class="small">{{ t('mk.noPort') }}</div>
+  <div v-if="stationLvl(s)" class="small pos">{{ t('mk.port', { l: stationLvl(s), h: shipOf(s).hold, p: shipOf(s).seats }) }}</div>
+  <div v-else class="small">{{ t('mk.noPort', { h: shipOf(s).hold }) }}</div>
+  <div class="row small" data-hold><span>{{ t('mk.hold', { a: shipLoad(s), b: shipOf(s).hold }) }}</span></div>
+  <MeterBar :value="shipLoad(s)" :max="shipOf(s).hold" :cls="shipLoad(s) >= shipOf(s).hold ? 'warn' : ''" />
 
   <div v-for="x in rows" :key="x.k" class="card">
     <div class="row"><span class="t"><PixelIcon :name="x.k" />{{ x.r.n }}</span><span>{{ t('mk.have', { a: fmt(s[x.k]), b: x.cap }) }}</span></div>

@@ -120,7 +120,7 @@ export const SCENARIOS = [
       done: s => (s.b.golf || 0) >= 18 && s.pop >= 400,
       status: s => t('sc.splash.status', { a: s.b.golf || 0, b: R(s.pop) })
     },
-    slots: { base: 14, per: { platform: 4 }, free: ['platform', 'golf', 'kelp'] },
+    slots: { base: 14, per: { platform: 4 }, free: ['platform', 'golf', 'kelp', 'port'] },
     start: s => { s.dep[0].t = s.dep[0].max = 300; s.mods = { farmMul: 0.6, depMul: 0.5 } },
     tick: (s, c, note) => {
       if (rnd() >= 0.04) return []
