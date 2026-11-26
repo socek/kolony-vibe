@@ -1,6 +1,6 @@
 <script setup>
 import { t, locale } from '../../i18n.js'
-import { computed } from 'vue'
+import { computed, ref, watch } from 'vue'
 import { game, ui, shipSell, shipBuy, shipPax } from '../../store.js'
 import { shipNet, shipCan, shipOf, shipLoad, shipEvery, paxMax, cargoOf } from '../../game/market.js'
 import { RES, capOf, shipPrices } from '../../game/constants.js'
@@ -23,6 +23,12 @@ const rows = computed(() => Object.entries(RES).map(([k, r]) => {
 const pax = computed(() => s.value.dockPax)
 const pMax = computed(() => paxMax(s.value))
 const paxN = computed(() => (pax.value && pax.value.n) || 0), paxGot = computed(() => (pax.value && pax.value.got) || 0)
+// suwak tylko wybiera, ilu zaprosić (od już zaproszonych do wolnych miejsc); zaproszenie wysyła dopiero przycisk
+const pick = ref(null)
+const paxSel = computed(() => Math.max(paxGot.value, Math.min(pick.value ?? paxGot.value, pMax.value)))
+watch(pax, () => { pick.value = null })
+const pickPax = (e) => { pick.value = +e.target.value; e.target.value = paxSel.value }
+const invite = () => { shipPax(paxSel.value); pick.value = null }
 const num = v => v.toLocaleString(locale(), { minimumFractionDigits: 1, maximumFractionDigits: 1 })
 </script>
 
@@ -56,7 +62,8 @@ const num = v => v.toLocaleString(locale(), { minimumFractionDigits: 1, maximumF
     <div class="row"><span class="t"><PixelIcon name="pop" />{{ t('sh.paxTitle') }}</span><span>{{ t('sh.paxGot', { a: paxGot, n: paxN }) }}</span></div>
     <MeterBar :value="paxN - paxGot" :max="sh.seats || 1" :cls="paxN ? '' : 'warn'" />
     <div class="small">{{ paxN ? t('sh.paxInfo') : t(sh.seats ? 'sh.paxNone' : 'sh.paxShuttle') }}</div>
-    <input type="range" min="0" :max="paxN" step="1" :value="paxGot" :disabled="!paxN" :aria-label="t('sh.paxTitle')" @input="shipPax(Math.min(+$event.target.value, pMax)); $event.target.value = paxGot">
+    <input type="range" min="0" :max="paxN" step="1" :value="paxSel" :disabled="!paxN" :aria-label="t('sh.paxTitle')" @input="pickPax">
+    <div class="row small"><span>{{ t('sh.paxPick', { n: paxSel - paxGot }) }}</span><button :disabled="paxSel <= paxGot" data-invite @click="invite">{{ t('sh.paxInvite', { n: paxSel - paxGot }) }}</button></div>
     <div v-if="paxN && pMax < paxN" class="small warn">{{ t('sh.paxRoom', { n: pMax - paxGot }) }}</div>
   </div>
 </template>

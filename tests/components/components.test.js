@@ -252,8 +252,14 @@ describe('rynek', () => {
     expect(card(w, 'Żywność').text()).toContain('w kolonii: 50/')
     expect(w.find('[data-pax]').text()).toContain('zaproszeni 0/3')
     await w.find('[data-pax] input').setValue(2)
+    expect(game.s.pop).toBe(pop) // suwak tylko wybiera
+    expect(w.find('[data-invite]').text()).toBe('ZAPROŚ 2')
+    await w.find('[data-invite]').trigger('click')
     expect(game.s.pop).toBe(pop + 2)
     expect(w.find('[data-pax]').text()).toContain('zaproszeni 2/3')
+    expect(w.find('[data-invite]').attributes('disabled')).toBeDefined()
+    await w.find('[data-pax] input').setValue(0)
+    expect(w.find('[data-pax] input').element.value).toBe('2') // zaproszonych nie można odesłać
   })
   it('menu deweloperskie sprowadza statek handlowy do doków', () => {
     devAct('ship')
