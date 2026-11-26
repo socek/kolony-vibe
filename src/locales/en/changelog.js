@@ -3,6 +3,7 @@ export default {
   'log.wip': 'in preparation',
   'log.v.0.5': '0.5 (in development)',
   'log.items.0.5': [
+    'In the WORKERS tab each job shows its effect at the current people limit – e.g. “effect: +24 t of food/day”, “+23 kWh/day”, “1 specialist every 4 days” – and it updates live as you move the slider.',
     'HUU orders no longer ask for the technologies of the scenario goal (on Asteroid Tick-Tock: Quantum chronometry, Time loops, Day Stretcher). Such offers also disappear from saved games; orders already accepted stay.',
     'Station Windowsill-3 (no mines) no longer has the Deep drills technology – geological sonars can be researched there without it. In saved games the drills drop out of the research queue.',
     'Expedition destinations and new deposit locations have their own names in each scenario – e.g. purrling burrows on Purrburg, underwater grottoes on Splashy, a comet near Station Windowsill-3. Expedition time, chance and risk are unchanged.',

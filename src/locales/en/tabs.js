@@ -38,7 +38,16 @@ export default {
   'wt.warn': p => '⚠ Specialists short: ' + p.n + (p.sci > 0 ? ' (including ' + p.sci + ' scientists – without them labs and hospitals do not work fully)' : '') + '. ' + (p.days ? 'At the current pace schools will catch up in about ' + p.days + ' days – build another school or move it higher in the job list.' : 'Build a school (or staff an existing one) to train specialists.'),
   'wt.toTarget': p => p.n + ' specialists short of the target' + (p.days ? ' – schools will catch up in about ' + p.days + ' days.' : ' – a school will let you train them.'),
   'wt.infra': 'Infrastructure', 'wt.infraInfo': 'Housing, cold stores, warehouses, batteries and shields are always staffed first.',
-  'wt.repairs': 'repairs: {n} pts/day', 'wt.synth': 'in use {p}%: +{n} t/day', 'wt.hunt': '+{n} t of food, but the fauna gets more aggressive',
+  'wt.synth': 'in use {p}%', 'wt.hunt': 'they make the fauna more aggressive',
+  // job effect at the current staffing and limit: k – job, v – value (formatted), d – every how many days (school, pen)
+  'wt.fx': p => 'effect: ' + ({
+    farm: '+{v} t of food/day', farm2: '+{v} t of food/day', kelp: '+{v} t of food/day', synth: '+{v} t of food/day', hunt: '+{v} t of food/day',
+    power: '+{v} kWh/day', power2: '+{v} kWh/day', geo: '+{v} kWh/day', mine: '+{v} t of minerals/day', mine2: '+{v} t of minerals/day',
+    lab: '+{v} research pts/day', port: '+{v} cr/day', icefac: '+{v} t of ice/day', rec: '+{v} morale',
+    hosp: 'epidemics {v}% weaker', gun: 'attack losses {v}% lower', fence: 'fauna damage {v}% lower',
+    build: '{v} person-days of construction/day', repair: '{v} repair pts/day',
+    school: p.d ? '1 specialist every ' + p.d : 'schools train no one', pen: p.d ? '1 purrling every ' + p.d : 'pens tame nothing'
+  }[p.k] || '').replace('{v}', p.v),
   'wt.orderInfo': 'Job order: drag by ≡ (or use ▲ ▼) – higher means more important.', 'wt.drag': 'Drag to change the order', 'wt.up': 'Up (more important)', 'wt.down': 'Down (less important)', 'wt.limitOf': 'People limit: {n}', 'wt.limit': 'limit: {n}', 'wt.noLimit': 'no limit', 'wt.stop': 'STOP',
   'wt.staff': '{a}/{b} workers', 'wt.paused': 'PAUSED', 'wt.stopped': 'STOPPED',
   // expeditions

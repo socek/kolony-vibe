@@ -144,8 +144,17 @@ export function calc(s) {
   let mt = 55 - (s.tax - 10) * 1.5 + (s.ration - 1) * 40 + recB + tameMor - crowd - unempPen - black - starv - synthMor - (s.cr < 0 ? 10 : 0) + lawFx(s, 'mor')
   mt = Math.max(0, Math.min(100, mt))
   const foodCap = capOf(s, 'food'), minCap = capOf(s, 'min'), foodWaste = Math.max(0, foodAfter - foodCap), minWaste = Math.max(0, s.min + minProd - minCap)
+  // efekt każdego zadania przy obecnej obsadzie i limitach (zakładka PRACOWNICY): wartość w jednostce zadania
+  const farmFx = k => pOut(k) * sea.food * (mods.farmMul || 1)
+  const fx = {
+    farm: farmFx('farm'), farm2: farmFx('farm2'), kelp: pOut('kelp'), synth: synthFood, hunt: huntFood,
+    power: out('power') * sea.solar, power2: out('power2') * sea.solar, geo: out('geo'),
+    mine: pOut('mine'), mine2: pOut('mine2'), lab: resProd, port: trade, icefac: iceProd,
+    school: train, hosp: hospRed * 100, rec: recB, gun: defRed * 100, fence: faunaRed * 100, pen: tameRate,
+    build: sites.reduce((a, x) => a + x.rate, 0), repair: repairPts
+  }
   const enStore = Math.max(0, Math.min(enCap, s.energy + enProd - enDone)), enWaste = Math.max(0, s.energy + enProd - enDone - enCap)
-  return { faunaRed, tameRate, tameMor, iceProd, huntFood, season: seasonOf(s),  repairPts, E, M, specA, ordA, wCap, synthPot, synthUse, synthFood, synthMor, sciMissing, train, hospRed, spTot, wNeed, builders, sites, foodCap, minCap, foodWaste, minWaste, enCap, enStore, enWaste, cap, workforce, workRate: workRateV, needed, e, f, P, enWant, enGot, enInfra, gotInfra, heat, enProd, enNeed, foodProd, foodCons, minPot, deps, minProd, resProd, taxInc, trade, maint, unemp, shortRatio, hungerNext, hungerDeaths, mt, crowd, unempPen, black, starv, recB, def, defRed }
+  return { fx, faunaRed, tameRate, tameMor, iceProd, huntFood, season: seasonOf(s),  repairPts, E, M, specA, ordA, wCap, synthPot, synthUse, synthFood, synthMor, sciMissing, train, hospRed, spTot, wNeed, builders, sites, foodCap, minCap, foodWaste, minWaste, enCap, enStore, enWaste, cap, workforce, workRate: workRateV, needed, e, f, P, enWant, enGot, enInfra, gotInfra, heat, enProd, enNeed, foodProd, foodCons, minPot, deps, minProd, resProd, taxInc, trade, maint, unemp, shortRatio, hungerNext, hungerDeaths, mt, crowd, unempPen, black, starv, recB, def, defRed }
 }
 
 // najtańsza niezbadana technologia dostępna w scenariuszu tej gry (undefined – wszystko zbadane)

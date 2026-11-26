@@ -6,7 +6,7 @@ import { game, c, specTarget, dismiss, specTo, specShift, moveTo, shift, limit }
 import { specDeficit, specPosts, trainPick, isAuto, specOrder } from '../../game/specialists.js'
 import { INFRA, SPEC, jobOrder, limOf, jobName } from '../../game/constants.js'
 import { scenarioOf } from '../../game/scenarios.js'
-import { fmt } from '../../game/format.js'
+import { fmt, num, daysTxt } from '../../game/format.js'
 import PixelIcon from '../PixelIcon.vue'
 import MeterBar from '../MeterBar.vue'
 import { workParts, WORK_MIN, WORK_MAX } from '../../game/workforce.js'
@@ -37,8 +37,16 @@ const jobs = computed(() => (view.value || shown.value).map(k => {
   const n = c.value.wNeed[k], E = c.value.E[k], lim = limOf(s.value, k)
   // suwak: od 0 (STOP) do pełnej obsady (bez limitu); przy zerowej potrzebie (np. brak budów) skala 0–1
   const max = Math.max(1, Math.ceil(n - 1e-9))
-  return { k, n, E, w: n * E, isB: k === 'build', lim, on: lim > 0, max, val: Math.min(lim, max) }
+  return { k, n, E, w: n * E, isB: k === 'build', lim, on: lim > 0, max, val: Math.min(lim, max), fx: fxText(k) }
 }))
+// efekt zadania przy obecnym limicie – zmienia się na żywo przy przesuwaniu suwaka
+const pctJobs = ['hosp', 'gun', 'fence']
+function fxText(k) {
+  const v = c.value.fx[k]
+  if (v == null) return null
+  if (k === 'school' || k === 'pen') return t('wt.fx', { k, d: v > 0 ? daysTxt(Math.ceil(1 / v)) : null })
+  return t('wt.fx', { k, v: pctJobs.includes(k) || k === 'rec' ? Math.round(v) : num(v) })
+}
 const setLimit = (j, v) => limit(j.k, v >= j.max ? null : v)
 </script>
 
@@ -86,12 +94,13 @@ const setLimit = (j, v) => limit(j.k, v >= j.max ? null : v)
   <div v-for="(j, i) in jobs" :key="j.k" class="card job" :class="{ dragging: drag === j.k }" :data-job="j.k">
     <div class="row">
       <span class="t"><span class="drag" :title="t('wt.drag')" :aria-label="t('wt.drag')" @pointerdown="startDrag($event, j.k)">≡</span>{{ i + 1 }}. <PixelIcon :name="j.k" />{{ jobName(j.k) }}
-        <span v-if="j.isB" class="small">({{ t('rp.sites', { n: s.q.length }) }})</span><span v-else-if="j.k === 'repair'" class="small">({{ t('wt.repairs', { n: Math.round(c.repairPts) }) }})</span><span v-else-if="j.k === 'hunt'" class="small">({{ t('wt.hunt', { n: Math.round(c.huntFood) }) }})</span><template v-else-if="j.k === 'synth'"> ×{{ s.b.synth }} <span class="small">({{ t('wt.synth', { p: Math.round(c.synthUse * 100), n: fmt(c.synthFood) }) }})</span></template><template v-else> ×{{ s.b[j.k] }}</template>
+        <span v-if="j.isB" class="small">({{ t('rp.sites', { n: s.q.length }) }})</span><template v-else-if="j.k === 'repair'"></template><span v-else-if="j.k === 'hunt'" class="small">({{ t('wt.hunt') }})</span><template v-else-if="j.k === 'synth'"> ×{{ s.b.synth }} <span class="small">({{ t('wt.synth', { p: Math.round(c.synthUse * 100) }) }})</span></template><template v-else> ×{{ s.b[j.k] }}</template>
       </span>
       <span v-if="j.on">{{ t('wt.staff', { a: fmt(j.w), b: fmt(j.n) }) }}<template v-if="j.n"> ({{ Math.round(j.E * 100) }}%)</template></span>
       <span v-else class="neg">{{ t(j.isB ? 'wt.paused' : 'wt.stopped') }}</span>
     </div>
     <MeterBar :value="j.n ? j.E : 0" :max="1" :cls="!j.on ? 'neg' : j.E < 1 ? 'warn' : ''" />
+    <div v-if="j.fx" class="small" :class="{ sub: !j.on }">{{ j.fx }}</div>
     <div class="pr lim">
       <button :disabled="i === 0" :title="t('wt.up')" :aria-label="t('wt.up')" @click="shift(j.k, -1, shown)">▲</button>
       <button :disabled="i === jobs.length - 1" :title="t('wt.down')" :aria-label="t('wt.down')" @click="shift(j.k, 1, shown)">▼</button>

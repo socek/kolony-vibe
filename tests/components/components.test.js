@@ -173,6 +173,21 @@ describe('praca', () => {
     await farm.setValue(farm.attributes('max'))
     expect(game.s.lim.farm).toBeUndefined()
   })
+  it('przy zadaniu widać efekt przy obecnym limicie – zmienia się z suwakiem', async () => {
+    const w = mount(WorkTab), farmTxt = () => w.find('[data-job="farm"]').text()
+    const full = calc(game.s).fx.farm
+    expect(full).toBeGreaterThan(0)
+    expect(farmTxt()).toContain('efekt: +' + (Math.round(full * 10) / 10).toLocaleString('pl-PL') + ' t żywności/dzień')
+    const farm = w.find('[data-job="farm"] input[type=range]')
+    await farm.setValue(Math.floor(farm.attributes('max') / 2))
+    const half = calc(game.s).fx.farm
+    expect(half).toBeLessThan(full)
+    expect(farmTxt()).toContain('efekt: +' + (Math.round(half * 10) / 10).toLocaleString('pl-PL') + ' t')
+    await farm.setValue(0)
+    expect(farmTxt()).toContain('efekt: +0 t żywności/dzień')
+    expect(w.find('[data-job="repair"] .t').text()).not.toContain('×')
+    expect(w.find('[data-job="power"]').text()).toMatch(/efekt: \+[\d,]+ kWh\/dzień/)
+  })
 })
 
 describe('rynek', () => {
