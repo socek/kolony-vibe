@@ -39,7 +39,7 @@ export default {
   'wt.toTarget': p => 'Do celu brakuje ' + p.n + ' specjalistów' + (p.days ? ' – szkoły nadrobią to za ok. ' + p.days + ' dni.' : ' – szkoła pozwoli ich wykształcić.'),
   'wt.infra': 'Infrastruktura', 'wt.infraInfo': 'Mieszkania, chłodnie, magazyny, baterie i osłony są zawsze obsadzane jako pierwsze.',
   'wt.synth': 'wykorzystanie {p}%',
-  'wt.fxBuild': p => p.b ? 'efekt: budowane ' + p.a + ' z ' + p.b + ' ' + plForm(p.b, 'budynku', 'budynków', 'budynków') + ' (' + p.p + '%)' : 'efekt: brak budów', 'wt.hunt': 'fauna jest przez nich agresywniejsza',
+  'wt.fxBuild': p => p.b ? 'efekt: budowane ' + p.a + ' z ' + p.b + ' ' + plForm(p.b, 'budynku', 'budynków', 'budynków') + ' – obsada: ' + p.list : 'efekt: brak budów', 'wt.hunt': 'fauna jest przez nich agresywniejsza',
   // efekt zadania przy obecnej obsadzie i limicie: k – zadanie, v – wartość (sformatowana), d – co ile dni (szkoła, zagroda)
   'wt.fx': p => 'efekt: ' + ({
     farm: '+{v} t żywności/dzień', farm2: '+{v} t żywności/dzień', kelp: '+{v} t żywności/dzień', synth: '+{v} t żywności/dzień', hunt: '+{v} t żywności/dzień',

@@ -4,7 +4,7 @@ import { computed } from 'vue'
 import { useDragList } from '../../dragList.js'
 import { game, c, specTarget, dismiss, specTo, specShift, moveTo, shift, limit } from '../../store.js'
 import { specDeficit, specPosts, trainPick, isAuto, specOrder } from '../../game/specialists.js'
-import { INFRA, SPEC, jobOrder, limOf, jobName } from '../../game/constants.js'
+import { INFRA, SPEC, BLD, jobOrder, limOf, jobName } from '../../game/constants.js'
 import { scenarioOf } from '../../game/scenarios.js'
 import { fmt, num, daysTxt } from '../../game/format.js'
 import PixelIcon from '../PixelIcon.vue'
@@ -44,8 +44,11 @@ const pctJobs = ['hosp', 'gun', 'fence']
 function fxText(k) {
   const v = c.value.fx[k]
   if (v == null) return null
-  // budowy: ile z rozpoczętych budynków ma budowniczych przy tym limicie
-  if (k === 'build') { const n = s.value.q.length; return t('wt.fxBuild', { a: v, b: n, p: n ? Math.round(v / n * 100) : 0 }) }
+  // budowy: ile z rozpoczętych budynków ma budowniczych przy tym limicie i jaką obsadę ma każdy plac (w kolejności kolejki)
+  if (k === 'build') {
+    const list = s.value.q.map((x, i) => { const st = c.value.sites[i]; return BLD[x.k].n + ' ' + (st && st.need > 0 ? Math.round(st.a / st.need * 100) : 0) + '%' })
+    return t('wt.fxBuild', { a: v, b: list.length, list: list.join(', ') })
+  }
   if (k === 'school' || k === 'pen') return t('wt.fx', { k, d: v > 0 ? daysTxt(Math.ceil(1 / v)) : null })
   return t('wt.fx', { k, v: pctJobs.includes(k) || k === 'rec' ? Math.round(v) : num(v) })
 }

@@ -3,7 +3,7 @@ export default {
   'log.wip': 'w przygotowaniu',
   'log.v.0.5': '0.5 (in development)',
   'log.items.0.5': [
-    'W zakładce PRACOWNICY przy każdym zadaniu widać efekt przy obecnym limicie ludzi – np. „efekt: +24 t żywności/dzień”, „+23 kWh/dzień”, „1 specjalista co 4 dni”, a przy budowniczych „budowane 2 z 3 budynków (67%)” – i zmienia się na żywo podczas przesuwania suwaka.',
+    'W zakładce PRACOWNICY przy każdym zadaniu widać efekt przy obecnym limicie ludzi – np. „efekt: +24 t żywności/dzień”, „+23 kWh/dzień”, „1 specjalista co 4 dni”, a przy budowniczych „budowane 2 z 3 budynków – obsada: Farma 100%, Moduł 40%, Magazyn 0%” – i zmienia się na żywo podczas przesuwania suwaka.',
     'Zlecenia LUJ nie żądają technologii z celu scenariusza (na Asteroidzie Tik-Tak: Chronometria kwantowa, Pętle czasowe, Rozciągacz Doby). Takie oferty znikają też z zapisanych gier; już przyjęte zlecenia zostają.',
     'Na Stacji Parapet-3 (bez kopalń) nie ma już technologii Wiertła głębinowe – sonary geologiczne można tam badać bez niej. W zapisanych grach wiertła wypadają z kolejki badań.',
     'Cele wypraw i miejsca nowych złóż mają własne nazwy w każdym scenariuszu – np. nory mruczków na Mruczysku, podwodne groty na Chlupotce, kometa przy Stacji Parapet-3. Czas, szansa i ryzyko wypraw się nie zmieniły.',

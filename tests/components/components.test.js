@@ -189,13 +189,13 @@ describe('praca', () => {
     expect(w.find('[data-job="build"]').text()).toContain('efekt: brak budów')
     game.s.q = [{ k: 'farm', d: 0, id: 1 }, { k: 'house', d: 0, id: 2 }, { k: 'store', d: 0, id: 3 }]
     await nextTick()
-    expect(w.find('[data-job="build"]').text()).toContain('efekt: budowane 3 z 3 budynków (100%)')
+    expect(w.find('[data-job="build"]').text()).toContain('efekt: budowane 3 z 3 budynków – obsada: Farma hydroponiczna 100%, Moduł mieszkalny 100%, Magazyn minerałów 100%')
     game.s.lim.build = 3
     await nextTick()
-    expect(w.find('[data-job="build"]').text()).toContain('efekt: budowane 1 z 3 budynków (33%)')
+    expect(w.find('[data-job="build"]').text()).toContain('efekt: budowane 1 z 3 budynków – obsada: Farma hydroponiczna 60%, Moduł mieszkalny 0%, Magazyn minerałów 0%')
     game.s.lim.build = 0
     await nextTick()
-    expect(w.find('[data-job="build"]').text()).toContain('efekt: budowane 0 z 3 budynków (0%)')
+    expect(w.find('[data-job="build"]').text()).toContain('efekt: budowane 0 z 3 budynków – obsada: Farma hydroponiczna 0%, Moduł mieszkalny 0%, Magazyn minerałów 0%')
     expect(w.find('[data-job="power"]').text()).toMatch(/efekt: \+[\d,]+ kWh\/dzień/)
   })
 })

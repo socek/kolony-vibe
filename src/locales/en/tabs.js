@@ -39,7 +39,7 @@ export default {
   'wt.toTarget': p => p.n + ' specialists short of the target' + (p.days ? ' – schools will catch up in about ' + p.days + ' days.' : ' – a school will let you train them.'),
   'wt.infra': 'Infrastructure', 'wt.infraInfo': 'Housing, cold stores, warehouses, batteries and shields are always staffed first.',
   'wt.synth': 'in use {p}%',
-  'wt.fxBuild': p => p.b ? 'effect: ' + p.a + ' of ' + p.b + ' ' + enForm(p.b, 'building', 'buildings') + ' under construction (' + p.p + '%)' : 'effect: no construction', 'wt.hunt': 'they make the fauna more aggressive',
+  'wt.fxBuild': p => p.b ? 'effect: ' + p.a + ' of ' + p.b + ' ' + enForm(p.b, 'building', 'buildings') + ' under construction – crews: ' + p.list : 'effect: no construction', 'wt.hunt': 'they make the fauna more aggressive',
   // job effect at the current staffing and limit: k – job, v – value (formatted), d – every how many days (school, pen)
   'wt.fx': p => 'effect: ' + ({
     farm: '+{v} t of food/day', farm2: '+{v} t of food/day', kelp: '+{v} t of food/day', synth: '+{v} t of food/day', hunt: '+{v} t of food/day',
