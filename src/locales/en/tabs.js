@@ -73,6 +73,9 @@ export default {
   'mk.nb': 'NEIGHBOURING SETTLEMENT “{n}”', 'mk.nbInfo': 'The neighbours are happy to trade, but each exchange can only be repeated after 7 days.',
   'mk.in': 'in {d}', 'mk.trade': 'TRADE', 'mk.qty': 'Amount:', 'mk.port': 'The spaceport gives better prices.', 'mk.noPort': 'A spaceport would improve prices.',
   'mk.have': 'you have {a}/{b} t', 'mk.prices': 'sell {s} · buy {b} cr/t', 'mk.sell': 'SELL +{n} cr', 'mk.buy': 'BUY −{n} cr',
+  'mk.shipInfo': 'Trade with the Empire goes by ship: buying and selling happen next turn, at today\'s prices. Buying and selling the same amount cancel out.',
+  'mk.shipSell': 'on the ship: selling {a} t (+{n} cr)', 'mk.shipBuy': 'on the ship: buying {a} t (−{n} cr)', 'mk.shipCancel': 'CANCEL',
+  'mk.noStock': 'Not enough goods in storage.', 'mk.noCr': 'Not enough credits for all the purchases on the ship.',
   'mk.noRoomFood': 'No room in the cold stores', 'mk.noRoomMin': 'No room in the mineral warehouses',
   // policy
   'po.tax': 'Taxes', 'po.taxInfo': 'Income: {n} cr/day. Every point above 10% lowers morale.',

@@ -45,6 +45,10 @@ export default {
   'rep.broke.tip': 'Zepsuty budynek nie pracuje, dopóki konserwatorzy go nie naprawią (zakładka PRACOWNICY).',
   'rep.tamed': ({ v, d }, t) => 'Zagrody oswoiły ' + ws(d) + v.a + ' ' + plForm(v.a, 'mruczka', 'mruczki', 'mruczków') + '.',
   'rep.ice': ({ v, d }, t) => 'Wysłano ' + ws(d) + R(v.a) + ' t Lodu Ceremonialnego do Imperatora.',
+  'rep.ship': ({ v }, t) => { const a = [], c = v.cr >= 0 ? '+' : '−'
+    if (v.sf + v.sm >= 0.5) a.push('sprzedał ' + [v.sf >= 0.5 && R(v.sf) + ' t żywności', v.sm >= 0.5 && R(v.sm) + ' t minerałów'].filter(Boolean).join(' i '))
+    if (v.bf + v.bm >= 0.5) a.push('przywiózł ' + [v.bf >= 0.5 && R(v.bf) + ' t żywności', v.bm >= 0.5 && R(v.bm) + ' t minerałów'].filter(Boolean).join(' i '))
+    return (a.length ? 'Statek handlowy ' + a.join(', ') + ' (' + c + R(Math.abs(v.cr)) + ' kr).' : 'Statek handlowy wrócił pusty.') + (R(v.cut) > 0 ? ' Nie zabrał ' + R(v.cut) + ' t – zabrakło towaru, kredytów albo miejsca w magazynach.' : '') },
   'rep.nores': (p, t) => 'Laboratoria nie mają projektu' + dd(p.d, t) + '.', 'rep.nores.tip': 'Wybierz technologię w zakładce TECHNOLOGIE.',
   'rep.dayPrefix': 'Dzień {d}: ', 'rep.calmDay': 'Spokojny dzień w kolonii.', 'rep.calmDays': 'Spokojne dni w kolonii.',
   // powody zatrzymania przewijania i podpowiedzi samouczka

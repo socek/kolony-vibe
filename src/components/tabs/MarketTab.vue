@@ -1,7 +1,8 @@
 <script setup>
 import { t, locale } from '../../i18n.js'
 import { computed } from 'vue'
-import { game, ui, prices, sell, buy, acceptOrder, deliverOrder } from '../../store.js'
+import { game, ui, prices, sell, buy, cancelShip, acceptOrder, deliverOrder } from '../../store.js'
+import { shipNet, shipCan } from '../../game/market.js'
 import { orderTitle, rewardText, penaltyText, canAccept, canDeliver } from '../../game/orders.js'
 import { NB_TRADES, nbWait } from '../../game/expeditions.js'
 import { neighborTrade } from '../../store.js'
@@ -14,8 +15,13 @@ import MeterBar from '../MeterBar.vue'
 const s = computed(() => game.s)
 const ord = computed(() => s.value.ord || { rep: 50, offers: [], active: [] })
 const rows = computed(() => Object.entries(RES).map(([k, r]) => {
-  const p = prices(k), cap = capOf(s.value, k)
-  return { k, r, p, cap, sv: Math.round(p.sell * ui.qty), bv: Math.round(p.buy * ui.qty), room: s.value[k] + ui.qty <= cap }
+  const p = prices(k), cap = capOf(s.value, k), n = shipNet(s.value, k)
+  const why = { stock: t('mk.noStock'), room: t(k === 'food' ? 'mk.noRoomFood' : 'mk.noRoomMin'), cr: t('mk.noCr') }
+  const sNo = shipCan(s.value, k, -ui.qty), bNo = shipCan(s.value, k, ui.qty)
+  return {
+    k, r, p, cap, n, sv: Math.round(p.sell * ui.qty), bv: Math.round(p.buy * ui.qty),
+    sNo: sNo && why[sNo], bNo: bNo && why[bNo], sum: Math.round(Math.abs(n) * (n > 0 ? p.buy : p.sell))
+  }
 }))
 </script>
 
@@ -47,6 +53,7 @@ const rows = computed(() => Object.entries(RES).map(([k, r]) => {
     <span>{{ t('mk.qty') }}</span>
     <span><button v-for="q in (s.tech.exchange ? [10, 50, 100, 500] : [10, 50, 100])" :key="q" :class="{ on: ui.qty === q }" @click="ui.qty = q">{{ q }} t</button></span>
   </div>
+  <div class="small">{{ t('mk.shipInfo') }}</div>
   <div v-if="s.b.port" class="small pos">{{ t('mk.port') }}</div>
   <div v-else class="small">{{ t('mk.noPort') }}</div>
 
@@ -56,9 +63,13 @@ const rows = computed(() => Object.entries(RES).map(([k, r]) => {
     <div class="row">
       <span class="small">{{ t('mk.prices', { s: x.p.sell.toLocaleString(locale(), { minimumFractionDigits: 1, maximumFractionDigits: 1 }), b: x.p.buy.toLocaleString(locale(), { minimumFractionDigits: 1, maximumFractionDigits: 1 }) }) }}</span>
       <span>
-        <button :disabled="s[x.k] < ui.qty" @click="sell(x.k)">{{ t('mk.sell', { n: x.sv }) }}</button>
-        <button :disabled="s.cr < x.bv || !x.room" :title="x.room ? null : t(x.k === 'food' ? 'mk.noRoomFood' : 'mk.noRoomMin')" @click="buy(x.k)">{{ t('mk.buy', { n: x.bv }) }}</button>
+        <button :disabled="!!x.sNo" :title="x.sNo || null" @click="sell(x.k)">{{ t('mk.sell', { n: x.sv }) }}</button>
+        <button :disabled="!!x.bNo" :title="x.bNo || null" @click="buy(x.k)">{{ t('mk.buy', { n: x.bv }) }}</button>
       </span>
+    </div>
+    <div v-if="x.n" class="row small" :data-ship="x.k">
+      <span class="warn">{{ t(x.n > 0 ? 'mk.shipBuy' : 'mk.shipSell', { a: Math.abs(x.n), n: x.sum }) }}</span>
+      <button @click="cancelShip(x.k)">{{ t('mk.shipCancel') }}</button>
     </div>
   </div>
 </template>

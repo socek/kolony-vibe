@@ -14,6 +14,7 @@ import { lawFx } from './laws.js'
 import { CHOICES, CHOICE_KEYS, resolveChoice } from './choices.js'
 import { record } from './history.js'
 import { tickOrders } from './orders.js'
+import { runShip } from './market.js'
 import { syncCond, tickWear } from './wear.js'
 import { trackStats, bumpStat } from './badges.js'
 
@@ -37,6 +38,9 @@ export function endTurn(s, acc, auto = {}) {
   if (s.over) return ['over']
   // gra czeka na decyzję gracza – dzień się nie rozgrywa
   if (s.pending) return ['choice']
+  // statek handlowy z poprzedniego dnia – przed obliczeniami, żeby kupiona żywność chroniła już przed głodem
+  syncCond(s)
+  const prev = snapshot(s), ship = runShip(s)
   const c = calc(s), r = [], stops = new Set(), was = s.was || {}, now = {}
   // edge: powód tylko w dniu, w którym problem się zaczyna
   const edge = (k, cond) => { now[k] = !!cond; if (cond && !was[k]) stops.add(k) }
@@ -49,8 +53,8 @@ export function endTurn(s, acc, auto = {}) {
   // tip – rada, co zrobić (pomijana w trybie skróconych komunikatów)
   const note = (t, cl, tip) => r.push({ k: 'txt', t, c: cl, day: s.m, top: 1, ...(tip ? { tip } : {}) })
 
-  syncCond(s)
-  s.prev = snapshot(s)
+  s.prev = prev
+  if (ship) add('ship', ship)
   s.energy = c.enStore
   if (!c.enCap) add('nobat')
   // „Baterie naładowane” tylko w pierwszym dniu, w którym baterie się zapełniły

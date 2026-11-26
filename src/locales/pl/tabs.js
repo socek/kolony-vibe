@@ -73,6 +73,9 @@ export default {
   'mk.nb': 'OSADA SĄSIEDZKA „{n}”', 'mk.nbInfo': 'Sąsiedzi chętnie handlują, ale każdą wymianę można powtórzyć dopiero po 7 dniach.',
   'mk.in': 'za {d}', 'mk.trade': 'WYMIEŃ', 'mk.qty': 'Ilość:', 'mk.port': 'Port kosmiczny daje lepsze ceny.', 'mk.noPort': 'Port kosmiczny poprawiłby ceny.',
   'mk.have': 'masz {a}/{b} t', 'mk.prices': 'sprzedaż {s} · kupno {b} kr/t', 'mk.sell': 'SPRZEDAJ +{n} kr', 'mk.buy': 'KUP −{n} kr',
+  'mk.shipInfo': 'Handel z Imperium idzie statkiem: kupno i sprzedaż wykonają się w następnej turze, po dzisiejszych cenach. Kupno i sprzedaż tej samej ilości się znoszą.',
+  'mk.shipSell': 'na statek: sprzedaż {a} t (+{n} kr)', 'mk.shipBuy': 'na statek: kupno {a} t (−{n} kr)', 'mk.shipCancel': 'ANULUJ',
+  'mk.noStock': 'Za mało towaru w magazynie.', 'mk.noCr': 'Za mało kredytów na wszystkie zakupy na statku.',
   'mk.noRoomFood': 'Brak miejsca w chłodniach', 'mk.noRoomMin': 'Brak miejsca w magazynach minerałów',
   // polityka
   'po.tax': 'Podatki', 'po.taxInfo': 'Przychód: {n} kr/dzień. Każdy punkt powyżej 10% obniża morale.',

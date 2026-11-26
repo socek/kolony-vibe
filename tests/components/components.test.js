@@ -227,6 +227,16 @@ describe('rynek', () => {
     const kup = card(w, 'Żywność').findAll('button').find(b => b.text().startsWith('KUP'))
     expect(kup.attributes('disabled')).toBeDefined()
   })
+  it('kupno i sprzedaż trafiają na statek, a ta sama ilość w obie strony go odwołuje', async () => {
+    game.s.food = 100; game.s.cr = 1000; ui.qty = 50
+    const w = mount(MarketTab), btn = p => card(w, 'Żywność').findAll('button').find(b => b.text().startsWith(p))
+    await btn('SPRZEDAJ').trigger('click')
+    expect([game.s.food, game.s.cr]).toEqual([100, 1000])
+    expect(w.find('[data-ship="food"]').text()).toContain('na statek: sprzedaż 50 t')
+    await btn('KUP').trigger('click')
+    expect(w.find('[data-ship="food"]').exists()).toBe(false)
+    expect(game.s.ship).toEqual({})
+  })
 })
 
 describe('wyprawy', () => {

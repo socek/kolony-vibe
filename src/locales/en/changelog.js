@@ -3,6 +3,7 @@ export default {
   'log.wip': 'in preparation',
   'log.v.0.5': '0.5 (in development)',
   'log.items.0.5': [
+    'Trade with the Empire goes by ship: BUY and SELL no longer happen at once but next turn, at the prices of the day the order was placed. Each resource shows what is on the ship (with a CANCEL button), and buying and selling the same amount cancel out. If goods, credits or storage room run short before departure, the ship takes what it can and says so in the report.',
     'On the market buying is always more expensive than selling. Before, the spaceport together with the Interstellar exchange flipped the prices, so buying and reselling made money. Now the spaceport and the exchange each improve every price by 5%.',
     'The TECHNOLOGIES button shows the research state: disabled without a lab (the 8 key too), red – the labs are short of scientists, yellow – nothing is being researched, green – everything researched. The button tooltip explains which.',
     'In the WORKERS tab each job shows its effect at the current people limit – e.g. “effect: +24 t of food/day”, “+23 kWh/day”, “1 specialist every 4 days”, and for builders “2 of 3 buildings under construction – crews: Farm 100%, Module 40%, Store 0%” – and it updates live as you move the slider.',

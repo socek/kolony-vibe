@@ -45,6 +45,10 @@ export default {
   'rep.broke.tip': 'A broken building does not work until the maintenance crews repair it (WORKERS tab).',
   'rep.tamed': ({ v, d }, t) => 'The pens tamed ' + ws(d) + v.a + ' ' + enForm(v.a, 'purrling', 'purrlings') + '.',
   'rep.ice': ({ v, d }, t) => 'Shipped ' + ws(d) + R(v.a) + ' t of Ceremonial Ice to the Emperor.',
+  'rep.ship': ({ v }, t) => { const a = [], c = v.cr >= 0 ? '+' : '−'
+    if (v.sf + v.sm >= 0.5) a.push('sold ' + [v.sf >= 0.5 && R(v.sf) + ' t of food', v.sm >= 0.5 && R(v.sm) + ' t of minerals'].filter(Boolean).join(' and '))
+    if (v.bf + v.bm >= 0.5) a.push('brought ' + [v.bf >= 0.5 && R(v.bf) + ' t of food', v.bm >= 0.5 && R(v.bm) + ' t of minerals'].filter(Boolean).join(' and '))
+    return (a.length ? 'The trade ship ' + a.join(', ') + ' (' + c + R(Math.abs(v.cr)) + ' cr).' : 'The trade ship came back empty.') + (R(v.cut) > 0 ? ' It left ' + R(v.cut) + ' t behind – not enough goods, credits or storage room.' : '') },
   'rep.nores': (p, t) => 'The labs have no project' + dd(p.d, t) + '.', 'rep.nores.tip': 'Choose a technology in the TECHNOLOGIES tab.',
   'rep.dayPrefix': 'Day {d}: ', 'rep.calmDay': 'A quiet day in the colony.', 'rep.calmDays': 'Quiet days in the colony.',
 
