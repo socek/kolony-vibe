@@ -3,6 +3,7 @@ export default {
   'log.wip': 'w przygotowaniu',
   'log.v.0.5': '0.5 (in development)',
   'log.items.0.5': [
+    'Raport podaje jedną zbiorczą linię o szkołach – ilu specjalistów wykształciły i jakich, np. „Szkoły wykształciły 2 specjalistów (1 naukowiec i 1 inżynier)” – zamiast osobnej linii dla każdego. Tak samo sumują się inne wpisy powtórzone w ciągu dnia.',
     'Raport idzie od najstarszych wpisów do najnowszych: wynik decyzji, dostarczone zlecenie, nowa odznaka i komunikat „Przewijanie zatrzymane” są na dole, za zdarzeniami dnia (wcześniej trafiały na samą górę).',
     'Kafelek energii pokazuje obok stanu dzienny bilans (produkcja minus zapotrzebowanie) – tak jak żywność i kredyty, na zielono albo czerwono – a przy ujemnym bilansie także, na ile dni starczy baterii.',
     'Priorytet szkół: w zakładce PRACOWNICY ustawisz kolejność specjalizacji (przeciąganie za ≡ albo ▲ ▼) – szkoły kształcą najpierw pierwszą z listy, której brakuje do celu. Domyślnie najważniejsi są naukowcy, potem inżynierowie i żołnierze (wcześniej szkoły wybierały specjalizację z największym brakiem).',

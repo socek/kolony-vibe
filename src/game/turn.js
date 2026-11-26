@@ -40,7 +40,12 @@ export function endTurn(s, acc, auto = {}) {
   const c = calc(s), r = [], stops = new Set(), was = s.was || {}, now = {}
   // edge: powód tylko w dniu, w którym problem się zaczyna
   const edge = (k, cond) => { now[k] = !!cond; if (cond && !was[k]) stops.add(k) }
-  const add = (k, v) => r.push({ k, v: v || {}, d: 1 })
+  // ten sam wpis kilka razy w ciągu dnia – sumuje się w jeden (pola z "_" – ostatnia wartość), jak przy łączeniu dni
+  const add = (k, v = {}) => {
+    const o = r.find(e => e.k === k)
+    if (!o) return r.push({ k, v: { ...v }, d: 1 })
+    for (const f in v) o.v[f] = f[0] === '_' ? v[f] : (o.v[f] || 0) + v[f]
+  }
   // tip – rada, co zrobić (pomijana w trybie skróconych komunikatów)
   const note = (t, cl, tip) => r.push({ k: 'txt', t, c: cl, day: s.m, top: 1, ...(tip ? { tip } : {}) })
 
@@ -109,7 +114,7 @@ export function endTurn(s, acc, auto = {}) {
   // – zawsze tę specjalizację, której najbardziej brakuje do celu; gdy cele są osiągnięte, szkoły nie zabierają ludzi
   if (trainPick(s, c)) s.trainProg = (s.trainProg || 0) + c.train
   let T
-  while (s.trainProg >= 1 && s.pop * c.workRate - specCount(s) >= 1 && (T = trainPick(s, c))) { s.trainProg -= 1; s.spec[T]++; add('trained', { a: 1, _k: T }) }
+  while (s.trainProg >= 1 && s.pop * c.workRate - specCount(s) >= 1 && (T = trainPick(s, c))) { s.trainProg -= 1; s.spec[T]++; add('trained', { a: 1, [T]: 1 }) }
   if (s.trainProg > 1) s.trainProg = 1
   // gdy ludzi ubywa, specjalistów ubywa proporcjonalnie
   { const tot = specCount(s), max = s.pop * c.workRate; if (tot > max && tot > 0) for (const T in s.spec) s.spec[T] = Math.floor(s.spec[T] * max / tot) }

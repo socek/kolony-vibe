@@ -2,6 +2,8 @@ import { describe, it, expect } from 'vitest'
 import { newState } from '../../src/game/state.js'
 import { calc } from '../../src/game/calc.js'
 import { endTurn } from '../../src/game/turn.js'
+import { repLines } from '../../src/game/report.js'
+import { i18n } from '../../src/i18n.js'
 import { specPosts, specTargets, specDeficit, trainPick, setSpecTarget, dismissSpec, specOrder, moveSpec, shiftSpec } from '../../src/game/specialists.js'
 
 const fresh = () => { const s = newState('moon'); s.mor = 60; return s }
@@ -59,6 +61,29 @@ describe('cele specjalistów', () => {
     for (let i = 0; i < 40; i++) { endTurn(s); s.pending = null }
     expect(s.spec.sci).toBe(3)
     expect(s.spec.eng + s.spec.sol).toBe(0)
+  })
+  it('raport: kilku wykształconych w jednym dniu to jedna linia z podziałem na specjalizacje', () => {
+    const s = fresh(); s.b.school = 3; s.spec = { sci: 0, eng: 0, sol: 0 }; s.trainProg = 2.5
+    setSpecTarget(s, 'sci', 1); setSpecTarget(s, 'eng', 1); setSpecTarget(s, 'sol', 0)
+    endTurn(s)
+    const L = repLines(s).map(l => l.text).filter(x => x.startsWith('Szkoły'))
+    expect(L).toEqual(['Szkoły wykształciły 2 specjalistów (1 naukowiec i 1 inżynier).'])
+  })
+  it('raport: wykształceni z kilku dni sumują się, z odmianą', () => {
+    const s = fresh(); s.b.school = 3; s.spec = { sci: 0, eng: 0, sol: 0 }; s.trainProg = 0
+    setSpecTarget(s, 'sci', 0); setSpecTarget(s, 'eng', 0); setSpecTarget(s, 'sol', 5)
+    endTurn(s); s.pending = null
+    for (let i = 0; i < 60 && s.spec.sol < 5; i++) { endTurn(s, true); s.pending = null }
+    expect(repLines(s).map(l => l.text)).toContain('Szkoły wykształciły w sumie 5 specjalistów (5 żołnierzy).')
+  })
+  it('raport po angielsku: lista specjalizacji z odmianą', () => {
+    const s = fresh(); s.report = [{ k: 'trained', v: { a: 4, sci: 1, eng: 2, sol: 1 }, d: 1 }]
+    i18n.lang = 'en'
+    try { expect(repLines(s)[0].text).toBe('Schools trained 4 specialists (1 scientist, 2 engineers and 1 soldier).') } finally { i18n.lang = 'pl' }
+  })
+  it('raport: stary wpis (sprzed 0.5) z _k dalej się wyświetla', () => {
+    const s = fresh(); s.report = [{ k: 'trained', v: { a: 1, _k: 'sci' }, d: 1 }]
+    expect(repLines(s)[0].text).toBe('Szkoły wykształciły 1 specjalistę (ostatnio: naukowcy).')
   })
   it('zwolnienie zmniejsza liczbę i ustawia cel, żeby szkoła od razu nie dokształciła', () => {
     const s = fresh(); s.spec = { sci: 6, eng: 4, sol: 2 }

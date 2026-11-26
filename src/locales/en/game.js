@@ -2,6 +2,13 @@ import { enForm } from '../../plural.js'
 
 // Game logic texts: daily report, fast-forward stop reasons, tutorial hints
 const R = Math.round, ws = d => d > 1 ? 'a total of ' : '', dd = (d, t) => d > 1 ? ' (over ' + t('fmt.days', { n: d }) + ')' : ''
+// "(1 scientist and 2 engineers)"; saves from before 0.5 only have the latest one trained (_k)
+const SPEC_EN = { sci: ['scientist', 'scientists'], eng: ['engineer', 'engineers'], sol: ['soldier', 'soldiers'] }
+const list = (a, and) => a.length > 1 ? a.slice(0, -1).join(', ') + ' ' + and + ' ' + a[a.length - 1] : a[0]
+const trainedBy = (v, t) => {
+  const a = Object.keys(SPEC_EN).filter(T => v[T] > 0).map(T => v[T] + ' ' + enForm(v[T], ...SPEC_EN[T]))
+  return a.length ? ' (' + list(a, 'and') + ')' : v._k ? ' (latest: ' + t('spec.' + v._k + '.n').toLowerCase() + ')' : ''
+}
 
 export default {
   // daily report: p = { v – data, d – number of days }
@@ -29,7 +36,7 @@ export default {
     return where + ' – ' + ws(d) + (f >= 1 ? f + ' t of food' : '') + (f >= 1 && m >= 1 ? ' and ' : '') + (m >= 1 ? m + ' t of minerals' : '') + ' lost.'
   },
   'rep.nodep': (p, t) => 'The mines are idle' + dd(p.d, t) + ' – all deposits are exhausted.', 'rep.nodep.tip': 'Send an expedition in the EXPEDITIONS tab.',
-  'rep.trained': ({ v, d }, t) => 'Schools trained ' + ws(d) + v.a + ' ' + enForm(v.a, 'specialist', 'specialists') + ' (latest: ' + t('spec.' + v._k + '.n').toLowerCase() + ').',
+  'rep.trained': ({ v, d }, t) => 'Schools trained ' + ws(d) + v.a + ' ' + enForm(v.a, 'specialist', 'specialists') + trainedBy(v, t) + '.',
   'rep.nosci': ({ v, d }, t) => 'Scientists missing' + dd(d, t) + ' (' + v._n + ' short).',
   'rep.nosci.tip': 'Only they can staff labs and hospitals. Schools train them according to the target (WORKERS tab) – build a school or raise the scientist target.',
   'rep.noeng': ({ v, d }, t) => 'Engineers missing' + dd(d, t) + ' (' + v._n + ' short).',

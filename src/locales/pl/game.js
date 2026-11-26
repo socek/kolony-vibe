@@ -2,6 +2,13 @@ import { plForm } from '../../plural.js'
 
 // Teksty logiki gry: raport dnia, powody zatrzymania, podpowiedzi samouczka
 const R = Math.round, ws = d => d > 1 ? 'w sumie ' : '', dd = (d, t) => d > 1 ? ' (przez ' + t('fmt.days', { n: d }) + ')' : ''
+// „(1 naukowiec i 2 inżynierowie)”; zapisy sprzed 0.5 mają tylko ostatnio wykształconego (_k)
+const SPEC_PL = { sci: ['naukowiec', 'naukowcy', 'naukowców'], eng: ['inżynier', 'inżynierowie', 'inżynierów'], sol: ['żołnierz', 'żołnierze', 'żołnierzy'] }
+const list = (a, and) => a.length > 1 ? a.slice(0, -1).join(', ') + ' ' + and + ' ' + a[a.length - 1] : a[0]
+const trainedBy = (v, t) => {
+  const a = Object.keys(SPEC_PL).filter(T => v[T] > 0).map(T => v[T] + ' ' + plForm(v[T], ...SPEC_PL[T]))
+  return a.length ? ' (' + list(a, 'i') + ')' : v._k ? ' (ostatnio: ' + t('spec.' + v._k + '.n').toLowerCase() + ')' : ''
+}
 
 export default {
   // raport dnia: p = { v – dane, d – liczba dni }
@@ -29,7 +36,7 @@ export default {
     return where + ' – stracono ' + ws(d) + (f >= 1 ? f + ' t żywności' : '') + (f >= 1 && m >= 1 ? ' i ' : '') + (m >= 1 ? m + ' t minerałów' : '') + '.'
   },
   'rep.nodep': (p, t) => 'Kopalnie stoją' + dd(p.d, t) + ' – wszystkie złoża są wyczerpane.', 'rep.nodep.tip': 'Wyślij wyprawę w zakładce WYPRAWY.',
-  'rep.trained': ({ v, d }, t) => 'Szkoły wykształciły ' + ws(d) + v.a + ' ' + (v.a === 1 ? 'specjalistę' : 'specjalistów') + ' (ostatnio: ' + t('spec.' + v._k + '.n').toLowerCase() + ').',
+  'rep.trained': ({ v, d }, t) => 'Szkoły wykształciły ' + ws(d) + v.a + ' ' + (v.a === 1 ? 'specjalistę' : 'specjalistów') + trainedBy(v, t) + '.',
   'rep.nosci': ({ v, d }, t) => 'Brakuje naukowców' + dd(d, t) + ' (brakuje ' + v._n + ').',
   'rep.nosci.tip': 'Laboratoria i szpitale obsadzają tylko oni. Szkoły kształcą ich według celu (zakładka PRACOWNICY) – zbuduj szkołę albo podnieś cel naukowców.',
   'rep.noeng': ({ v, d }, t) => 'Brakuje inżynierów' + dd(d, t) + ' (brakuje ' + v._n + ').',

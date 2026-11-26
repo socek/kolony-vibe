@@ -3,6 +3,7 @@ export default {
   'log.wip': 'in preparation',
   'log.v.0.5': '0.5 (in development)',
   'log.items.0.5': [
+    'The report has one combined line about schools – how many specialists they trained and of which kind, e.g. “Schools trained 2 specialists (1 scientist and 1 engineer)” – instead of a separate line for each. Other entries repeated within a day add up the same way.',
     'The report runs from the oldest entries to the newest: the outcome of a decision, a delivered order, a new badge and the “skipping stopped” message come last, after the day\'s events (they used to go to the very top).',
     'The energy tile shows the daily balance (production minus demand) next to the stored amount – in green or red, like food and credits – and, when it is negative, how many days the batteries will last.',
     'School priority: in the WORKERS tab you can set the order of specializations (drag by ≡ or use ▲ ▼) – schools first train the topmost one below its target. By default scientists come first, then engineers and soldiers (schools used to pick the type most below its target).',
