@@ -1,7 +1,7 @@
 // Lista zmian (ekran ZMIANY): log.v.<wersja> – nazwa wersji, log.items.<wersja> – punkty, od najnowszych
 export default {
   'log.wip': 'w przygotowaniu',
-  'log.v.0.5': '0.5',
+  'log.v.0.5': '0.5 (in development)',
   'log.items.0.5': [
     'Raport dnia ostrzega, gdy brakuje inżynierów do celu (budowy, naprawy, kopalnie i elektrownie tracą wtedy premię specjalistów).'
   ],

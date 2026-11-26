@@ -1,9 +1,9 @@
 import { t, locale } from '../i18n.js'
 
 // CODENAME może być pusty – wtedy etykieta pokazuje sam numer wersji
-export const VERSION = '0.4', CODENAME = ''
+export const VERSION = '0.5', CODENAME = ''
 // wersja w trakcie zmian – pokazywane przy numerze wersji
-export const IN_DEV = false
+export const IN_DEV = true
 export const versionLabel = (upper = false) => {
   const t = VERSION + (CODENAME ? ' „' + CODENAME + '”' : '') + (IN_DEV ? ' (in development)' : '')
   return upper ? t.toUpperCase() : t

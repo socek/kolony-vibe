@@ -1,7 +1,7 @@
 // Changelog (CHANGELOG screen): log.v.<version> – version name, log.items.<version> – entries, newest first
 export default {
   'log.wip': 'in preparation',
-  'log.v.0.5': '0.5',
+  'log.v.0.5': '0.5 (in development)',
   'log.items.0.5': [
     'The daily report warns when engineers are below the target (construction, repairs, mines and power plants then lose the specialist bonus).'
   ],
