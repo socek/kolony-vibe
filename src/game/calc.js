@@ -68,7 +68,7 @@ export function calc(s) {
   for (const k of order) take([k])
   // E – obsada (0..1), M – sprawność z premią specjalistów (stanowiska tylko dla specjalistów bez premii)
   // roboty z operatorem: kolonista pracujący z robotem daje więcej (najwyżej jeden robot na kolonistę)
-  const M = {}, opA = {}
+  const M = {}, opA = {}, robShare = {}
   for (const k of [...INFRA, ...JOBS]) {
     const n = wNeed[k], st = specA[k] || 0, o = ordA[k] || 0, ra = robA[k] || 0
     if (!jobOn(s, k)) { E[k] = 0; M[k] = 0; continue }
@@ -77,6 +77,9 @@ export function calc(s) {
     if (g) { opPool[g] -= op; opA[k] = op }
     E[k] = n > 0 ? (st + o + ra) / n : 1
     M[k] = n > 0 ? (SPEC_REQ.includes(k) ? E[k] : (o + SPEC_BONUS * st + AUTO_EFF * ra + OP_BOOST * op) / n) : 1
+    // jaka część pracy na stanowisku to zasługa robotów (do zakładki ROBOTY)
+    const num = o + SPEC_BONUS * st + AUTO_EFF * ra + OP_BOOST * op
+    if (g && num > 0) robShare[k] = { auto: AUTO_EFF * ra / num, op: OP_BOOST * op / num }
     // zużyte i zepsute budynki pracują gorzej
     if (BLD[k]) M[k] *= condMul(s, k)
     // ustawa: obowiązkowa gimnastyka
@@ -174,7 +177,16 @@ export function calc(s) {
   }
   const enStore = Math.max(0, Math.min(enCap, s.energy + enProd - enDone)), enWaste = Math.max(0, s.energy + enProd - enDone - enCap)
   const facPts = pOut('factory')
-  return { facPts, robA, opA, robEn, robDef, mechs, drones, fx, faunaRed, tameRate, tameMor, iceProd, huntFood, season: seasonOf(s),  repairPts, E, M, specA, ordA, wCap, synthPot, synthUse, synthFood, synthMor, sciMissing, train, hospRed, spTot, wNeed, builders, sites, foodCap, minCap, foodWaste, minWaste, enCap, enStore, enWaste, cap, workforce, workRate: workRateV, needed, e, f, P, enWant, enGot, enInfra, gotInfra, heat, enProd, enNeed, foodProd, foodCons, minPot, deps, minProd, resProd, taxInc, trade, maint, unemp, shortRatio, hungerNext, hungerDeaths, mt, crowd, unempPen, black, starv, recB, def, defRed }
+  // ile dodają roboty: żywność i minerały dziennie (osobno z operatorem i autonomiczne), punkty obrony
+  const robFx = { farm: { op: 0, auto: 0 }, mine: { op: 0, auto: 0 }, def: { op: mechs * MECH_DEF, auto: drones * DRONE_DEF } }
+  const minScale = minPot > 0 ? minProd / minPot : 0
+  for (const g in ROB_JOBS) for (const k of ROB_JOBS[g]) {
+    const sh = robShare[k]
+    if (!sh) continue
+    const v = g === 'farm' ? (k === 'kelp' ? pOut(k) : pOut(k) * sea.food * (mods.farmMul || 1)) : pOut(k) * minScale
+    robFx[g].op += v * sh.op; robFx[g].auto += v * sh.auto
+  }
+  return { robFx, facPts, robA, opA, robEn, robDef, mechs, drones, fx, faunaRed, tameRate, tameMor, iceProd, huntFood, season: seasonOf(s),  repairPts, E, M, specA, ordA, wCap, synthPot, synthUse, synthFood, synthMor, sciMissing, train, hospRed, spTot, wNeed, builders, sites, foodCap, minCap, foodWaste, minWaste, enCap, enStore, enWaste, cap, workforce, workRate: workRateV, needed, e, f, P, enWant, enGot, enInfra, gotInfra, heat, enProd, enNeed, foodProd, foodCons, minPot, deps, minProd, resProd, taxInc, trade, maint, unemp, shortRatio, hungerNext, hungerDeaths, mt, crowd, unempPen, black, starv, recB, def, defRed }
 }
 
 // najtańsza niezbadana technologia dostępna w scenariuszu tej gry (undefined – wszystko zbadane)

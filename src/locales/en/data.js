@@ -56,7 +56,7 @@ export default {
 
   'bldgrp.food': 'FOOD', 'bldgrp.ind': 'INDUSTRY AND SCIENCE', 'bldgrp.pop': 'POPULATION', 'bldgrp.def': 'DEFENCE', 'bldgrp.goal': 'SCENARIO GOAL',
   'branch.food': 'FOOD', 'branch.ind': 'INDUSTRY AND ENERGY', 'branch.pop': 'POPULATION', 'branch.def': 'DEFENCE', 'branch.exp': 'EXPEDITIONS', 'branch.trade': 'TRADE AND POLICY',
-  'tab.fabryka': 'FACTORY',
+  'tab.fabryka': 'FACTORY', 'tab.roboty': 'ROBOTS', 'tab.robots.none': 'The colony has no robots or hangars yet',
   'tab.fac.nofac': 'Build a robot factory (requires the Robotics technology)', 'tab.fac.done': 'All robot production targets reached',
   'tab.fac.stall': 'The factories are stalled – short of people, power, minerals or room for robots', 'tab.fac.idle': 'The factories have no targets – set how many robots to build',
   'rob.agro.n': 'Farm exosuit', 'rob.agro.d': 'A farmer in an exosuit works for two.',

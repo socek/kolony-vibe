@@ -12,7 +12,7 @@ import { settings, stopWhy } from './game/stops.js'
 import { sendExpedition, addDeposit, nbTrade } from './game/expeditions.js'
 import { shipTrade, setPax, tickShipArrival, robTrade } from './game/market.js'
 import { empAdd, empCancel } from './game/empireTrade.js'
-import { moveRob, shiftRob, setRobTarget, robTarget } from './game/robots.js'
+import { moveRob, shiftRob, setRobTarget, robTarget, hasRobots } from './game/robots.js'
 import { startCampaign } from './game/campaigns.js'
 import { accept, deliver, makeOffer, ensureOrders } from './game/orders.js'
 import { queueTech, unqueueTech, researchNow, nextResearch } from './game/research.js'
@@ -42,7 +42,7 @@ export const c = computed(() => calc(game.s))
 const persist = () => save(game.s)
 
 // TECHNOLOGIE bez laboratorium są nieaktywne (także skrót klawiszowy)
-export function setTab(t) { if (t === 'nauka' && !(game.s && game.s.b.lab > 0)) return; if (t === 'fabryka' && !(game.s && game.s.b.factory > 0)) return; if (t === 'statek' && !(game.s && game.s.dock)) return; ui.tab = t; beep(880, 0.03) }
+export function setTab(t) { if (t === 'nauka' && !(game.s && game.s.b.lab > 0)) return; if (t === 'fabryka' && !(game.s && game.s.b.factory > 0)) return; if (t === 'roboty' && !hasRobots(game.s)) return; if (t === 'statek' && !(game.s && game.s.dock)) return; ui.tab = t; beep(880, 0.03) }
 // from – ekran, z którego przyszliśmy (ZASADY, O GRZE i ZMIANY wracają tam, skąd je otwarto: ekran startowy albo menu)
 export function showScreen(name) { ui.from = ui.screen; ui.screen = name }
 export function closeScreen() { ui.screen = null; ui.from = null }

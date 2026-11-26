@@ -105,7 +105,7 @@ export default {
   'tech.propa.n': 'Propaganda holo\u00adgraficzna',
   'tech.propa.d': 'Kampanie reklamowe są o 30% tańsze. Odblokowuje kampanię: Loteria biletów kolonijnych',  'bldgrp.food': 'ŻYWNOŚĆ', 'bldgrp.ind': 'PRZEMYSŁ I NAUKA', 'bldgrp.pop': 'LUDNOŚĆ', 'bldgrp.def': 'OBRONA', 'bldgrp.goal': 'CEL SCENARIUSZA',
   'branch.food': 'ŻYWNOŚĆ', 'branch.ind': 'PRZEMYSŁ I ENERGIA', 'branch.pop': 'LUDNOŚĆ', 'branch.def': 'OBRONA', 'branch.exp': 'WYPRAWY', 'branch.trade': 'HANDEL I POLITYKA',
-  'tab.fabryka': 'FABRYKA',
+  'tab.fabryka': 'FABRYKA', 'tab.roboty': 'ROBOTY', 'tab.robots.none': 'Kolonia nie ma jeszcze robotów ani hangarów',
   'tab.fac.nofac': 'Zbuduj fabrykę robotów (wymaga technologii Robotyka)', 'tab.fac.done': 'Wszystkie cele produkcji robotów osiągnięte',
   'tab.fac.stall': 'Fabryki stoją – brakuje ludzi, prądu, minerałów albo miejsca na roboty', 'tab.fac.idle': 'Fabryki nie mają celów – ustaw, ile robotów produkować',
   'rob.agro.n': 'Egzoszkielet rolniczy', 'rob.agro.d': 'Rolnik w egzoszkielecie pracuje za dwóch.',

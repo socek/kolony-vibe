@@ -143,3 +143,21 @@ describe('przycisk FABRYKA', () => {
     expect(repLines(s).map(l => l.text).join(' ')).toContain('Fabryki zbudowały 1 robota (1 × egzoszkielet rolniczy)')
   })
 })
+
+describe('zakładka ROBOTY – co roboty dodają', () => {
+  it('żywność od robotów na farmach to część produkcji, a bez robotów – zero', () => {
+    const s = fac()
+    expect(calc(s).robFx.farm.op + calc(s).robFx.farm.auto).toBe(0)
+    s.rob = { agro: 5, agroBot: 3 }
+    const c = calc(s)
+    expect(c.robFx.farm.op).toBeGreaterThan(0)
+    expect(c.robFx.farm.auto).toBeGreaterThan(0)
+    expect(c.robFx.farm.op + c.robFx.farm.auto).toBeLessThan(c.foodProd)
+  })
+  it('obrona robotów: mechy z żołnierzami i drony', () => {
+    const s = fac(); s.spec.sol = 1; s.rob = { mech: 3, drone: 2 }
+    const c = calc(s)
+    expect(c.robFx.def.op).toBeCloseTo(0.3)
+    expect(c.robFx.def.auto).toBeCloseTo(0.3)
+  })
+})

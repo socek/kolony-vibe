@@ -23,6 +23,8 @@ export const ROB_EN = { op: 0.1, auto: 0.25 }
 export const ROB_ROT = 0.01
 
 export const robCount = (s, k) => (s.rob && s.rob[k]) || 0
+// zakładka ROBOTY jest aktywna, gdy kolonia ma roboty albo hangary
+export const hasRobots = s => !!s && (robTotal(s) > 0 || (s.b.hangar || 0) > 0)
 // czy robot ma sens w tym scenariuszu (bez kopalń – bez robotów górniczych) i czy jest odkryty
 export const robInScen = (s, k) => !(ROBOTS[k].use === 'mine' && (scenarioOf(s).ban || []).includes('mine'))
 export const robUnlocked = (s, k) => robInScen(s, k) && (!ROBOTS[k].req || !!s.tech[ROBOTS[k].req])
