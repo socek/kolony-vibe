@@ -1,5 +1,5 @@
 import { t } from '../i18n.js'
-import { DAYS, KEY, BLD, JOB_ORDER } from './constants.js'
+import { DAYS, KEY, BLD, JOB_ORDER, techIn } from './constants.js'
 import { START_DEPOSIT } from './expeditions.js'
 import { siteIds } from './jobs.js'
 import { SCENARIOS, scenarioOf, diffOf } from './scenarios.js'
@@ -67,6 +67,9 @@ export function migrate(o) {
       delete o.prio
     }
     if (!o.lim) o.lim = {}
+    // technologie, których już nie ma w tym scenariuszu (np. wiertła na stacji bez kopalń), wypadają z badań i kolejki
+    if (o.rs && !techIn(o, o.rs)) o.rs = null
+    o.rq = o.rq.filter(k => techIn(o, k))
     siteIds(o)
     // brakujące budynki w starych zapisach
     for (const k in BLD) if (o.b[k] == null) o.b[k] = 0

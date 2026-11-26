@@ -1,6 +1,6 @@
 // Scenariusze: każdy ma własny cel, historię, stały poziom trudności (mnożnik wyniku) i może zmieniać zasady.
 // Wspólna fabuła: przygotowania do setnych urodzin Imperatora Gały, władcy Ludzkiej Unii Jedności.
-import { BLD, TECH, DAYS } from './constants.js'
+import { BLD, TECH, DAYS, techIn } from './constants.js'
 import { t, localize } from '../i18n.js'
 import { addDeposit, depositName } from './expeditions.js'
 
@@ -191,7 +191,7 @@ export const seasonOf = s => { const f = scenarioOf(s).season; return f ? f(s) :
 
 // dostępność budynków i technologii w scenariuszu
 export const bldAvail = (s, k) => (!BLD[k].sc || BLD[k].sc.includes(scenarioOf(s).k)) && !(scenarioOf(s).ban || []).includes(k)
-export const techAvail = (s, k) => !TECH[k].sc || TECH[k].sc.includes(scenarioOf(s).k)
+export const techAvail = (s, k) => techIn({ sc: scenarioOf(s).k }, k)
 
 // miejsca na budynki (tylko w scenariuszach z ograniczonym miejscem)
 export function slotsInfo(s) {

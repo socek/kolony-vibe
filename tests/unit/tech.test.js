@@ -1,8 +1,10 @@
 import { describe, it, expect, afterEach, vi } from 'vitest'
-import { newState } from '../../src/game/state.js'
+import { newState, migrate } from '../../src/game/state.js'
 import { calc } from '../../src/game/calc.js'
 import { endTurn } from '../../src/game/turn.js'
-import { TECH, TECH_BRANCHES, capOf, batCapOf, houseCapOf } from '../../src/game/constants.js'
+import { TECH, TECH_BRANCHES, BLD, capOf, batCapOf, houseCapOf, techIn, techReady } from '../../src/game/constants.js'
+import { SCENARIOS, bldAvail, techAvail } from '../../src/game/scenarios.js'
+import { nextTech } from '../../src/game/calc.js'
 import { techState, canQueue, queueTech, unqueueTech, researchNow, techDepth } from '../../src/game/research.js'
 import { expChance, expDays, expRisk, rangeOf, teamOf, canSend } from '../../src/game/expeditions.js'
 import { campCost, canStart } from '../../src/game/campaigns.js'
@@ -121,5 +123,34 @@ describe('efekty technologii', () => {
     s.tech.propa = 1
     expect(campCost(s, 'posters')).toBe(105)
     expect(canStart(s, 'lottery')).toBe('')
+  })
+})
+
+describe('technologie a scenariusze', () => {
+  it('technologia odblokowująca budynek jest tylko tam, gdzie ten budynek da się zbudować', () => {
+    for (const sc of SCENARIOS) {
+      const s = newState(sc.k)
+      for (const [b, x] of Object.entries(BLD)) if (x.req && techAvail(s, x.req)) expect(bldAvail(s, b), sc.k + ': ' + x.req + ' → ' + b).toBe(true)
+    }
+  })
+  it('na stacji bez kopalń nie ma wierteł głębinowych, a sonary nie wymagają ich badania', () => {
+    const s = newState('sill')
+    expect(techIn(s, 'drill')).toBe(false)
+    expect(techAvail(s, 'drill')).toBe(false)
+    expect(techReady(s, 'sonar')).toBe(true)
+    expect(canQueue(s, 'sonar')).toBe(true)
+    for (const k of Object.keys(TECH)) s.tech[k] = techIn(s, k) ? 1 : undefined
+    for (const k in s.tech) if (!s.tech[k]) delete s.tech[k]
+    expect(nextTech(s)).toBeUndefined()
+    const m = newState('moon')
+    expect(techReady(m, 'sonar')).toBe(false)
+    expect(canQueue(m, 'drill')).toBe(true)
+  })
+  it('stary zapis stacji: wiertła wypadają z badań i kolejki', () => {
+    const o = JSON.parse(JSON.stringify(newState('sill')))
+    o.rs = 'drill'; o.rq = ['drill', 'sonar']
+    const { s } = migrate(o)
+    expect(s.rs).toBe(null)
+    expect(s.rq).toEqual(['sonar'])
   })
 })

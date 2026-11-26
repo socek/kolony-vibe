@@ -58,7 +58,7 @@ export const TECH = {
   cryo: { g: 'food', c: 50, req: [] },
   synth: { g: 'food', c: 120, req: ['hydro', 'graph'] },
   graph: { g: 'ind', c: 50, req: [] },
-  drill: { g: 'ind', c: 60, req: [] },
+  drill: { g: 'ind', c: 60, req: [], nosc: ['sill'] }, // kopalnia głębinowa – bez sensu na stacji bez kopalń
   supercap: { g: 'ind', c: 70, req: ['graph'] },
   auto: { g: 'ind', c: 90, req: ['graph'] },
   med: { g: 'pop', c: 80, req: [] },
@@ -119,9 +119,12 @@ export const batCapOf = s => (s.b.battery || 0) * BATCAP * (s.tech.supercap ? 2 
 export const HOUSE_CAP = 60
 export const houseCapOf = s => (s.b.house || 0) * HOUSE_CAP * (s.tech.stack ? 1.5 : 1)
 // czy technologia istnieje w scenariuszu tej gry (część technologii jest tylko w wybranych scenariuszach)
-export const techIn = (s, k) => !TECH[k].sc || TECH[k].sc.includes(s.sc || 'moon')
+// technologia jest w scenariuszu: sc – tylko w tych scenariuszach, nosc – nie w tych (np. bez budynku, który odblokowuje)
+export const techIn = (s, k) => { const x = TECH[k], sc = s.sc || 'moon'; return (!x.sc || x.sc.includes(sc)) && !(x.nosc || []).includes(sc) }
+// wymagania liczące się w tym scenariuszu – technologii nieobecnych w scenariuszu nie trzeba badać
+export const techReqs = (s, k) => TECH[k].req.filter(r => techIn(s, r))
 // czy wszystkie wymagania technologii są odkryte
-export const techReady = (s, k) => TECH[k].req.every(r => s.tech[r])
+export const techReady = (s, k) => techReqs(s, k).every(r => s.tech[r])
 
 // Teksty (nazwy, opisy, etykiety) pochodzą ze słowników w src/locales – tu stają się getterami zależnymi od języka.
 localize(BLD, 'bld', ['n', 'd'])

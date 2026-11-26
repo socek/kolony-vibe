@@ -1,4 +1,4 @@
-import { TECH, techReady } from './constants.js'
+import { TECH, techReady, techReqs } from './constants.js'
 import { techAvail } from './scenarios.js'
 
 // Kolejka badań: s.rs – badany projekt, s.rq – technologie czekające w kolejce.
@@ -17,7 +17,7 @@ export function canQueue(s, k) {
   const st = techState(s, k)
   if (st === 'done' || st === 'active' || st === 'queued') return false
   const planned = new Set([s.rs, ...(s.rq || [])])
-  return TECH[k].req.every(r => s.tech[r] || planned.has(r))
+  return techReqs(s, k).every(r => s.tech[r] || planned.has(r))
 }
 
 // jeśli nic nie jest badane, bierze pierwszą technologię z kolejki, której wymagania są już odkryte

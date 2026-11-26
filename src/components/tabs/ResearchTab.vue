@@ -2,7 +2,7 @@
 import { t } from '../../i18n.js'
 import { computed, ref, onMounted, onUnmounted, nextTick, watch } from 'vue'
 import { game, c, research, unresearch, researchFirst } from '../../store.js'
-import { TECH, TECH_BRANCHES } from '../../game/constants.js'
+import { TECH, TECH_BRANCHES, techReqs, techReady } from '../../game/constants.js'
 import { num } from '../../game/format.js'
 import { techPct, techEta, nextTech } from '../../game/calc.js'
 import { techState, canQueue, techDepth } from '../../game/research.js'
@@ -124,12 +124,12 @@ onUnmounted(() => ro && ro.disconnect())
     <div class="row"><span class="t">{{ selInfo.t.n }}</span><span :class="'st-' + selInfo.state">{{ STATE_TXT[selInfo.state] }}</span></div>
     <div class="small">{{ selInfo.t.d }}</div>
     <div class="small">{{ t('rt.cost', { n: selInfo.t.c }) }}<template v-if="selInfo.pct > 0 && selInfo.state !== 'done'"> · {{ t('rt.progress', { n: Math.floor(selInfo.pct) }) }}</template></div>
-    <div v-if="selInfo.t.req.length" class="small">{{ t('rt.requires') }}
-      <template v-for="(r, i) in selInfo.t.req" :key="r"><span :class="s.tech[r] ? 'pos' : 'neg'">{{ TECH[r].n }}</span>{{ i < selInfo.t.req.length - 1 ? ', ' : '' }}</template>
+    <div v-if="techReqs(s, selInfo.k).length" class="small">{{ t('rt.requires') }}
+      <template v-for="(r, i) in techReqs(s, selInfo.k)" :key="r"><span :class="s.tech[r] ? 'pos' : 'neg'">{{ TECH[r].n }}</span>{{ i < techReqs(s, selInfo.k).length - 1 ? ', ' : '' }}</template>
     </div>
     <div class="btns">
       <button v-if="canQueue(s, selInfo.k)" @click="act(research, selInfo.k)">{{ t('rt.add') }}</button>
-      <button v-if="selInfo.state === 'ready' || selInfo.state === 'queued'" :disabled="selInfo.state === 'queued' && !TECH[selInfo.k].req.every(r => s.tech[r])" @click="act(researchFirst, selInfo.k)">{{ t('rt.now') }}</button>
+      <button v-if="selInfo.state === 'ready' || selInfo.state === 'queued'" :disabled="selInfo.state === 'queued' && !techReady(s, selInfo.k)" @click="act(researchFirst, selInfo.k)">{{ t('rt.now') }}</button>
       <button v-if="selInfo.state === 'queued' || selInfo.state === 'active'" @click="act(unresearch, selInfo.k)">{{ t('rt.remove') }}</button>
       <button @click="sel = null">{{ t('common.close') }}</button>
     </div>
@@ -163,7 +163,7 @@ onUnmounted(() => ro && ro.disconnect())
       <div class="grph" :style="{ '--g': b.color }">{{ b.n }}</div>
       <button v-for="k in techKeys().filter(x => TECH[x].g === b.k)" :key="k" :data-tech="k" class="tblock tlist" :class="[info(k).state, { sel: sel === k }]" @click="sel = sel === k ? null : k">
         <span class="tname">{{ TECH[k].n }}</span>
-        <span class="tmeta">{{ t('rt.pts', { n: TECH[k].c }) }} · {{ info(k).qpos ? t('rt.qpos', { n: info(k).qpos }) : STATE_TXT[info(k).state] }}<template v-if="TECH[k].req.length"> · {{ t('rt.req') }} {{ TECH[k].req.map(r => TECH[r].n).join(', ') }}</template></span>
+        <span class="tmeta">{{ t('rt.pts', { n: TECH[k].c }) }} · {{ info(k).qpos ? t('rt.qpos', { n: info(k).qpos }) : STATE_TXT[info(k).state] }}<template v-if="techReqs(s, k).length"> · {{ t('rt.req') }} {{ techReqs(s, k).map(r => TECH[r].n).join(', ') }}</template></span>
         <MeterBar v-if="info(k).state !== 'done' && info(k).pct > 0" :value="info(k).pct" :max="100" />
       </button>
     </template>
