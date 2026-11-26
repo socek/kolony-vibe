@@ -1,9 +1,9 @@
 <script setup>
 import { t, locale } from '../../i18n.js'
 import { computed } from 'vue'
-import { game, ui, prices, shipSell, shipBuy, shipPax } from '../../store.js'
-import { shipNet, shipCan, shipOf, shipLoad, stationLvl, paxMax } from '../../game/market.js'
-import { RES, capOf } from '../../game/constants.js'
+import { game, ui, shipSell, shipBuy, shipPax } from '../../store.js'
+import { shipNet, shipCan, shipOf, shipLoad, stationLvl, paxMax, cargoOf } from '../../game/market.js'
+import { RES, capOf, shipPrices } from '../../game/constants.js'
 import { fmt } from '../../game/format.js'
 import PixelIcon from '../PixelIcon.vue'
 import MeterBar from '../MeterBar.vue'
@@ -12,8 +12,8 @@ import MeterBar from '../MeterBar.vue'
 const s = computed(() => game.s)
 const sh = computed(() => shipOf(s.value))
 const rows = computed(() => Object.entries(RES).map(([k, r]) => {
-  const p = prices(k), cap = capOf(s.value, k), n = shipNet(s.value, k)
-  const why = { hold: t('mk.noHold'), stock: t('mk.noStock'), room: t(k === 'food' ? 'mk.noRoomFood' : 'mk.noRoomMin'), cr: t('mk.noCr') }
+  const p = shipPrices(s.value, k), cap = capOf(s.value, k), n = shipNet(s.value, k)
+  const why = { hold: t('mk.noHold'), cargo: t('mk.noCargo'), stock: t('mk.noStock'), room: t(k === 'food' ? 'mk.noRoomFood' : 'mk.noRoomMin'), cr: t('mk.noCr') }
   const sNo = shipCan(s.value, k, -ui.qty), bNo = shipCan(s.value, k, ui.qty)
   return {
     k, r, p, cap, n, sv: Math.round(p.sell * ui.qty), bv: Math.round(p.buy * ui.qty),
@@ -53,6 +53,7 @@ const num = v => v.toLocaleString(locale(), { minimumFractionDigits: 1, maximumF
         <button :disabled="!!x.bNo" :title="x.bNo || null" @click="shipBuy(x.k)">{{ t('mk.buy', { n: x.bv }) }}</button>
       </span>
     </div>
+    <div class="small" :data-cargo="x.k">{{ t('mk.cargo', { a: cargoOf(s, x.k) }) }}</div>
     <div v-if="x.n" class="small" :data-ship="x.k">{{ t(x.n > 0 ? 'mk.shipBuy' : 'mk.shipSell', { a: Math.abs(x.n) }) }}</div>
   </div>
 </template>

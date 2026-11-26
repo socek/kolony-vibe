@@ -79,11 +79,13 @@ export const TECH = {
 }
 
 export const RES = { food: { base: 4 }, min: { base: 6 } }
-// Ceny rynkowe: stacja handlowa i giełda poprawiają obie strony o 5%, ale zakup zawsze zostaje droższy od sprzedaży
+// Ceny w Imperium: stacja handlowa i giełda poprawiają obie strony o 5%, ale zakup zawsze zostaje droższy od sprzedaży
 export const marketPrices = (s, k) => {
   const p = s.pr[k], m = (s.b.port ? 1 : 0) + (s.tech.exchange ? 1 : 0)
-  return { sell: p * 1.05 ** m, buy: p * 1.3 * 0.95 ** m }
+  return { sell: p * 0.85 * 1.05 ** m, buy: p * 1.4 * 0.95 ** m }
 }
+// Ceny na statku handlowym w doku – zawsze korzystniejsze niż w Imperium (bez transportu do Imperium)
+export const shipPrices = (s, k) => ({ sell: s.pr[k] * 1.1, buy: s.pr[k] * 1.2 })
 
 export const BATCAP = 25, STBASE = 150, STCAP = 250, MAINT = 1, MORK = 0.11
 export const HUNGER_MAX = 12 // po tylu dniach głodu kolonia wymiera

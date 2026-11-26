@@ -1,8 +1,8 @@
 import { describe, it, expect, afterEach, vi } from 'vitest'
 import { newState } from '../../src/game/state.js'
 import { endTurn } from '../../src/game/turn.js'
-import { marketPrices, houseCapOf } from '../../src/game/constants.js'
-import { shipTrade, shipCan, shipNet, shipDepart, tickShipArrival, boardPax, paxMax, setPax, SHIPS } from '../../src/game/market.js'
+import { marketPrices, shipPrices, houseCapOf } from '../../src/game/constants.js'
+import { shipTrade, shipCan, shipLoad, rollCargo, shipDepart, tickShipArrival, boardPax, paxMax, setPax, SHIPS } from '../../src/game/market.js'
 import { startCampaign, tickCampaigns } from '../../src/game/campaigns.js'
 import { buildBlock, slotsInfo } from '../../src/game/scenarios.js'
 import { repLines } from '../../src/game/report.js'
@@ -13,45 +13,61 @@ const st = (lvl = 3) => { const s = newState(); s.food = 100; s.min = 100; s.cr 
 const docked = (lvl, mor = 80) => { const s = st(lvl); s.dock = false; s.mor = mor; tickShipArrival(s, true); return s }
 
 describe('statek handlowy – handel', () => {
-  it('handel ze statkiem jest natychmiastowy', () => {
-    const s = st(), p = marketPrices(s, 'food')
+  it('handel ze statkiem jest natychmiastowy: kupno zabiera z ładowni, sprzedaż do niej dokłada', () => {
+    const s = st(); s.cargo = { food: 100, min: 50 }
+    const p = shipPrices(s, 'food')
     expect(shipTrade(s, 'food', -50)).toBe(true)
     expect(s.food).toBe(50)
     expect(s.cr).toBeCloseTo(1000 + 50 * p.sell)
+    expect(s.cargo.food).toBe(150)
     expect(shipTrade(s, 'min', 20)).toBe(true)
-    expect(s.min).toBe(120)
+    expect([s.min, s.cargo.min, shipLoad(s)]).toEqual([120, 30, 180])
   })
   it('bez statku w dokach nie da się handlować', () => {
     const s = st(); s.dock = false
     expect(shipCan(s, 'food', -10)).toBe('away')
     expect(shipTrade(s, 'food', -10)).toBe(false)
   })
+  it('pełnemu statkowi nic się nie sprzeda, a od pustego nic się nie kupi', () => {
+    const s = st(0); s.cargo = { food: 50, min: 0 }
+    expect(shipCan(s, 'min', -10)).toBe('hold')
+    expect(shipCan(s, 'food', 10)).toBe(null)
+    expect(shipCan(s, 'min', 10)).toBe('cargo')
+    expect(shipCan(s, 'food', 60)).toBe('cargo')
+  })
   it('nie można sprzedać więcej, niż jest, ani kupić ponad miejsce i kredyty', () => {
-    const s = st()
+    const s = st(); s.cargo = { food: 0, min: 1400 }
     expect(shipCan(s, 'food', -150)).toBe('stock')
     s.cr = 10
     expect(shipCan(s, 'min', 10)).toBe('cr')
     s.cr = 1e6
     expect(shipCan(s, 'min', 1000)).toBe('room')
   })
-  it('ładownia rośnie z poziomem stacji, a odkupienie sprzedanego zwalnia w niej miejsce', () => {
-    const s = st(0)
-    expect(shipCan(s, 'food', -60)).toBe('hold')
-    shipTrade(s, 'food', -50)
-    expect(shipCan(s, 'min', -10)).toBe('hold')
-    expect(shipTrade(s, 'food', 20)).toBe(true)
-    expect(shipNet(s, 'food')).toBe(-30)
-    s.b.port = 1
-    expect(shipCan(s, 'min', -100)).toBe(null)
-    expect(SHIPS.map(x => x.hold)).toEqual([50, 200, 500, 1500])
+  it('ładunek przylatującego statku jest losowy i mieści się w ładowni', () => {
+    for (const r of [0, 0.3, 0.99]) {
+      fixRandom(r)
+      const c = rollCargo(st(2))
+      expect(c.food + c.min).toBeLessThanOrEqual(SHIPS[2].hold)
+    }
+    fixRandom(0); expect(shipLoad({ cargo: rollCargo(st(2)) })).toBe(0)
+    fixRandom(0.99); expect(shipLoad({ cargo: rollCargo(st(2)) })).toBeGreaterThan(450)
+  })
+  it('na statku ceny są korzystniejsze niż w Imperium, a zakup zawsze droższy od sprzedaży', () => {
+    for (const port of [0, 1]) for (const exchange of [false, true]) {
+      const s = { pr: { food: 4, min: 6 }, b: { port }, tech: { exchange } }
+      for (const k of ['food', 'min']) {
+        const e = marketPrices(s, k), sh = shipPrices(s, k)
+        expect(sh.sell).toBeGreaterThan(e.sell); expect(sh.buy).toBeLessThan(e.buy); expect(sh.buy).toBeGreaterThan(sh.sell)
+      }
+    }
   })
   it('przy odlocie raport podsumowuje handel z postoju', () => {
     fixRandom(0.99)
-    const s = st()
+    const s = st(); s.cargo = { food: 0, min: 0 }
     shipTrade(s, 'min', -50)
     endTurn(s)
     expect(s.dock).toBe(false)
-    expect(s.ship).toBeUndefined()
+    expect(s.cargo).toBeUndefined()
     expect(repLines(s).map(l => l.text).join(' ')).toContain('Statek handlowy sprzedał 50 t minerałów')
   })
 })

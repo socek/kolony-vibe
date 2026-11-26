@@ -1,9 +1,10 @@
-import { RES, capOf, marketPrices, houseCapOf } from './constants.js'
+import { RES, capOf, shipPrices, houseCapOf } from './constants.js'
 
 // Statek handlowy (zakładka STATEK) – osobny handel obok rynku Imperium. Statek przylatuje losowo, średnio co kilka dni
-// (szansa 1/every dziennie), i stoi w dokach przez jeden dzień (s.dock). Handel jest natychmiastowy, ale ograniczony ładownią: s.ship to
-// tony netto przewiezione w tym postoju ({ surowiec: + kupione, − sprzedane }), s.shipCr – saldo kredytów z handlu.
-// Kupno tego, co się sprzedało, zwalnia miejsce w ładowni. Na pokładzie przylatują chętni do osiedlenia się (s.dockPax);
+// (szansa 1/every dziennie), i stoi w dokach przez jeden dzień (s.dock). Statek przywozi losowy
+// ładunek (s.cargo – tony każdego surowca): kupno zabiera towar z ładowni, sprzedaż dokłada go do niej – pełnemu statkowi
+// nic się nie sprzeda, pustawy ma mało do kupienia. Handel jest natychmiastowy; s.ship to tony netto w tym postoju
+// ({ surowiec: + kupione, − sprzedane }) do raportu, s.shipCr – saldo kredytów z handlu. Na pokładzie przylatują chętni do osiedlenia się (s.dockPax);
 // gracz przyjmuje ich suwakiem, a przyjętych nie można odesłać. Kto zostanie na pokładzie, odlatuje ze statkiem.
 // Poziom stacji handlowej (0 – brak stacji, przylatuje wahadłowiec) wyznacza wielkość statku: ładownię (t), miejsca dla
 // kolonistów i co ile dni średnio przylatuje (every). pax – zwykli imigranci na statku [od, do] (przy morale powyżej 55),
@@ -17,15 +18,24 @@ export const SHIPS = [
 export const stationLvl = s => Math.min(SHIPS.length - 1, (s.b && s.b.port) || 0)
 export const shipOf = s => SHIPS[stationLvl(s)]
 export const shipNet = (s, k) => (s.ship && s.ship[k]) || 0
-export const shipLoad = (s, ship = s.ship || {}) => Object.values(ship).reduce((a, n) => a + Math.abs(n), 0)
+// zajęte miejsce w ładowni (suma ładunku)
+export const shipLoad = s => Object.values(s.cargo || {}).reduce((a, n) => a + n, 0)
+export const cargoOf = (s, k) => (s.cargo && s.cargo[k]) || 0
+// losowy ładunek: zapełnienie ładowni od 0 do 100%, losowo podzielone między żywność i minerały (po 10 t)
+export function rollCargo(s) {
+  const h = shipOf(s).hold, f = Math.random(), r = Math.random(), r10 = v => Math.round(v / 10) * 10
+  const food = r10(h * f * r)
+  return { food, min: Math.min(h - food, r10(h * f * (1 - r))) }
+}
 export const shipOn = s => Object.keys(RES).some(k => shipNet(s, k))
 
 // Czy można przewieźć d ton (+ kupno, − sprzedaż); zwraca powód odmowy albo null
 export function shipCan(s, k, d) {
   if (!s.dock) return 'away'
-  const n = shipNet(s, k) + d, p = marketPrices(s, k)
-  if (Math.abs(n) > Math.abs(shipNet(s, k)) && shipLoad(s, { ...s.ship, [k]: n }) > shipOf(s).hold) return 'hold'
+  const p = shipPrices(s, k)
   if (d < 0 && s[k] < -d) return 'stock'
+  if (d < 0 && shipLoad(s) - d > shipOf(s).hold) return 'hold'
+  if (d > 0 && cargoOf(s, k) < d) return 'cargo'
   if (d > 0 && s[k] + d > capOf(s, k)) return 'room'
   if (d > 0 && s.cr < d * p.buy) return 'cr'
   return null
@@ -34,8 +44,9 @@ export function shipCan(s, k, d) {
 // Natychmiastowy handel ze statkiem w dokach
 export function shipTrade(s, k, d) {
   if (shipCan(s, k, d)) return false
-  const p = marketPrices(s, k), cr = d > 0 ? -d * p.buy : -d * p.sell
+  const p = shipPrices(s, k), cr = d > 0 ? -d * p.buy : -d * p.sell
   s[k] += d; s.cr += cr
+  s.cargo = { ...(s.cargo || {}), [k]: cargoOf(s, k) - d }
   s.ship = { ...(s.ship || {}), [k]: shipNet(s, k) + d }
   if (!s.ship[k]) delete s.ship[k]
   s.shipCr = (s.shipCr || 0) + cr
@@ -77,7 +88,7 @@ export function tickShipArrival(s, force = false) {
   if (s.dock) return null
   if (!force && Math.random() >= 1 / shipOf(s).every) return null
   s.dock = true; delete s.shipIn // shipIn – odliczanie z wcześniejszej wersji
-  s.ship = {}; s.shipCr = 0; s.dockPax = boardPax(s)
+  s.ship = {}; s.shipCr = 0; s.cargo = rollCargo(s); s.dockPax = boardPax(s)
   return { pax: s.dockPax ? s.dockPax.n : 0 }
 }
 
@@ -86,9 +97,9 @@ export function tickShipArrival(s, force = false) {
 export function shipDepart(s) {
   if (!s.dock) { delete s.ship; return null }
   const sh = s.ship || {}, x = s.dockPax, n = k => sh[k] || 0
-  const trade = shipLoad(s) > 0 ? { sf: Math.max(0, -n('food')), sm: Math.max(0, -n('min')), bf: Math.max(0, n('food')), bm: Math.max(0, n('min')), cr: s.shipCr || 0 } : null
+  const trade = shipOn(s) ? { sf: Math.max(0, -n('food')), sm: Math.max(0, -n('min')), bf: Math.max(0, n('food')), bm: Math.max(0, n('min')), cr: s.shipCr || 0 } : null
   const pax = x ? { a: x.got, c: x.got * Object.values(x.camp).reduce((a, v) => a + v, 0) / x.n, left: x.n - x.got } : null
   s.dock = false
-  delete s.ship; delete s.shipCr; delete s.dockPax
+  delete s.ship; delete s.shipCr; delete s.cargo; delete s.dockPax
   return { trade, pax }
 }
