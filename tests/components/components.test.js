@@ -268,6 +268,15 @@ describe('rynek', () => {
     devAct('ship')
     expect(ui.devMsg).toBe('Statek już stoi w dokach.')
   })
+  it('statek: roboty kupuje się i sprzedaje po sztuce', async () => {
+    game.s.dock = true; game.s.b.port = 1; game.s.cr = 5000; game.s.cargo = {}; game.s.cargoRob = { drone: 1 }; game.s.b.hangar = 1
+    const w = mount(ShipTab), row = w.find('[data-shiprob="drone"]')
+    expect(row.text()).toContain('na statku 1 · w kolonii 0')
+    expect(w.find('[data-shiprob="agro"]').classes()).toContain('off')
+    await row.findAll('button').find(b => b.text().startsWith('KUP')).trigger('click')
+    expect(game.s.rob.drone).toBe(1)
+    expect(w.find('[data-shiprob="drone"]').text()).toContain('na statku 0 · w kolonii 1')
+  })
   it('statek bez pasażerów pokazuje wyszarzony suwak kolonistów', () => {
     game.s.dock = true; game.s.b.port = 1; game.s.dockPax = null
     const w = mount(ShipTab), p = w.find('[data-pax]')

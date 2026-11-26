@@ -57,6 +57,8 @@ export default {
   'rep.ship': ({ v }, t) => { const a = [], c = v.cr >= 0 ? '+' : '−'
     if (v.sf + v.sm >= 0.5) a.push('sold ' + [v.sf >= 0.5 && R(v.sf) + ' t of food', v.sm >= 0.5 && R(v.sm) + ' t of minerals'].filter(Boolean).join(' and '))
     if (v.bf + v.bm >= 0.5) a.push('brought ' + [v.bf >= 0.5 && R(v.bf) + ' t of food', v.bm >= 0.5 && R(v.bm) + ' t of minerals'].filter(Boolean).join(' and '))
+    if (v.rs > 0) a.push('bought ' + v.rs + ' ' + enForm(v.rs, 'robot', 'robots') + ' from the colony')
+    if (v.rb > 0) a.push('sold the colony ' + v.rb + ' ' + enForm(v.rb, 'robot', 'robots'))
     return (a.length ? 'The trade ship ' + a.join(', ') + ' (' + c + R(Math.abs(v.cr)) + ' cr).' : 'The trade ship came back empty.') },
   'rep.shipIn': ({ v, d }, t) => (v._l ? 'A ' + t('sh.n.' + v._l).toLowerCase() + ' arrived' : 'A shuttle arrived') + (d > 1 ? ' (' + d + ' times)' : '') + ' – a ' + v._h + ' t hold' + (v._p ? ', with ' + v._p + ' ' + enForm(v._p, 'person', 'people') + ' aboard who want to settle' : '') + '.', 'rep.shipIn.tip': 'Trade and invite colonists in the SHIP tab until the end of the day.',
   'rep.nores': (p, t) => 'The labs have no project' + dd(p.d, t) + '.', 'rep.nores.tip': 'Choose a technology in the TECHNOLOGIES tab.',

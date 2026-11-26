@@ -10,7 +10,7 @@ import { dateOf } from './game/format.js'
 import { beep } from './game/audio.js'
 import { settings, stopWhy } from './game/stops.js'
 import { sendExpedition, addDeposit, nbTrade } from './game/expeditions.js'
-import { shipTrade, setPax, tickShipArrival } from './game/market.js'
+import { shipTrade, setPax, tickShipArrival, robTrade } from './game/market.js'
 import { empAdd, empCancel } from './game/empireTrade.js'
 import { moveRob, shiftRob, setRobTarget, robTarget } from './game/robots.js'
 import { startCampaign } from './game/campaigns.js'
@@ -98,6 +98,8 @@ export function cancelEmp(k) { empCancel(game.s, k); beep(440, 0.05); persist() 
 // statek handlowy w dokach: handel natychmiastowy (w granicach ładowni) i przyjmowanie pasażerów
 export function shipSell(k) { if (shipTrade(game.s, k, -ui.qty)) { beep(740, 0.05); persist() } }
 export function shipBuy(k) { if (shipTrade(game.s, k, ui.qty)) { beep(740, 0.05); persist() } }
+export function shipRobBuy(k) { if (robTrade(game.s, k, 1)) { beep(740, 0.05); persist() } }
+export function shipRobSell(k) { if (robTrade(game.s, k, -1)) { beep(740, 0.05); persist() } }
 export function shipPax(v) { if (setPax(game.s, v)) persist() }
 
 export function setRation(r) { game.s.ration = r; persist() }

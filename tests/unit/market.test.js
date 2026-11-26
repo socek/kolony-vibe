@@ -2,7 +2,7 @@ import { describe, it, expect, afterEach, vi } from 'vitest'
 import { newState } from '../../src/game/state.js'
 import { endTurn } from '../../src/game/turn.js'
 import { marketPrices, shipPrices, houseCapOf } from '../../src/game/constants.js'
-import { shipTrade, shipCan, shipLoad, rollCargo, rollShipLvl, rollShipPrices, shipOf, shipDepart, tickShipArrival, boardPax, paxMax, setPax, SHIPS } from '../../src/game/market.js'
+import { robTrade, robTradeCan, robPrices, rollCargoRob, ROB_T, shipTrade, shipCan, shipLoad, rollCargo, rollShipLvl, rollShipPrices, shipOf, shipDepart, tickShipArrival, boardPax, paxMax, setPax, SHIPS } from '../../src/game/market.js'
 import { startCampaign, tickCampaigns } from '../../src/game/campaigns.js'
 import { buildBlock, slotsInfo } from '../../src/game/scenarios.js'
 import { repLines } from '../../src/game/report.js'
@@ -163,5 +163,46 @@ describe('statek handlowy – przyloty i pasażerowie', () => {
     expect(slotsInfo(a).free('port')).toBe(true)
     expect(slotsInfo(newState('sill')).free('port')).toBe(false)
     expect(buildBlock(a, 'port')).toBe('')
+  })
+})
+
+describe('statek handlowy – roboty', () => {
+  it('robota można kupić tylko, jeśli statek go ma; zabiera to kredyty i miejsce w ładowni zwalnia się', () => {
+    const s = st(); s.cargo = { food: 0, min: 0 }; s.cargoRob = { drone: 2 }
+    const p = robPrices(s, 'drone').buy, cr = s.cr
+    expect(robTradeCan(s, 'agro', 1)).toBe('cargo')
+    expect(robTrade(s, 'drone', 1)).toBe(true)
+    expect(s.rob.drone).toBe(1)
+    expect(s.cargoRob.drone).toBe(1)
+    expect(s.cr).toBeCloseTo(cr - p)
+    expect(shipLoad(s)).toBe(ROB_T)
+  })
+  it('sprzedać można tylko własnego robota i tylko, gdy zmieści się w ładowni', () => {
+    const s = st(0); s.cargo = { food: 50, min: 0 }; s.rob = { agro: 1 }
+    expect(robTradeCan(s, 'miner', -1)).toBe('stock')
+    expect(robTradeCan(s, 'agro', -1)).toBe('hold')
+    s.cargo.food = 0
+    expect(robTrade(s, 'agro', -1)).toBe(true)
+    expect(s.rob.agro).toBe(0)
+    expect(s.cargoRob.agro).toBe(1)
+  })
+  it('kupiony robot musi się gdzieś zmieścić', () => {
+    const s = newState('sill'); s.dock = true; s.cr = 1e5; s.cargo = {}; s.cargoRob = { agro: 1 }
+    expect(robTradeCan(s, 'agro', 1)).toBe('robRoom')
+  })
+  it('handel robotami trafia do raportu przy odlocie', () => {
+    const s = st(); s.cargo = {}; s.cargoRob = { mech: 1 }; s.rob = { agro: 1 }
+    robTrade(s, 'mech', 1); robTrade(s, 'agro', -1)
+    const v = shipDepart(s).trade
+    expect([v.rb, v.rs]).toEqual([1, 1])
+    expect(repLines({ report: [{ k: 'ship', v, d: 1 }] })[0].text).toContain('kupił od kolonii 1 robota, sprzedał kolonii 1 robota')
+    expect(s.cargoRob).toBeUndefined()
+  })
+  it('statek czasem przywozi roboty na sprzedaż, zawsze w granicach ładowni', () => {
+    fixRandom(0.9); expect(rollCargoRob(st(0))).toEqual({})
+    fixRandom(0.1)
+    const s = st(1); s.cargo = { food: 190, min: 0 }
+    const r = rollCargoRob(s)
+    expect(Object.values(r).reduce((a, n) => a + n, 0) * ROB_T).toBeLessThanOrEqual(10)
   })
 })

@@ -57,6 +57,8 @@ export default {
   'rep.ship': ({ v }, t) => { const a = [], c = v.cr >= 0 ? '+' : '−'
     if (v.sf + v.sm >= 0.5) a.push('sprzedał ' + [v.sf >= 0.5 && R(v.sf) + ' t żywności', v.sm >= 0.5 && R(v.sm) + ' t minerałów'].filter(Boolean).join(' i '))
     if (v.bf + v.bm >= 0.5) a.push('przywiózł ' + [v.bf >= 0.5 && R(v.bf) + ' t żywności', v.bm >= 0.5 && R(v.bm) + ' t minerałów'].filter(Boolean).join(' i '))
+    if (v.rs > 0) a.push('kupił od kolonii ' + v.rs + ' ' + plForm(v.rs, 'robota', 'roboty', 'robotów'))
+    if (v.rb > 0) a.push('sprzedał kolonii ' + v.rb + ' ' + plForm(v.rb, 'robota', 'roboty', 'robotów'))
     return (a.length ? 'Statek handlowy ' + a.join(', ') + ' (' + c + R(Math.abs(v.cr)) + ' kr).' : 'Statek handlowy wrócił pusty.') },
   'rep.shipIn': ({ v, d }, t) => (v._l ? 'Przyleciał ' + t('sh.n.' + v._l).toLowerCase() : 'Przyleciał wahadłowiec') + (d > 1 ? ' (' + d + ' razy)' : '') + ' – ładownia ' + v._h + ' t' + (v._p ? ', na pokładzie ' + v._p + ' ' + plForm(v._p, 'chętny', 'chętnych', 'chętnych') + ' do osiedlenia się' : '') + '.', 'rep.shipIn.tip': 'Handluj i zaproś kolonistów w zakładce STATEK do końca dnia.',
   'rep.nores': (p, t) => 'Laboratoria nie mają projektu' + dd(p.d, t) + '.', 'rep.nores.tip': 'Wybierz technologię w zakładce TECHNOLOGIE.',

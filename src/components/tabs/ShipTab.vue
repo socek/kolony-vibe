@@ -1,8 +1,9 @@
 <script setup>
 import { t, locale } from '../../i18n.js'
 import { computed, ref, watch } from 'vue'
-import { game, ui, shipSell, shipBuy, shipPax } from '../../store.js'
-import { shipNet, shipCan, shipOf, shipLoad, shipEvery, paxMax, cargoOf } from '../../game/market.js'
+import { game, ui, shipSell, shipBuy, shipPax, shipRobBuy, shipRobSell } from '../../store.js'
+import { shipNet, shipCan, shipOf, shipLoad, shipEvery, paxMax, cargoOf, cargoRobOf, robPrices, robTradeCan, ROB_T } from '../../game/market.js'
+import { ROBOTS, robCount, robInScen } from '../../game/robots.js'
 import { RES, capOf, shipPrices } from '../../game/constants.js'
 import { fmt } from '../../game/format.js'
 import PixelIcon from '../PixelIcon.vue'
@@ -29,6 +30,12 @@ const paxSel = computed(() => Math.max(paxGot.value, Math.min(pick.value ?? paxG
 watch(pax, () => { pick.value = null })
 const pickPax = (e) => { pick.value = +e.target.value; e.target.value = paxSel.value }
 const invite = () => { shipPax(paxSel.value); pick.value = null }
+// roboty: handel tylko na statkach, po sztuce
+const ROB_WHY = { stock: 'mk.noStockRob', cargo: 'mk.noCargoRob', robRoom: 'mk.noRobRoom', hold: 'mk.noHold', cr: 'mk.noCr' }
+const robRows = computed(() => Object.keys(ROBOTS).filter(k => robInScen(s.value, k)).map(k => {
+  const p = robPrices(s.value, k), sNo = robTradeCan(s.value, k, -1), bNo = robTradeCan(s.value, k, 1)
+  return { k, R: ROBOTS[k], p, ship: cargoRobOf(s.value, k), have: robCount(s.value, k), sNo: sNo && t(ROB_WHY[sNo]), bNo: bNo && t(ROB_WHY[bNo]) }
+}))
 const num = v => v.toLocaleString(locale(), { minimumFractionDigits: 1, maximumFractionDigits: 1 })
 </script>
 
@@ -65,5 +72,19 @@ const num = v => v.toLocaleString(locale(), { minimumFractionDigits: 1, maximumF
     <input type="range" min="0" :max="paxN" step="1" :value="paxSel" :disabled="!paxN" :aria-label="t('sh.paxTitle')" @input="pickPax">
     <div class="row small"><span>{{ t('sh.paxPick', { n: paxSel - paxGot }) }}</span><button :disabled="paxSel <= paxGot" data-invite @click="invite">{{ t('sh.paxInvite', { n: paxSel - paxGot }) }}</button></div>
     <div v-if="paxN && pMax < paxN" class="small warn">{{ t('sh.paxRoom', { n: pMax - paxGot }) }}</div>
+  </div>
+  <div class="card" data-robots>
+    <div class="t"><PixelIcon name="robot" />{{ t('sh.robTitle') }}</div>
+    <div class="small">{{ t('sh.robInfo', { t: ROB_T }) }}</div>
+    <div v-for="x in robRows" :key="x.k" class="job" :class="{ off: !x.ship && !x.have }" :data-shiprob="x.k">
+      <div class="row"><span>{{ x.R.n }}</span><span class="small">{{ t('sh.robRow', { a: x.ship, b: x.have }) }}</span></div>
+      <div class="row">
+        <span class="small">{{ t('sh.robPrice', { s: Math.round(x.p.sell), b: Math.round(x.p.buy) }) }}</span>
+        <span>
+          <button :disabled="!!x.sNo" :title="x.sNo || null" @click="shipRobSell(x.k)">{{ t('mk.sell', { n: Math.round(x.p.sell) }) }}</button>
+          <button :disabled="!!x.bNo" :title="x.bNo || null" @click="shipRobBuy(x.k)">{{ t('mk.buy', { n: Math.round(x.p.buy) }) }}</button>
+        </span>
+      </div>
+    </div>
   </div>
 </template>
