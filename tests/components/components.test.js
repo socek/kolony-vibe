@@ -262,6 +262,14 @@ describe('rynek', () => {
     devAct('ship')
     expect(ui.devMsg).toBe('Statek już stoi w dokach.')
   })
+  it('statek bez pasażerów pokazuje wyszarzony suwak kolonistów', () => {
+    game.s.dock = true; game.s.b.port = 1; game.s.dockPax = null
+    const w = mount(ShipTab), p = w.find('[data-pax]')
+    expect(p.classes()).toContain('off')
+    expect(p.find('input').attributes('disabled')).toBeDefined()
+    expect(p.text()).toContain('zaproszeni 0/0')
+    expect(p.text()).toContain('nie ma nikogo chętnego')
+  })
   it('przycisk STATEK jest aktywny tylko, gdy statek stoi w dokach', async () => {
     const w = mount(App)
     const b = () => w.findAll('.tabs button').find(x => x.text() === 'STATEK')

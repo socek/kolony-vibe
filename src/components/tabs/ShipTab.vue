@@ -22,6 +22,7 @@ const rows = computed(() => Object.entries(RES).map(([k, r]) => {
 }))
 const pax = computed(() => s.value.dockPax)
 const pMax = computed(() => paxMax(s.value))
+const paxN = computed(() => (pax.value && pax.value.n) || 0), paxGot = computed(() => (pax.value && pax.value.got) || 0)
 const num = v => v.toLocaleString(locale(), { minimumFractionDigits: 1, maximumFractionDigits: 1 })
 </script>
 
@@ -32,12 +33,6 @@ const num = v => v.toLocaleString(locale(), { minimumFractionDigits: 1, maximumF
     <div class="small">{{ t('mk.shipInfo') }}</div>
     <div class="row small" data-hold style="margin-top:4px"><span>{{ t('mk.hold', { a: shipLoad(s), b: sh.hold }) }}</span></div>
     <MeterBar :value="shipLoad(s)" :max="sh.hold" :cls="shipLoad(s) >= sh.hold ? 'warn' : ''" />
-  </div>
-  <div v-if="pax" class="card" data-pax>
-    <div class="row"><span class="t"><PixelIcon name="pop" />{{ t('sh.paxTitle') }}</span><span>{{ t('sh.paxGot', { a: pax.got, n: pax.n }) }}</span></div>
-    <div class="small">{{ t('sh.paxInfo') }}</div>
-    <input type="range" min="0" :max="pax.n" step="1" :value="pax.got" :aria-label="t('sh.paxTitle')" @input="shipPax(Math.min(+$event.target.value, pMax)); $event.target.value = pax.got">
-    <div v-if="pMax < pax.n" class="small warn">{{ t('sh.paxRoom', { n: pMax - pax.got }) }}</div>
   </div>
   <div class="row qty">
     <span>{{ t('mk.qty') }}</span>
@@ -55,5 +50,13 @@ const num = v => v.toLocaleString(locale(), { minimumFractionDigits: 1, maximumF
       </span>
     </div>
     <div v-if="x.n" class="small" :data-ship="x.k">{{ t(x.n > 0 ? 'mk.shipBuy' : 'mk.shipSell', { a: Math.abs(x.n) }) }}</div>
+  </div>
+  <!-- koloniści obok żywności i minerałów; bez pasażerów na pokładzie karta jest wyszarzona -->
+  <div class="card" :class="{ off: !paxN }" data-pax>
+    <div class="row"><span class="t"><PixelIcon name="pop" />{{ t('sh.paxTitle') }}</span><span>{{ t('sh.paxGot', { a: paxGot, n: paxN }) }}</span></div>
+    <MeterBar :value="paxN - paxGot" :max="sh.seats || 1" :cls="paxN ? '' : 'warn'" />
+    <div class="small">{{ paxN ? t('sh.paxInfo') : t(sh.seats ? 'sh.paxNone' : 'sh.paxShuttle') }}</div>
+    <input type="range" min="0" :max="paxN" step="1" :value="paxGot" :disabled="!paxN" :aria-label="t('sh.paxTitle')" @input="shipPax(Math.min(+$event.target.value, pMax)); $event.target.value = paxGot">
+    <div v-if="paxN && pMax < paxN" class="small warn">{{ t('sh.paxRoom', { n: pMax - paxGot }) }}</div>
   </div>
 </template>
