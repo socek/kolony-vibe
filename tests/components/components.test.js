@@ -225,15 +225,20 @@ describe('rynek', () => {
   it('kupno jest zablokowane, gdy brak miejsca w chłodniach', () => {
     game.s.food = 390
     const w = mount(MarketTab)
-    const kup = card(w, 'Żywność').findAll('button').find(b => b.text().startsWith('KUP'))
+    const kup = card(w, 'Żywność').findAll('button').find(b => b.text().startsWith('ZAMÓW'))
     expect(kup.attributes('disabled')).toBeDefined()
   })
-  it('rynek Imperium handluje od razu', async () => {
+  it('Imperium: WYŚLIJ i ZAMÓW czekają na statek, ANULUJ cofa zlecenie, a ta sama ilość w obie strony się znosi', async () => {
     game.s.food = 100; game.s.cr = 1000; ui.qty = 50
-    const w = mount(MarketTab)
-    await card(w, 'Żywność').findAll('button').find(b => b.text().startsWith('SPRZEDAJ')).trigger('click')
-    expect(game.s.food).toBe(50)
-    expect(game.s.cr).toBeGreaterThan(1000)
+    const w = mount(MarketTab), btn = p => card(w, 'Żywność').findAll('button').find(b => b.text().startsWith(p))
+    await btn('WYŚLIJ').trigger('click')
+    expect([game.s.food, game.s.cr]).toEqual([100, 1000])
+    expect(w.find('[data-emp="food"]').text()).toContain('wysyłka 50 t')
+    await btn('ZAMÓW').trigger('click')
+    expect(w.find('[data-emp="food"]').exists()).toBe(false)
+    await btn('ZAMÓW').trigger('click')
+    await w.find('[data-emp="food"] button').trigger('click')
+    expect(game.s.emp).toEqual({})
   })
   it('statek: handel jest natychmiastowy, a pasażerów przyjmuje suwak', async () => {
     game.s.food = 100; game.s.cr = 1000; game.s.dock = true; game.s.ship = {}; game.s.b.port = 1
@@ -243,10 +248,10 @@ describe('rynek', () => {
     await btn('SPRZEDAJ').trigger('click')
     expect(game.s.food).toBe(50)
     expect(w.find('[data-ship="food"]').text()).toContain('sprzedane na statek: 50 t')
-    expect(w.find('[data-pax]').text()).toContain('przyjęci 0/3')
+    expect(w.find('[data-pax]').text()).toContain('zaproszeni 0/3')
     await w.find('[data-pax] input').setValue(2)
     expect(game.s.pop).toBe(pop + 2)
-    expect(w.find('[data-pax]').text()).toContain('przyjęci 2/3')
+    expect(w.find('[data-pax]').text()).toContain('zaproszeni 2/3')
   })
   it('menu deweloperskie sprowadza statek handlowy do doków', () => {
     devAct('ship')

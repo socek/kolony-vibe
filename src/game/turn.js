@@ -15,6 +15,7 @@ import { CHOICES, CHOICE_KEYS, resolveChoice } from './choices.js'
 import { record } from './history.js'
 import { tickOrders } from './orders.js'
 import { shipDepart, tickShipArrival, shipOf } from './market.js'
+import { runEmp } from './empireTrade.js'
 import { syncCond, tickWear } from './wear.js'
 import { trackStats, bumpStat } from './badges.js'
 
@@ -38,9 +39,9 @@ export function endTurn(s, acc, auto = {}) {
   if (s.over) return ['over']
   // gra czeka na decyzję gracza – dzień się nie rozgrywa
   if (s.pending) return ['choice']
-  // statek handlowy z poprzedniego dnia odlatuje – przed obliczeniami, żeby kupiona żywność chroniła już przed głodem
+  // statek do Imperium rozlicza wczorajsze zlecenia, statek handlowy z doku odlatuje – przed obliczeniami, żeby kupiona żywność chroniła już przed głodem
   syncCond(s)
-  const prev = snapshot(s), ship = shipDepart(s)
+  const prev = snapshot(s), emp = runEmp(s), ship = shipDepart(s)
   const c = calc(s), r = [], stops = new Set(), was = s.was || {}, now = {}
   // edge: powód tylko w dniu, w którym problem się zaczyna
   const edge = (k, cond) => { now[k] = !!cond; if (cond && !was[k]) stops.add(k) }
@@ -54,6 +55,7 @@ export function endTurn(s, acc, auto = {}) {
   const note = (t, cl, tip) => r.push({ k: 'txt', t, c: cl, day: s.m, top: 1, ...(tip ? { tip } : {}) })
 
   s.prev = prev
+  if (emp) add('emp', emp)
   if (ship && ship.trade) add('ship', ship.trade)
   if (ship && ship.pax) add('imm', ship.pax)
   s.energy = c.enStore

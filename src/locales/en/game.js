@@ -26,7 +26,7 @@ export default {
   'rep.crowd': (p, t) => 'Overcrowding' + dd(p.d, t) + '.', 'rep.crowd.tip': 'Build housing modules.',
   'rep.synth': ({ v, d }, t) => 'Synthesizers produced ' + ws(d) + R(v.a) + ' t of food' + dd(d, t) + (R(v._m) > 0 ? ' – synthetic food lowers morale (−' + R(v._m) + ').' : '.'),
   'rep.born': ({ v, d }, t) => R(v.a) < 1 ? null : (R(v.a) === 1 ? ws(d).replace(/^a/, 'A') + '1 new colonist was born.' : ws(d).replace(/^a/, 'A') + R(v.a) + ' new colonists were born.'),
-  'rep.imm': ({ v, d }) => (R(v.a) < 1 ? '' : 'Accepted ' + ws(d) + R(v.a) + ' ' + enForm(R(v.a), 'colonist', 'colonists') + ' from the trade ship' + (R(v.c) > 0 ? ' (' + R(v.c) + ' thanks to advertising campaigns)' : '') + '.') + (R(v.left) > 0 ? (R(v.a) < 1 ? '' : ' ') + R(v.left) + ' ' + enForm(R(v.left), 'candidate', 'candidates') + ' left with the ship.' : '') || null,
+  'rep.imm': ({ v, d }) => (R(v.a) < 1 ? '' : 'Invited ' + ws(d) + R(v.a) + ' ' + enForm(R(v.a), 'colonist', 'colonists') + ' from the trade ship to the colony' + (R(v.c) > 0 ? ' (' + R(v.c) + ' thanks to advertising campaigns)' : '') + '.') + (R(v.left) > 0 ? (R(v.a) < 1 ? '' : ' ') + R(v.left) + ' ' + enForm(R(v.left), 'candidate', 'candidates') + ' left with the ship.' : '') || null,
   'rep.emig': ({ v, d }, t) => R(v.a) < 1 ? null : 'Unhappy colonists are leaving: ' + ws(d) + '−' + R(v.a) + dd(d, t) + '.',
   'rep.debt': (p, t) => 'The colony is in debt' + dd(p.d, t) + '! Morale is falling.',
   'rep.loss': ({ v, d }, t) => {
@@ -45,11 +45,15 @@ export default {
   'rep.broke.tip': 'A broken building does not work until the maintenance crews repair it (WORKERS tab).',
   'rep.tamed': ({ v, d }, t) => 'The pens tamed ' + ws(d) + v.a + ' ' + enForm(v.a, 'purrling', 'purrlings') + '.',
   'rep.ice': ({ v, d }, t) => 'Shipped ' + ws(d) + R(v.a) + ' t of Ceremonial Ice to the Emperor.',
+  'rep.emp': ({ v }) => { const a = [], c = v.cr >= 0 ? '+' : '−'
+    if (v.sf + v.sm >= 0.5) a.push('took ' + [v.sf >= 0.5 && R(v.sf) + ' t of food', v.sm >= 0.5 && R(v.sm) + ' t of minerals'].filter(Boolean).join(' and '))
+    if (v.bf + v.bm >= 0.5) a.push('brought ' + [v.bf >= 0.5 && R(v.bf) + ' t of food', v.bm >= 0.5 && R(v.bm) + ' t of minerals'].filter(Boolean).join(' and '))
+    return (a.length ? 'The ship to the Empire ' + a.join(', ') + ' (' + c + R(Math.abs(v.cr)) + ' cr).' : 'The ship to the Empire left empty.') + (R(v.cut) > 0 ? ' It left ' + R(v.cut) + ' t behind – not enough goods, credits or storage room.' : '') },
   'rep.ship': ({ v }, t) => { const a = [], c = v.cr >= 0 ? '+' : '−'
     if (v.sf + v.sm >= 0.5) a.push('sold ' + [v.sf >= 0.5 && R(v.sf) + ' t of food', v.sm >= 0.5 && R(v.sm) + ' t of minerals'].filter(Boolean).join(' and '))
     if (v.bf + v.bm >= 0.5) a.push('brought ' + [v.bf >= 0.5 && R(v.bf) + ' t of food', v.bm >= 0.5 && R(v.bm) + ' t of minerals'].filter(Boolean).join(' and '))
     return (a.length ? 'The trade ship ' + a.join(', ') + ' (' + c + R(Math.abs(v.cr)) + ' cr).' : 'The trade ship came back empty.') },
-  'rep.shipIn': ({ v, d }) => (v._l ? 'A trade ship arrived' : 'A shuttle arrived') + (d > 1 ? ' (' + d + ' times)' : '') + ' – a ' + v._h + ' t hold' + (v._p ? ', with ' + v._p + ' ' + enForm(v._p, 'person', 'people') + ' aboard who want to settle' : '') + '.', 'rep.shipIn.tip': 'Trade and accept colonists in the SHIP tab until the end of the day.',
+  'rep.shipIn': ({ v, d }) => (v._l ? 'A trade ship arrived' : 'A shuttle arrived') + (d > 1 ? ' (' + d + ' times)' : '') + ' – a ' + v._h + ' t hold' + (v._p ? ', with ' + v._p + ' ' + enForm(v._p, 'person', 'people') + ' aboard who want to settle' : '') + '.', 'rep.shipIn.tip': 'Trade and invite colonists in the SHIP tab until the end of the day.',
   'rep.nores': (p, t) => 'The labs have no project' + dd(p.d, t) + '.', 'rep.nores.tip': 'Choose a technology in the TECHNOLOGIES tab.',
   'rep.dayPrefix': 'Day {d}: ', 'rep.calmDay': 'A quiet day in the colony.', 'rep.calmDays': 'Quiet days in the colony.',
 

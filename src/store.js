@@ -11,6 +11,7 @@ import { beep } from './game/audio.js'
 import { settings, stopWhy } from './game/stops.js'
 import { sendExpedition, addDeposit, nbTrade } from './game/expeditions.js'
 import { shipTrade, setPax, tickShipArrival } from './game/market.js'
+import { empAdd, empCancel } from './game/empireTrade.js'
 import { startCampaign } from './game/campaigns.js'
 import { accept, deliver, makeOffer, ensureOrders } from './game/orders.js'
 import { queueTech, unqueueTech, researchNow, nextResearch } from './game/research.js'
@@ -84,8 +85,10 @@ export function demolish(k) {
 }
 
 export const prices = k => marketPrices(game.s, k)
-export function sell(k) { const s = game.s; s[k] -= ui.qty; s.cr += prices(k).sell * ui.qty; beep(740, 0.05); persist() }
-export function buy(k) { const s = game.s; s.cr -= prices(k).buy * ui.qty; s[k] += ui.qty; beep(740, 0.05); persist() }
+// Imperium: wysyłka i zamówienie trafiają na statek, który odleci na koniec dnia (rozliczenie w następnej turze)
+export function empSend(k) { if (empAdd(game.s, k, -ui.qty)) { beep(740, 0.05); persist() } }
+export function empRequest(k) { if (empAdd(game.s, k, ui.qty)) { beep(740, 0.05); persist() } }
+export function cancelEmp(k) { empCancel(game.s, k); beep(440, 0.05); persist() }
 // statek handlowy w dokach: handel natychmiastowy (w granicach ładowni) i przyjmowanie pasażerów
 export function shipSell(k) { if (shipTrade(game.s, k, -ui.qty)) { beep(740, 0.05); persist() } }
 export function shipBuy(k) { if (shipTrade(game.s, k, ui.qty)) { beep(740, 0.05); persist() } }
