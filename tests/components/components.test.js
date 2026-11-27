@@ -232,11 +232,24 @@ describe('kafelek badań', () => {
 })
 
 describe('rynek', () => {
-  it('kupno jest zablokowane, gdy brak miejsca w chłodniach', () => {
-    game.s.food = 390
-    const w = mount(MarketTab)
-    const kup = card(w, 'Żywność').findAll('button').find(b => b.text().startsWith('ZAMÓW'))
-    expect(kup.attributes('disabled')).toBeDefined()
+  it('zamówienie jest zablokowane dopiero, gdy nie zmieści się nawet 1 t; poniżej wybranej ilości – żółte i do limitu', async () => {
+    game.s.food = 390; game.s.cr = 5000; ui.qty = 50
+    const w = mount(MarketTab), kup = () => card(w, 'Żywność').findAll('button').find(b => b.text().startsWith('ZAMÓW'))
+    expect(kup().attributes('disabled')).toBeUndefined()
+    expect(kup().classes()).toContain('part')
+    expect(kup().text()).toContain('(10 t)')
+    expect(kup().attributes('title')).toBe('Tylko 10 t – Brak miejsca w chłodniach')
+    await kup().trigger('click')
+    expect(game.s.emp.food).toBe(10)
+    expect(kup().attributes('disabled')).toBeDefined()
+    expect(kup().classes()).not.toContain('part')
+  })
+  it('wysyłka mniejszej ilości niż wybrana – do stanu magazynu', async () => {
+    game.s.food = 30; ui.qty = 50
+    const w = mount(MarketTab), btn = () => card(w, 'Żywność').findAll('button').find(b => b.text().startsWith('WYŚLIJ'))
+    expect(btn().text()).toContain('(30 t)')
+    await btn().trigger('click')
+    expect(game.s.emp.food).toBe(-30)
   })
   it('Imperium: WYŚLIJ i ZAMÓW czekają na statek, ANULUJ cofa zlecenie, a ta sama ilość w obie strony się znosi', async () => {
     game.s.food = 100; game.s.cr = 1000; ui.qty = 50

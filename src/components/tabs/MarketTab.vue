@@ -1,4 +1,5 @@
 <script setup>
+import { fitAmount } from '../../game/tradeFit.js'
 import { t, locale } from '../../i18n.js'
 import { computed } from 'vue'
 import { game, ui, prices, empSend, empRequest, cancelEmp, acceptOrder, deliverOrder } from '../../store.js'
@@ -14,12 +15,15 @@ import MeterBar from '../MeterBar.vue'
 
 const s = computed(() => game.s)
 const ord = computed(() => s.value.ord || { rep: 50, offers: [], active: [] })
+const WHY = { stock: 'mk.noStock', cr: 'mk.noCrEmp' }
+const why0 = (k, r) => t(r === 'room' ? (k === 'food' ? 'mk.noRoomFood' : 'mk.noRoomMin') : WHY[r] || 'mk.noStock')
 const rows = computed(() => Object.entries(RES).map(([k, r]) => {
   const p = prices(k), cap = capOf(s.value, k), n = empNet(s.value, k)
   const why = { stock: t('mk.noStock'), room: t(k === 'food' ? 'mk.noRoomFood' : 'mk.noRoomMin'), cr: t('mk.noCrEmp') }
-  const sNo = empCan(s.value, k, -ui.qty), bNo = empCan(s.value, k, ui.qty)
+  const fs = fitAmount(d => empCan(s.value, k, d), ui.qty, -1), fb = fitAmount(d => empCan(s.value, k, d), ui.qty, 1)
+  const sNo = fs.why, bNo = fb.why
   return {
-    k, r, p, cap, n, sv: Math.round(p.sell * ui.qty), bv: Math.round(p.buy * ui.qty),
+    k, r, p, cap, n, sv: Math.round(p.sell * fs.a), bv: Math.round(p.buy * fb.a), fs, fb,
     sNo: sNo && why[sNo], bNo: bNo && why[bNo], sum: Math.round(Math.abs(n) * (n > 0 ? p.buy : p.sell))
   }
 }))
@@ -64,8 +68,8 @@ const rows = computed(() => Object.entries(RES).map(([k, r]) => {
     <div class="row">
       <span class="small">{{ t('mk.prices', { s: x.p.sell.toLocaleString(locale(), { minimumFractionDigits: 1, maximumFractionDigits: 1 }), b: x.p.buy.toLocaleString(locale(), { minimumFractionDigits: 1, maximumFractionDigits: 1 }) }) }}</span>
       <span>
-        <button :disabled="!!x.sNo" :title="x.sNo || null" @click="empSend(x.k)">{{ t('mk.send', { n: x.sv }) }}</button>
-        <button :disabled="!!x.bNo" :title="x.bNo || null" @click="empRequest(x.k)">{{ t('mk.request', { n: x.bv }) }}</button>
+        <button :disabled="!!x.sNo" :title="x.sNo || (x.fs.part ? t('mk.partial', { a: x.fs.a, why: why0(x.k, x.fs.cut) }) : null)" :class="{ part: x.fs.part }" @click="empSend(x.k, x.fs.a)">{{ t('mk.send', { n: x.sv }) }}<template v-if="x.fs.part"> ({{ x.fs.a }} t)</template></button>
+        <button :disabled="!!x.bNo" :title="x.bNo || (x.fb.part ? t('mk.partial', { a: x.fb.a, why: why0(x.k, x.fb.cut) }) : null)" :class="{ part: x.fb.part }" @click="empRequest(x.k, x.fb.a)">{{ t('mk.request', { n: x.bv }) }}<template v-if="x.fb.part"> ({{ x.fb.a }} t)</template></button>
       </span>
     </div>
     <div v-if="x.n" class="row small" :data-emp="x.k">

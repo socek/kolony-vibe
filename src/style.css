@@ -18,6 +18,7 @@ button{font-family:'VT323',monospace;font-size:21px;background:var(--text);color
 button:hover{background:var(--white)}
 button.bug{background:var(--red)}button.support{background:var(--green)}button.bug:hover,button.support:hover{background:var(--white)}
 button:disabled{opacity:.35;cursor:not-allowed;background:var(--text)}
+button.part{background:var(--yellow);color:var(--deep)}
 .card.off{opacity:.45}
 .job.off{opacity:.55}
 input[type=range]:disabled{cursor:not-allowed}

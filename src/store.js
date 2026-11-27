@@ -87,8 +87,9 @@ export function demolish(k) {
 
 export const prices = k => marketPrices(game.s, k)
 // Imperium: wysyłka i zamówienie trafiają na statek, który odleci na koniec dnia (rozliczenie w następnej turze)
-export function empSend(k) { if (empAdd(game.s, k, -ui.qty)) { beep(740, 0.05); persist() } }
-export function empRequest(k) { if (empAdd(game.s, k, ui.qty)) { beep(740, 0.05); persist() } }
+// a – ile ton (domyślnie wybrana ilość; przycisk podaje mniej, gdy całej ilości nie da się przehandlować)
+export function empSend(k, a = ui.qty) { if (a > 0 && empAdd(game.s, k, -a)) { beep(740, 0.05); persist() } }
+export function empRequest(k, a = ui.qty) { if (a > 0 && empAdd(game.s, k, a)) { beep(740, 0.05); persist() } }
 // fabryki: cele produkcji robotów i priorytet
 export function robTgt(k, v) { setRobTarget(game.s, k, v); persist() }
 export function robStep(k, d) { setRobTarget(game.s, k, robTarget(game.s, k) + d); beep(660, 0.03); persist() }
@@ -96,8 +97,8 @@ export function robTo(k, before) { if (moveRob(game.s, k, before)) { beep(660, 0
 export function robShift(k, d) { if (shiftRob(game.s, k, d)) { beep(660, 0.03); persist() } }
 export function cancelEmp(k) { empCancel(game.s, k); beep(440, 0.05); persist() }
 // statek handlowy w dokach: handel natychmiastowy (w granicach ładowni) i przyjmowanie pasażerów
-export function shipSell(k) { if (shipTrade(game.s, k, -ui.qty)) { beep(740, 0.05); persist() } }
-export function shipBuy(k) { if (shipTrade(game.s, k, ui.qty)) { beep(740, 0.05); persist() } }
+export function shipSell(k, a = ui.qty) { if (a > 0 && shipTrade(game.s, k, -a)) { beep(740, 0.05); persist() } }
+export function shipBuy(k, a = ui.qty) { if (a > 0 && shipTrade(game.s, k, a)) { beep(740, 0.05); persist() } }
 export function shipRobBuy(k) { if (robTrade(game.s, k, 1)) { beep(740, 0.05); persist() } }
 export function shipRobSell(k) { if (robTrade(game.s, k, -1)) { beep(740, 0.05); persist() } }
 export function shipPax(v) { if (setPax(game.s, v)) persist() }

@@ -1,4 +1,5 @@
 <script setup>
+import { fitAmount } from '../../game/tradeFit.js'
 import { t, locale } from '../../i18n.js'
 import { computed, ref, watch } from 'vue'
 import { game, ui, shipSell, shipBuy, shipPax, shipRobBuy, shipRobSell } from '../../store.js'
@@ -12,12 +13,15 @@ import MeterBar from '../MeterBar.vue'
 // Statek handlowy w dokach: natychmiastowy handel w granicach ładowni i przyjmowanie pasażerów suwakiem
 const s = computed(() => game.s)
 const sh = computed(() => shipOf(s.value))
+const WHY = { hold: 'mk.noHold', cargo: 'mk.noCargo', stock: 'mk.noStock', cr: 'mk.noCr' }
+const why0 = (k, r) => t(r === 'room' ? (k === 'food' ? 'mk.noRoomFood' : 'mk.noRoomMin') : WHY[r] || 'mk.noStock')
 const rows = computed(() => Object.entries(RES).map(([k, r]) => {
   const p = shipPrices(s.value, k), cap = capOf(s.value, k), n = shipNet(s.value, k)
   const why = { hold: t('mk.noHold'), cargo: t('mk.noCargo'), stock: t('mk.noStock'), room: t(k === 'food' ? 'mk.noRoomFood' : 'mk.noRoomMin'), cr: t('mk.noCr') }
-  const sNo = shipCan(s.value, k, -ui.qty), bNo = shipCan(s.value, k, ui.qty)
+  const fs = fitAmount(d => shipCan(s.value, k, d), ui.qty, -1), fb = fitAmount(d => shipCan(s.value, k, d), ui.qty, 1)
+  const sNo = fs.why, bNo = fb.why
   return {
-    k, r, p, cap, n, sv: Math.round(p.sell * ui.qty), bv: Math.round(p.buy * ui.qty),
+    k, r, p, cap, n, sv: Math.round(p.sell * fs.a), bv: Math.round(p.buy * fb.a), fs, fb,
     sNo: sNo && why[sNo], bNo: bNo && why[bNo]
   }
 }))
@@ -58,8 +62,8 @@ const num = v => v.toLocaleString(locale(), { minimumFractionDigits: 1, maximumF
     <div class="row">
       <span class="small">{{ t('mk.prices', { s: num(x.p.sell), b: num(x.p.buy) }) }}</span>
       <span>
-        <button :disabled="!!x.sNo" :title="x.sNo || null" @click="shipSell(x.k)">{{ t('mk.sell', { n: x.sv }) }}</button>
-        <button :disabled="!!x.bNo" :title="x.bNo || null" @click="shipBuy(x.k)">{{ t('mk.buy', { n: x.bv }) }}</button>
+        <button :disabled="!!x.sNo" :title="x.sNo || (x.fs.part ? t('mk.partial', { a: x.fs.a, why: why0(x.k, x.fs.cut) }) : null)" :class="{ part: x.fs.part }" @click="shipSell(x.k, x.fs.a)">{{ t('mk.sell', { n: x.sv }) }}<template v-if="x.fs.part"> ({{ x.fs.a }} t)</template></button>
+        <button :disabled="!!x.bNo" :title="x.bNo || (x.fb.part ? t('mk.partial', { a: x.fb.a, why: why0(x.k, x.fb.cut) }) : null)" :class="{ part: x.fb.part }" @click="shipBuy(x.k, x.fb.a)">{{ t('mk.buy', { n: x.bv }) }}<template v-if="x.fb.part"> ({{ x.fb.a }} t)</template></button>
       </span>
     </div>
     <div v-if="x.n" class="small" :data-ship="x.k">{{ t(x.n > 0 ? 'mk.shipBuy' : 'mk.shipSell', { a: Math.abs(x.n) }) }}</div>
