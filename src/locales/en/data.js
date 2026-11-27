@@ -1,3 +1,4 @@
+import { enForm } from '../../plural.js'
 // Game data: buildings, technologies, groups, tabs, rations, specialists, jobs
 export default {
   'bld.farm.n': 'Hydroponic farm', 'bld.farm.d': '+8 t of food per day',
@@ -65,7 +66,7 @@ export default {
   'rob.minerBot.n': 'Mining bot', 'rob.minerBot.d': 'Works in the mine by itself – replaces a miner.',
   'rob.mech.n': 'Battle mech', 'rob.mech.d': 'A walking tank – needs a soldier at the controls.',
   'rob.drone.n': 'Defence drone', 'rob.drone.d': 'Patrols the area without a pilot.',
-  'tab.tech.done': 'All technologies researched', 'tab.tech.nolab': 'Build a lab to do research', 'tab.tech.nosci': 'The labs are short of scientists', 'tab.tech.idle': 'The labs have no project – choose a technology', 'tab.count.budowa': 'under construction: {n}', 'tab.count.wyprawy': 'expeditions away: {n}', 'tab.count.rynek': 'orders (offers and accepted): {n}',
+  'tab.tech.done': 'All technologies researched', 'tab.tech.nolab': 'Build a lab to do research', 'tab.tech.nosci': 'No scientist is working in the labs – research has stopped', 'tab.tech.fewsci': p => 'The labs are short of ' + p.n + ' ' + enForm(p.n, 'scientist', 'scientists') + ' – research is slower', 'tab.tech.idle': 'The labs have no project – choose a technology', 'tab.count.budowa': 'under construction: {n}', 'tab.count.wyprawy': 'expeditions away: {n}', 'tab.count.rynek': 'orders (offers and accepted): {n}',
   'tab.raport': 'REPORT', 'tab.budowa': 'BUILD', 'tab.praca': 'WORKERS', 'tab.prad': 'POWER', 'tab.wyprawy': 'EXPEDITIONS', 'tab.rynek': 'EMPIRE', 'tab.polityka': 'POLICY', 'tab.nauka': 'TECHNOLOGIES', 'tab.statystyki': 'STATISTICS', 'tab.statek': 'SHIP',
   'tab.ship.dock': 'A trade ship is docked until the end of the day', 'tab.ship.away': 'A trade ship comes every {d} days on average – you never know when',
   'tab.kolonia': 'MAP',

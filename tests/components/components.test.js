@@ -161,18 +161,29 @@ describe('liczniki na zakładkach', () => {
     await nextTick()
     expect(tech().attributes('disabled')).toBeUndefined()
     expect(cls()).toEqual(['tneg'])
-    expect(tech().attributes('title')).toBe('Laboratoriom brakuje naukowców')
+    expect(tech().attributes('title')).toBe('W laboratoriach nie pracuje żaden naukowiec – badania stoją')
     game.s.spec.sci = 20
     await nextTick()
     expect(cls()).toEqual(['twarn'])
     game.s.rs = 'graph'
     await nextTick()
     expect(cls()).toEqual([])
+    game.s.spec.sci = 3 // za mało, ale ktoś bada – żółto
+    await nextTick()
+    expect(cls()).toEqual(['twarn'])
+    expect(tech().attributes('title')).toBe('Laboratoriom brakuje 5 naukowców – badania idą wolniej')
     await tech().trigger('click')
     expect(ui.tab).toBe('nauka')
+    expect(w.find('[data-tstatus]').classes()).toContain('warn')
+    expect(w.find('[data-tstatus]').text()).toBe('Laboratoriom brakuje 5 naukowców – badania idą wolniej')
+    game.s.spec.sci = 0; await nextTick()
+    expect(w.find('[data-tstatus]').classes()).toContain('neg')
+    game.s.spec.sci = 20; await nextTick()
+    expect(w.find('[data-tstatus]').exists()).toBe(false)
     for (const k of Object.keys(TECH)) game.s.tech[k] = true
     await nextTick()
     expect(cls()).toEqual(['alldone'])
+    expect(w.find('[data-tstatus]').classes()).toContain('pos')
     game.s.b.lab = 0 // rozebrane laboratorium – powrót do raportu
     await nextTick(); await nextTick()
     expect(tech().attributes('disabled')).toBeDefined()

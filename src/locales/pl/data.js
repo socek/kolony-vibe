@@ -1,3 +1,4 @@
+import { plForm } from '../../plural.js'
 // Dane gry: budynki, technologie, grupy, zakładki, racje, specjaliści, stanowiska
 export default {
   'bld.farm.n': 'Farma hydroponiczna',
@@ -114,7 +115,7 @@ export default {
   'rob.minerBot.n': 'Robot górniczy', 'rob.minerBot.d': 'Sam pracuje w kopalni – zastępuje górnika.',
   'rob.mech.n': 'Mech bojowy', 'rob.mech.d': 'Kroczący czołg – potrzebuje żołnierza za sterami.',
   'rob.drone.n': 'Dron obronny', 'rob.drone.d': 'Patroluje okolicę bez pilota.',
-  'tab.tech.done': 'Wszystkie technologie zbadane', 'tab.tech.nolab': 'Zbuduj laboratorium, żeby prowadzić badania', 'tab.tech.nosci': 'Laboratoriom brakuje naukowców', 'tab.tech.idle': 'Laboratoria nie mają projektu – wybierz technologię', 'tab.count.budowa': 'w budowie: {n}', 'tab.count.wyprawy': 'wypraw w drodze: {n}', 'tab.count.rynek': 'zlecenia (oferty i przyjęte): {n}',
+  'tab.tech.done': 'Wszystkie technologie zbadane', 'tab.tech.nolab': 'Zbuduj laboratorium, żeby prowadzić badania', 'tab.tech.nosci': 'W laboratoriach nie pracuje żaden naukowiec – badania stoją', 'tab.tech.fewsci': p => 'Laboratoriom brakuje ' + p.n + ' ' + plForm(p.n, 'naukowca', 'naukowców', 'naukowców') + ' – badania idą wolniej', 'tab.tech.idle': 'Laboratoria nie mają projektu – wybierz technologię', 'tab.count.budowa': 'w budowie: {n}', 'tab.count.wyprawy': 'wypraw w drodze: {n}', 'tab.count.rynek': 'zlecenia (oferty i przyjęte): {n}',
   'tab.raport': 'RAPORT', 'tab.budowa': 'BUDOWA', 'tab.praca': 'PRACOWNICY', 'tab.prad': 'ELEKTRYCZNOŚĆ', 'tab.wyprawy': 'WYPRAWY', 'tab.rynek': 'IMPERIUM', 'tab.polityka': 'POLITYKA', 'tab.nauka': 'TECHNOLOGIE', 'tab.statystyki': 'STATYSTYKI', 'tab.statek': 'STATEK',
   'tab.ship.dock': 'Statek handlowy jest w dokach do końca dnia', 'tab.ship.away': 'Statek handlowy przylatuje średnio co {d} dni – nie wiadomo kiedy',
   'tab.kolonia': 'MAPA',

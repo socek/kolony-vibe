@@ -64,10 +64,18 @@ export function techDepth(k) {
 
 // Stan przycisku TECHNOLOGIE (od najważniejszego): nolab – brak laboratorium (przycisk nieaktywny),
 // done – wszystko zbadane, nosci – laboratoriom brakuje naukowców, idle – nic nie jest badane; null – w porządku
+// Stan przycisku TECHNOLOGIE: 'nolab' – brak laboratorium (nieaktywny), 'done' – wszystko zbadane (zielony),
+// 'nosci' – w laboratoriach nie pracuje żaden naukowiec (czerwony), 'idle' – brak projektu (żółty),
+// 'fewsci' – naukowców za mało, ale ktoś bada (żółty), null – wszystko w porządku
 export function techTabState(s, c) {
   if (!(s.b.lab > 0)) return 'nolab'
   if (Object.keys(TECH).every(k => !techAvail(s, k) || s.tech[k])) return 'done'
-  if ((c.wCap.lab || 0) - (c.specA.lab || 0) > 0.5) return 'nosci'
+  if ((c.wCap.lab || 0) > 0.5 && (c.specA.lab || 0) < 0.5) return 'nosci'
   if (!s.rs) return 'idle'
+  if (labMissing(c) > 0) return 'fewsci'
   return null
 }
+// ilu naukowców brakuje w laboratoriach (do opisu stanu 'fewsci')
+export const labMissing = c => Math.max(0, Math.ceil((c.wCap.lab || 0) - (c.specA.lab || 0) - 0.5))
+// kolor stanu – ten sam na przycisku TECHNOLOGIE i w statusie w zakładce
+export const TECH_STATE_CLS = { done: 'pos', nosci: 'neg', idle: 'warn', fewsci: 'warn' }

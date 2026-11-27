@@ -5,12 +5,14 @@ import { game, c, research, unresearch, researchFirst } from '../../store.js'
 import { TECH, TECH_BRANCHES, techReqs, techReady } from '../../game/constants.js'
 import { num } from '../../game/format.js'
 import { techPct, techEta, nextTech } from '../../game/calc.js'
-import { techState, canQueue, techDepth } from '../../game/research.js'
+import { techState, canQueue, techDepth, techTabState, labMissing, TECH_STATE_CLS } from '../../game/research.js'
 import { techAvail } from '../../game/scenarios.js'
 const techKeys = () => Object.keys(TECH).filter(k => techAvail(game.s, k))
 import MeterBar from '../MeterBar.vue'
 
 const s = computed(() => game.s)
+// status badań – ten sam tekst i kolor co na przycisku TECHNOLOGIE
+const tstate = computed(() => techTabState(s.value, c.value))
 const sel = ref(null)
 const STATE_TXT = new Proxy({}, { get: (_, k) => t('rt.st.' + String(k)) })
 
@@ -107,6 +109,7 @@ onUnmounted(() => ro && ro.disconnect())
 </script>
 
 <template>
+  <div v-if="tstate && tstate !== 'nolab'" class="card tstatus" :class="TECH_STATE_CLS[tstate]" data-tstatus>{{ t('tab.tech.' + tstate, { n: labMissing(c) }) }}</div>
   <div class="small">
     {{ t('rt.info', { n: num(c.resProd) }) }}
     <span v-if="!s.b.lab" class="warn">{{ t('rt.noLab') }}</span>

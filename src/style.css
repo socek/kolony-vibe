@@ -19,6 +19,7 @@ button:hover{background:var(--white)}
 button.bug{background:var(--red)}button.support{background:var(--green)}button.bug:hover,button.support:hover{background:var(--white)}
 button:disabled{opacity:.35;cursor:not-allowed;background:var(--text)}
 button.part{background:var(--yellow);color:var(--deep)}
+.tstatus{border-width:2px}.tstatus.pos{color:var(--green);border-color:var(--green)}.tstatus.warn{color:var(--yellow);border-color:var(--yellow)}.tstatus.neg{color:var(--red);border-color:var(--red)}
 .card.off{opacity:.45}
 .job.off{opacity:.55}
 input[type=range]:disabled{cursor:not-allowed}

@@ -4,13 +4,13 @@ import { ui, game, c, setTab, syncMusic } from './store.js'
 import { t } from './i18n.js'
 watchEffect(syncMusic)
 import { TABS } from './game/constants.js'
-import { techTabState } from './game/research.js'
+import { techTabState, labMissing } from './game/research.js'
 import { shipEvery } from './game/market.js'
 import { facTabState, hasRobots } from './game/robots.js'
 // liczniki na przyciskach zakładek: budynki w budowie, trwające wyprawy, zlecenia LUJ (oferty i przyjęte)
 // przycisk TECHNOLOGIE: nieaktywny bez laboratorium, zielony – wszystko zbadane, czerwony – brak naukowców, żółty – brak projektu
 const techTab = computed(() => techTabState(game.s, c.value))
-const TECH_CLS = { done: 'alldone', nosci: 'tneg', idle: 'twarn' }
+const TECH_CLS = { done: 'alldone', nosci: 'tneg', idle: 'twarn', fewsci: 'twarn' }
 // przycisk FABRYKA: nieaktywny bez fabryki, zielony – cele osiągnięte, czerwony – fabryki stoją, żółty – brak celów
 const facTab = computed(() => facTabState(game.s, c.value))
 const FAC_CLS = { done: 'alldone', stall: 'tneg', idle: 'twarn' }
@@ -22,7 +22,7 @@ const tabOff = k => (k === 'roboty' && !hasRobots(game.s)) || (k === 'nauka' && 
 watch(() => game.s && game.s.dock, v => { if (!v && ui.tab === 'statek') ui.tab = 'raport' })
 // rozebrano ostatnie laboratorium, gdy była otwarta zakładka TECHNOLOGIE – wracamy do raportu
 watch(techTab, v => { if (v === 'nolab' && ui.tab === 'nauka') ui.tab = 'raport' })
-const tabTitle = k => counts.value[k] ? t('tab.count.' + k, { n: counts.value[k] }) : k === 'nauka' && techTab.value ? t('tab.tech.' + techTab.value) : k === 'roboty' && !hasRobots(game.s) ? t('tab.robots.none') : k === 'fabryka' && facTab.value ? t('tab.fac.' + facTab.value) : k === 'statek' ? (game.s.dock ? t('tab.ship.dock') : t('tab.ship.away', { d: shipEvery(game.s) })) : null
+const tabTitle = k => counts.value[k] ? t('tab.count.' + k, { n: counts.value[k] }) : k === 'nauka' && techTab.value ? t('tab.tech.' + techTab.value, { n: labMissing(c.value) }) : k === 'roboty' && !hasRobots(game.s) ? t('tab.robots.none') : k === 'fabryka' && facTab.value ? t('tab.fac.' + facTab.value) : k === 'statek' ? (game.s.dock ? t('tab.ship.dock') : t('tab.ship.away', { d: shipEvery(game.s) })) : null
 const counts = computed(() => ({ budowa: game.s.q.length, wyprawy: (game.s.exp || []).length, rynek: game.s.ord ? game.s.ord.offers.length + game.s.ord.active.length : 0 }))
 import TopStatus from './components/TopStatus.vue'
 import ResourceTiles from './components/ResourceTiles.vue'
