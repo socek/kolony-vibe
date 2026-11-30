@@ -1,7 +1,7 @@
 // Changelog (CHANGELOG screen): log.v.<version> – version name, log.items.<version> – entries, newest first
 export default {
   'log.wip': 'in preparation',
-  'log.v.0.5': '0.5 (in development)',
+  'log.v.0.5': '0.5',
   'log.items.0.5': [
     'The food and mineral trade buttons (SEND/REQUEST with the Empire, SELL/BUY on the ship) are disabled only when not even 1 t can be traded. When the chosen amount (10/50/100/500 t) cannot be traded in full, the button turns yellow and trades as much as possible – the amount is shown on the button and the reason in its tooltip.',
     'The COLONY tab is now called MAP and is always last on the bar (the 0 key still opens it). Hangars can be built without the Robotics technology.',

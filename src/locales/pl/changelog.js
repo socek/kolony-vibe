@@ -1,7 +1,7 @@
 // Lista zmian (ekran ZMIANY): log.v.<wersja> – nazwa wersji, log.items.<wersja> – punkty, od najnowszych
 export default {
   'log.wip': 'w przygotowaniu',
-  'log.v.0.5': '0.5 (in development)',
+  'log.v.0.5': '0.5',
   'log.items.0.5': [
     'Przyciski handlu żywnością i minerałami (WYŚLIJ/ZAMÓW w Imperium, SPRZEDAJ/KUP na statku) blokują się dopiero wtedy, gdy nie da się przehandlować nawet 1 t. Gdy wybranej ilości (10/50/100/500 t) nie da się przehandlować w całości, przycisk robi się żółty i handluje tyle, ile się da – ilość widać na przycisku, a powód w podpowiedzi.',
     'Zakładka KOLONIA nazywa się teraz MAPA i jest zawsze ostatnia na pasku (skrót 0 nadal ją otwiera). Hangary można budować bez technologii Robotyka.',
