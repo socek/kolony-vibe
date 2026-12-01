@@ -9,7 +9,8 @@ import { ROBOTS } from '../../src/game/robots.js'
 // każda linia raportu zaczyna się ikonką rodzaju wpisu
 describe('ikonki w raporcie', () => {
   it('każdy rodzaj wpisu ma istniejącą ikonkę', () => {
-    for (const k in REP) expect(ICONS[REP[k].i], k).toBeTruthy()
+    // ikonka stała albo wyliczana z danych wpisu (roboty) – dla pustych danych też musi istnieć
+    for (const k in REP) expect(ICONS[typeof REP[k].i === 'function' ? REP[k].i({}) : REP[k].i], k).toBeTruthy()
     for (const c in ICON_BY_CLS) expect(ICONS[ICON_BY_CLS[c]], c).toBeTruthy()
   })
 
