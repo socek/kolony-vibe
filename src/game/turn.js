@@ -3,6 +3,7 @@ import { BLD, TECH, RES, MORK, DAYS, SPEC, HUNGER_MAX, jobOn, jobName, capOf, ba
 import { calc, nextTech } from './calc.js'
 import { EVENTS, EVENT_BAD } from './events.js'
 import { mergeRep } from './report.js'
+import { ICONS } from './icons.js'
 import { beep } from './audio.js'
 import { extract, tickExpeditions } from './expeditions.js'
 import { tickCampaigns } from './campaigns.js'
@@ -52,8 +53,9 @@ export function endTurn(s, acc, auto = {}) {
     if (!o) return r.push({ k, v: { ...v }, d: 1 })
     for (const f in v) o.v[f] = f[0] === '_' ? v[f] : (o.v[f] || 0) + v[f]
   }
-  // tip – rada, co zrobić (pomijana w trybie skróconych komunikatów)
-  const note = (t, cl, tip) => r.push({ k: 'txt', t, c: cl, day: s.m, top: 1, ...(tip ? { tip } : {}) })
+  // tip – rada, co zrobić (pomijana w trybie skróconych komunikatów); i – ikonka (bez niej – według koloru, src/game/report.js)
+  const note = (t, cl, tip, i) => r.push({ k: 'txt', t, c: cl, day: s.m, top: 1, ...(tip ? { tip } : {}), ...(i ? { i } : {}) })
+  const noteAs = i => (t, cl, tip) => note(t, cl, tip, i)
 
   s.prev = prev
   if (emp) add('emp', emp)
@@ -69,10 +71,10 @@ export function endTurn(s, acc, auto = {}) {
   const deaths = c.hungerDeaths, hdPrev = s.hungerDays || 0
   s.hungerDays = c.hungerNext
   if (deaths > 0) add('hunger', { a: deaths, _day: c.hungerNext })
-  else if (hdPrev > 0 && c.hungerNext === 0) { note(t('turn.hungerEnd'), 'pos'); bumpStat(s, 'hungerSurvived') }
+  else if (hdPrev > 0 && c.hungerNext === 0) { note(t('turn.hungerEnd'), 'pos', null, 'food'); bumpStat(s, 'hungerSurvived') }
   else if (hdPrev > 0) add('hungerHold', { _day: c.hungerNext })
   s.min += c.minProd
-  for (const n of extract(s, c.minProd)) { note('Wyczerpano: ' + n + '.', 'warn'); stops.add('depleted') }
+  for (const n of extract(s, c.minProd)) { note('Wyczerpano: ' + n + '.', 'warn', null, 'min'); stops.add('depleted') }
   edge('nodep', s.b.mine > 0 && !s.dep.length)
   if (s.b.mine > 0 && !s.dep.length) add('nodep')
   s.cr += c.taxInc + c.trade - c.maint
@@ -84,7 +86,7 @@ export function endTurn(s, acc, auto = {}) {
     s.q = s.q.filter(x => {
       if (x.d < BLD[x.k].bt) return true
       s.b[x.k]++; stops.add('build')
-      note(t('turn.built', { n: BLD[x.k].n }), 'pos'); beep(520, 0.12)
+      note(t('turn.built', { n: BLD[x.k].n }), 'pos', null, ICONS[x.k] ? x.k : 'build'); beep(520, 0.12)
       return false
     })
     if (stalled(s, c)) add('stall')
@@ -126,27 +128,27 @@ export function endTurn(s, acc, auto = {}) {
   { const n = specDeficit(s, c).by.eng; if (n > 0) add('noeng', { _n: n }) }
   { const a = tickShipArrival(s); if (a) { add('shipIn', { _h: shipOf(s).hold, _l: s.dockLvl || 0, _p: a.pax }); stops.add('ship') } }
   tickRobots(s, c, add)
-  if (tickExpeditions(s, note)) stops.add('exp')
-  if (tickCampaigns(s, note)) stops.add('camp')
-  for (const r of tickOrders(s, note)) stops.add(r)
+  if (tickExpeditions(s, noteAs('exp'))) stops.add('exp')
+  if (tickCampaigns(s, noteAs('colonist'))) stops.add('camp')
+  for (const r of tickOrders(s, noteAs('cr'))) stops.add(r)
   // zasady właściwe dla scenariusza (fauna, anomalie, sztormy, rozszczelnienia, lód)
   { const sc = scenarioOf(s); if (sc.tick) for (const r of sc.tick(s, c, note, add)) stops.add(r) }
   // zużycie, awarie, rozpad i naprawy budynków
   { const w = tickWear(s, c.repairPts)
     w.stops.forEach(r => stops.add(r))
     if (w.broke.length) add('broke', { a: w.broke.length, _n: w.broke[w.broke.length - 1] })
-    for (const n of w.collapsed) note(t('turn.collapsed', { n }), 'neg') }
+    for (const n of w.collapsed) note(t('turn.collapsed', { n }), 'neg', null, 'repair') }
   if (s.m > 10 && Math.random() < 0.1) {
     if (Math.random() < 0.4) {
       // zdarzenie z wyborem: odpowiedź automatyczna albo czekanie na decyzję gracza
       const k = CHOICE_KEYS[Math.floor(Math.random() * CHOICE_KEYS.length)]
       const txt = auto[k] != null ? resolveChoice(s, k, auto[k]) : null
-      if (txt) note('★ ' + txt + ' ' + t('turn.auto'), 'sub')
+      if (txt) note('★ ' + txt + ' ' + t('turn.auto'), 'sub', null, 'event')
       else { s.pending = k; stops.add('choice'); note(t('turn.waiting', { n: CHOICES[k].t }), 'warn') }
       beep(220, 0.25)
     } else {
       const ei = Math.floor(Math.random() * EVENTS.length), m = EVENTS[ei](s)
-      if (m) { stops.add(EVENT_BAD[ei] ? 'evBad' : 'evGood'); note('★ ' + m, 'sub'); beep(220, 0.25) }
+      if (m) { stops.add(EVENT_BAD[ei] ? 'evBad' : 'evGood'); note('★ ' + m, 'sub', null, EVENT_BAD[ei] ? 'evbad' : 'event'); beep(220, 0.25) }
     }
   }
   for (const k in s.pr) { const b = RES[k].base; s.pr[k] = Math.max(b * 0.5, Math.min(b * 2, s.pr[k] * (1 + (Math.random() - 0.5) * 0.14))) }
@@ -164,7 +166,7 @@ export function endTurn(s, acc, auto = {}) {
     if (s.rp[k] >= tc.c) {
       stops.add('research'); s.tech[k] = 1; delete s.rp[k]; s.rs = null
       nextResearch(s)
-      note(t('turn.researched', { n: tc.n, d: tc.d, next: s.rs ? TECH[s.rs].n : null }), 'pos', s.rs ? null : t('turn.researchedTip')); beep(990, 0.15)
+      note(t('turn.researched', { n: tc.n, d: tc.d, next: s.rs ? TECH[s.rs].n : null }), 'pos', s.rs ? null : t('turn.researchedTip'), 'res'); beep(990, 0.15)
     }
   } else if (!s.rs && c.resProd > 0 && nextTech(s)) add('nores')
   edge('nores', !s.rs && c.resProd > 0 && nextTech(s))

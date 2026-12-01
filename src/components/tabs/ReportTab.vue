@@ -34,7 +34,8 @@ const depDays = computed(() => c.value.minProd > 0 ? Math.floor(c.value.deps / c
 
 <template>
   <div class="t" style="color:var(--white)">{{ title }}</div>
-  <div class="log"><p v-for="(l, i) in lines" :key="i"><span :class="l.cls">{{ l.text }}</span></p></div>
+  <!-- każda linia raportu zaczyna się ikonką rodzaju wpisu; gwiazdka „★” ze starszych wpisów jest zbędna obok ikonki -->
+  <div class="log rlog"><p v-for="(l, i) in lines" :key="i"><PixelIcon :name="l.ic" /><span :class="l.cls">{{ l.text.replace(/^★ /, '') }}</span></p></div>
 
   <div class="card">
     <div class="t">{{ t('rp.forecast') }}</div>

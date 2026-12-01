@@ -139,7 +139,7 @@ export function decide(i) {
   if (!txt) return
   track('choice', { event: ev, option: i })
   if (!Array.isArray(s.report)) s.report = []
-  s.report.push({ k: 'txt', t: '★ ' + txt, c: 'sub', day: s.m - 1, top: 1 })
+  s.report.push({ k: 'txt', t: '★ ' + txt, c: 'sub', day: s.m - 1, top: 1, i: 'event' })
   s.pending = null
   beep(600, 0.08); persist(); closeScreen()
 }
@@ -147,7 +147,7 @@ export function acceptOrder(id) { if (accept(game.s, id)) { track('order_accept'
 export function deliverOrder(id) {
   const txt = deliver(game.s, id)
   if (!txt) return
-  game.s.report.push({ k: 'txt', t: t('ord.prefix') + txt, c: 'pos', day: game.s.m - 1, top: 1 })
+  game.s.report.push({ k: 'txt', t: t('ord.prefix') + txt, c: 'pos', day: game.s.m - 1, top: 1, i: 'cr' })
   beep(990, 0.12); persist()
 }
 export function research(k) { if (queueTech(game.s, k)) { track('research', { tech: k }); beep(880, 0.08); persist() } }
@@ -161,7 +161,7 @@ function checkBadges() {
   grantBadges(nb)
   for (const k of nb) track('badge_earned', { badge: k, scenario: s.sc || 'moon', day: s.m })
   s.earned = [...(s.earned || []), ...nb]
-  for (const k of nb) s.report.push({ k: 'txt', t: t('turn.badge', { n: BADGES.find(b => b.k === k).n }), c: 'pos', top: 1 })
+  for (const k of nb) s.report.push({ k: 'txt', t: t('turn.badge', { n: BADGES.find(b => b.k === k).n }), c: 'pos', top: 1, i: 'badge' })
   beep(1200, 0.12)
 }
 function afterTurns() {
@@ -250,7 +250,7 @@ export function devAct(a) {
   } else if (a.startsWith('ev')) {
     const m = EVENTS[+a.slice(2)](s)
     ui.devMsg = m ? '★ ' + m : 'Zdarzenie nie miało zastosowania.'
-    if (m) { if (!Array.isArray(s.report)) s.report = []; s.report.push({ k: 'txt', t: '★ ' + m, c: 'sub', day: s.m, top: 1 }) }
+    if (m) { if (!Array.isArray(s.report)) s.report = []; s.report.push({ k: 'txt', t: '★ ' + m, c: 'sub', day: s.m, top: 1, i: 'event' }) }
   }
   s.mor = Math.max(0, Math.min(100, s.mor))
   persist()

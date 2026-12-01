@@ -233,3 +233,9 @@ html.drawers .sidemenu .vmenu{margin-top:10px}
 .dhandle.l .ar{transform:rotate(180deg)}
 html[data-contrast] .dhandle{border:1px solid #fff}
 @media(prefers-reduced-motion:reduce){html.drawers .main .tabs,html.drawers .sidemenu{transition:none}}
+/* raport: ikonka rodzaju wpisu na początku linii, tekst wcięty pod nią, linie oddzielone */
+.rlog{margin:6px 0 4px}
+.rlog p{display:flex;align-items:flex-start;gap:8px;margin:0;padding:5px 0;border-bottom:1px dashed var(--deep)}
+.rlog p:last-child{border-bottom:0}
+.rlog p::before{content:none}
+.rlog p .ic{flex:none;width:1.05em;height:1.05em;margin:.08em 0 0}

@@ -1,18 +1,22 @@
 import { t, has } from '../i18n.js'
 import { HUNGER_MAX } from './constants.js'
+import { ICONS } from './icons.js'
 
 // Raport przechowuje dane zamiast gotowych zdań, żeby przy wielu dniach liczby się sumowały.
 // Pola zaczynające się od "_" nie są sumowane – zostaje wartość z ostatniego dnia.
 // Treść: słownik rep.<k> (funkcja od { v, d }: v – dane, d – liczba dni), rada: rep.<k>.tip
-// (pomijana w trybie skróconych komunikatów). c – kolor wpisu.
+// (pomijana w trybie skróconych komunikatów). c – kolor wpisu, i – ikonka na początku linii (src/game/icons.js).
 export const REP = {
-  nobat: { c: 'warn' }, batFull: { c: '' },
-  waste: { c: 'warn' }, // dawny wpis (zapisy sprzed 0.4 mogą go jeszcze mieć w raporcie)
-  hunger: { c: 'neg' }, hungerHold: { c: 'warn' }, stall: { c: 'warn' }, short: { c: 'warn' }, black: { c: 'neg' },
-  crowd: { c: 'warn' }, born: { c: '' }, imm: { c: '' }, emig: { c: 'neg' }, debt: { c: 'neg' }, loss: { c: 'warn' },
-  nodep: { c: 'neg' }, trained: { c: 'pos' }, nosci: { c: 'warn' }, noeng: { c: 'warn' }, broke: { c: 'warn' }, tamed: { c: 'pos' }, ice: { c: 'pos' },
-  nores: { c: 'warn' }, synth: { c: '' }, emp: { c: '' }, robBuilt: { c: 'pos' }, robNoMin: { c: 'warn' }, robNoRoom: { c: 'warn' }, robRot: { c: 'neg' }, ship: { c: '' }, shipIn: { c: 'pos' }
+  nobat: { c: 'warn', i: 'battery' }, batFull: { c: '', i: 'battery' },
+  waste: { c: 'warn', i: 'energy' }, // dawny wpis (zapisy sprzed 0.4 mogą go jeszcze mieć w raporcie)
+  hunger: { c: 'neg', i: 'food' }, hungerHold: { c: 'warn', i: 'food' }, stall: { c: 'warn', i: 'build' }, short: { c: 'warn', i: 'work' }, black: { c: 'neg', i: 'energy' },
+  crowd: { c: 'warn', i: 'house' }, born: { c: '', i: 'colonist' }, imm: { c: '', i: 'colonist' }, emig: { c: 'neg', i: 'colonist' }, debt: { c: 'neg', i: 'cr' }, loss: { c: 'warn', i: 'store' },
+  nodep: { c: 'neg', i: 'min' }, trained: { c: 'pos', i: 'school' }, nosci: { c: 'warn', i: 'lab' }, noeng: { c: 'warn', i: 'repair' }, broke: { c: 'warn', i: 'repair' }, tamed: { c: 'pos', i: 'pen' }, ice: { c: 'pos', i: 'icefac' },
+  nores: { c: 'warn', i: 'res' }, synth: { c: '', i: 'synth' }, emp: { c: '', i: 'port' }, robBuilt: { c: 'pos', i: 'robot' }, robNoMin: { c: 'warn', i: 'robot' }, robNoRoom: { c: 'warn', i: 'hangar' }, robRot: { c: 'neg', i: 'robot' }, ship: { c: '', i: 'port' }, shipIn: { c: 'pos', i: 'port' }
 }
+// wpisy tekstowe bez własnej ikonki (także ze starszych zapisów) dostają ikonkę według koloru
+export const ICON_BY_CLS = { pos: 'ok', neg: 'alert', warn: 'warn', sub: 'event', stop: 'stop', '': 'info' }
+const iconOf = (i, cls) => (i && ICONS[i]) ? i : ICON_BY_CLS[cls || ''] || 'info'
 for (const k in REP) {
   REP[k].f = (v, d) => t('rep.' + k, { v, d, max: HUNGER_MAX })
   Object.defineProperty(REP[k], 'tip', { get: () => has('rep.' + k + '.tip') ? t('rep.' + k + '.tip') : null })
@@ -27,15 +31,15 @@ export function mergeRep(old, neu) {
   }
 }
 
-// Zwraca linie raportu do wyświetlenia: [{ cls, text }]; short – skrócone komunikaty (bez rad, co zrobić)
+// Zwraca linie raportu do wyświetlenia: [{ cls, text, ic }]; short – skrócone komunikaty (bez rad, co zrobić)
 const withTip = (text, tip, short) => text && (tip && !short ? text + ' ' + tip : text)
 export function repLines(s, short = false) {
   const D = s.repDays || 1, rp = s.report || []
   const L = [...rp.filter(e => e.top), ...rp.filter(e => !e.top)].map(e => {
-    if (typeof e === 'string') return { cls: '', text: e.replace(/<[^>]+>/g, '') }
-    if (e.k === 'txt') return { cls: e.c || '', text: (D > 1 && e.day ? t('rep.dayPrefix', { d: e.day }) : '') + withTip(e.t, e.tip, short) }
+    if (typeof e === 'string') return { cls: '', text: e.replace(/<[^>]+>/g, ''), ic: 'info' }
+    if (e.k === 'txt') return { cls: e.c || '', text: (D > 1 && e.day ? t('rep.dayPrefix', { d: e.day }) : '') + withTip(e.t, e.tip, short), ic: iconOf(e.i, e.c) }
     const x = withTip(REP[e.k].f(e.v, e.d), REP[e.k].tip, short)
-    return x && { cls: REP[e.k].c, text: x }
+    return x && { cls: REP[e.k].c, text: x, ic: REP[e.k].i }
   }).filter(Boolean)
-  return L.length ? L : [{ cls: '', text: t(D > 1 ? 'rep.calmDays' : 'rep.calmDay') }]
+  return L.length ? L : [{ cls: '', text: t(D > 1 ? 'rep.calmDays' : 'rep.calmDay'), ic: 'ok' }]
 }
