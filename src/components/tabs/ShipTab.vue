@@ -81,7 +81,7 @@ const num = v => v.toLocaleString(locale(), { minimumFractionDigits: 1, maximumF
     <div class="t"><PixelIcon name="robot" />{{ t('sh.robTitle') }}</div>
     <div class="small">{{ t('sh.robInfo', { t: ROB_T }) }}</div>
     <div v-for="x in robRows" :key="x.k" class="job" :class="{ off: !x.ship && !x.have }" :data-shiprob="x.k">
-      <div class="row"><span>{{ x.R.n }}</span><span class="small">{{ t('sh.robRow', { a: x.ship, b: x.have }) }}</span></div>
+      <div class="row"><span><PixelIcon :name="x.k" />{{ x.R.n }}</span><span class="small">{{ t('sh.robRow', { a: x.ship, b: x.have }) }}</span></div>
       <div class="row">
         <span class="small">{{ t('sh.robPrice', { s: Math.round(x.p.sell), b: Math.round(x.p.buy) }) }}</span>
         <span>

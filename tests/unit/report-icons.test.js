@@ -4,6 +4,7 @@ import { ICONS } from '../../src/game/icons.js'
 import { newState } from '../../src/game/state.js'
 import { endTurn } from '../../src/game/turn.js'
 import { fixRandom } from './helpers.js'
+import { ROBOTS } from '../../src/game/robots.js'
 
 // każda linia raportu zaczyna się ikonką rodzaju wpisu
 describe('ikonki w raporcie', () => {
@@ -32,5 +33,18 @@ describe('ikonki w raporcie', () => {
       for (let i = 0; i < 30; i++) endTurn(s)
       expect(repLines(s).every(l => ICONS[l.ic])).toBe(true)
     } finally { spy.mockRestore() }
+  })
+})
+
+describe('ikonki robotów', () => {
+  it('każdy typ robota ma własną ikonkę', () => {
+    for (const k in ROBOTS) expect(ICONS[k], k).toBeTruthy()
+  })
+  it('wpis o robotach jednego typu ma ikonkę tego typu, kilku typów – ogólną', () => {
+    const ic = report => repLines({ repDays: 1, report })[0].ic
+    expect(ic([{ k: 'robBuilt', v: { a: 2, drone: 2 }, d: 1 }])).toBe('drone')
+    expect(ic([{ k: 'robBuilt', v: { a: 2, drone: 1, mech: 1 }, d: 1 }])).toBe('robot')
+    expect(ic([{ k: 'robNoMin', v: { _mi: 30, _k: 'agro' }, d: 1 }])).toBe('agro')
+    expect(ic([{ k: 'robRot', v: { a: 1 }, d: 1 }])).toBe('robot')
   })
 })

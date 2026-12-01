@@ -38,7 +38,7 @@ const sl = computed(() => slotsInfo(s.value))
     <div class="row"><span class="t"><PixelIcon name="factory" />{{ t('fab.title') }}</span><span>{{ t('fab.pts', { n: s.b.factory, v: num(c.facPts) }) }}</span></div>
     <div class="small">{{ t('fab.info') }}</div>
     <div v-if="pick" class="small" style="margin-top:4px">
-      {{ t('fab.now', { n: ROBOTS[pick].n, a: num(s.robProg || 0), b: ROBOTS[pick].pts }) }}
+      <PixelIcon :name="pick" />{{ t('fab.now', { n: ROBOTS[pick].n, a: num(s.robProg || 0), b: ROBOTS[pick].pts }) }}
       <span v-if="stall" class="neg"> – {{ t('fab.stall.' + stall, { mi: ROBOTS[pick].mi }) }}</span>
     </div>
     <div v-else class="small sub" style="margin-top:4px">{{ t('fab.nothing') }}</div>
@@ -57,7 +57,7 @@ const sl = computed(() => slotsInfo(s.value))
     <div class="small">{{ t('fab.robotsInfo') }}</div>
     <div v-for="(x, i) in rows" :key="x.k" class="spec job" :class="{ dragging: drag === x.k, off: !x.on }" :data-rob="x.k">
       <div class="row">
-        <span><span class="drag" :title="t('wt.drag')" :aria-label="t('wt.drag')" @pointerdown="start($event, x.k)">≡</span>{{ i + 1 }}. {{ x.R.n }}: {{ x.n }} / {{ t('wt.target', { n: x.tg }) }}</span>
+        <span><span class="drag" :title="t('wt.drag')" :aria-label="t('wt.drag')" @pointerdown="start($event, x.k)">≡</span>{{ i + 1 }}. <PixelIcon :name="x.k" />{{ x.R.n }}: {{ x.n }} / {{ t('wt.target', { n: x.tg }) }}</span>
         <span>
           <button :disabled="i === 0" :title="t('wt.specUp')" :aria-label="t('wt.specUp')" @click="robShift(x.k, -1)">▲</button>
           <button :disabled="i === rows.length - 1" :title="t('wt.specDown')" :aria-label="t('wt.specDown')" @click="robShift(x.k, 1)">▼</button>
