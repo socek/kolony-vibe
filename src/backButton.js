@@ -15,6 +15,8 @@ export function setupBackButton(ui, showScreen) {
     const hashMoved = location.hash !== hash
     hash = location.hash
     if (hashMoved || (e.state && e.state.kolonyBack)) return
+    // wysunięte menu na telefonie: cofnięcie tylko je chowa
+    if (ui.drawer) { ui.drawer = null; arm(); return }
     // w menu (otwartym ręcznie) albo na ekranie startowym: to już drugie cofnięcie – wychodzimy
     if (ui.screen === 'menu' || ui.screen === 'boot') history.back()
     else showScreen('menu')

@@ -8,6 +8,8 @@ export default {
   'fmt.month.6': 'JUL', 'fmt.month.7': 'AUG', 'fmt.month.8': 'SEP', 'fmt.month.9': 'OCT', 'fmt.month.10': 'NOV', 'fmt.month.11': 'DEC',
 
   'ui.tabs': 'Tabs',
+  'ui.tabsHandle': 'TABS',
+  'ui.swipeHint': 'Swipe right for tabs, left for the game menu.',
   'top.day': 'DAY {d}/{max}',
   'top.dayFree': 'DAY {d}',
   'top.season': 'SEASON: {n}',

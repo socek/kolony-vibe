@@ -8,6 +8,8 @@ export default {
   'fmt.month.6': 'LIP', 'fmt.month.7': 'SIE', 'fmt.month.8': 'WRZ', 'fmt.month.9': 'PAŹ', 'fmt.month.10': 'LIS', 'fmt.month.11': 'GRU',
 
   'ui.tabs': 'Zakładki',
+  'ui.tabsHandle': 'ZAKŁADKI',
+  'ui.swipeHint': 'Przesuń palcem w prawo – zakładki, w lewo – menu gry.',
   'top.day': 'DZIEŃ {d}/{max}',
   'top.dayFree': 'DZIEŃ {d}',
   'top.season': 'PORA ROKU: {n}',

@@ -45,6 +45,7 @@ import MapTab from './components/tabs/MapTab.vue'
 
 const PANELS = { raport: ReportTab, budowa: BuildTab, praca: WorkTab, prad: PowerTab, wyprawy: ExpeditionsTab, rynek: MarketTab, statek: ShipTab, fabryka: FactoryTab, roboty: RobotsTab, polityka: PolicyTab, nauka: ResearchTab, statystyki: StatsTab, kolonia: MapTab }
 import ConsentBar from './components/ConsentBar.vue'
+import MenuScreen from './components/screens/MenuScreen.vue'
 
 // po rozegraniu dni przewiń tak, żeby początek raportu był na górze ekranu
 const panel = ref(null)
@@ -62,8 +63,11 @@ watch(() => ui.turnsDone, async () => {
     <h1>KOLONY<span class="sub"> VIBE</span></h1>
     <TopStatus />
     <ResourceTiles />
-    <!-- zakładki: na szerokim ekranie menu boczne po lewej, na telefonie rząd przycisków nad treścią -->
+    <!-- zakładki: na szerokim ekranie menu boczne po lewej, na wąskim rząd przycisków nad treścią,
+         na telefonie (ui.mobile) menu wysuwane z lewej – gestem albo przyciskiem nad treścią -->
     <div class="main">
+      <button v-if="ui.mobile" class="tabhead" :aria-label="t('ui.tabs')" @click="ui.drawer = 'tabs'"><span class="ar" aria-hidden="true">☰</span> {{ t('tab.' + ui.tab) }}<span v-if="counts[ui.tab]" class="tcount" aria-hidden="true">{{ counts[ui.tab] }}</span></button>
+      <p v-if="ui.mobile && ui.swipeHint" class="swipehint small">{{ t('ui.swipeHint') }}</p>
       <nav class="tabs" :aria-label="t('ui.tabs')">
         <button v-for="[k, l] in TABS" :key="k" :class="tabCls(k)" :disabled="tabOff(k)" :title="tabTitle(k)" @click="setTab(k)">{{ l }}<span v-if="counts[k]" class="tcount" aria-hidden="true">{{ counts[k] }}</span></button>
       </nav>
@@ -71,6 +75,13 @@ watch(() => ui.turnsDone, async () => {
     </div>
     <BottomBar />
   </div>
+  <!-- telefon: menu gry wysuwane z prawej, uchwyty przy krawędziach ekranu i przyciemnienie pod otwartym menu -->
+  <template v-if="ui.mobile">
+    <div v-if="ui.drawer" class="dshade" @click="ui.drawer = null"></div>
+    <aside class="sidemenu" :aria-hidden="ui.drawer !== 'menu'"><MenuScreen /></aside>
+    <button v-if="!ui.drawer" class="dhandle l" :aria-label="t('ui.tabs')" @click="ui.drawer = 'tabs'"><span class="ar" aria-hidden="true">»</span>{{ t('ui.tabsHandle') }}</button>
+    <button v-if="!ui.drawer" class="dhandle r" :aria-label="t('menu.title')" @click="ui.drawer = 'menu'"><span class="ar" aria-hidden="true">«</span>{{ t('menu.title') }}</button>
+  </template>
   <ScreenOverlay />
   <TurnOverlay />
   <ConsentBar />

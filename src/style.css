@@ -212,3 +212,24 @@ html[data-contrast] .cmap{background-color:#000}
 @keyframes walk{from{left:-20px}to{left:100%}}
 @keyframes walkback{from{left:100%}to{left:-20px}}
 @media(prefers-reduced-motion:reduce){.walker,.mtile.broken{animation:none}.walker{display:none}}
+/* telefon: menu wysuwane gestem (src/drawers.js) – zakładki z lewej, menu gry z prawej */
+.sidemenu{display:none}
+html.drawers .main .tabs{position:fixed;top:0;left:0;bottom:0;z-index:12;width:min(78vw,300px);margin:0;padding:14px 12px;flex-direction:column;flex-wrap:nowrap;gap:6px;overflow-y:auto;background:var(--screen);border-right:3px solid var(--cyan);transform:translateX(-105%);transition:transform .22s ease-out}
+html.drawers .main .tabs button{text-align:left;padding:8px 10px}
+html.drawers[data-drawer="tabs"] .main .tabs{transform:none}
+html.drawers .sidemenu{display:block;position:fixed;top:0;right:0;bottom:0;z-index:12;width:min(82vw,320px);padding:14px 12px;overflow-y:auto;background:var(--screen);border-left:3px solid var(--yellow);transform:translateX(105%);transition:transform .22s ease-out}
+html.drawers[data-drawer="menu"] .sidemenu{transform:none}
+html.drawers .sidemenu .vmenu{margin-top:10px}
+.dshade{position:fixed;inset:0;z-index:11;background:rgba(20,12,60,.7)}
+.tabhead{display:flex;align-items:center;gap:8px;width:100%;margin:8px 0 6px;padding:6px 10px;text-align:left;background:transparent;color:var(--cyan);border:2px solid var(--cyan)}
+.tabhead:hover{background:var(--deep)}
+.tabhead .tcount{margin-left:auto;padding:0 5px;background:var(--yellow);color:var(--deep);font-size:.85em}
+.swipehint{margin:0 0 8px;color:var(--cyan)}
+/* uchwyty przy krawędziach: podpowiadają, że z boków da się wysunąć menu */
+.dhandle{position:fixed;top:50%;z-index:9;display:flex;align-items:center;gap:6px;writing-mode:vertical-rl;padding:12px 1px;font-size:16px;line-height:1;opacity:.9;transform:translateY(-50%)}
+.dhandle.l{left:0;background:var(--cyan);color:var(--deep);transform:translateY(-50%) rotate(180deg)}
+.dhandle.r{right:0;background:var(--yellow);color:var(--deep)}
+.dhandle .ar{text-combine-upright:all}
+.dhandle.l .ar{transform:rotate(180deg)}
+html[data-contrast] .dhandle{border:1px solid #fff}
+@media(prefers-reduced-motion:reduce){html.drawers .main .tabs,html.drawers .sidemenu{transition:none}}

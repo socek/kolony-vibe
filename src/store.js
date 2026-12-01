@@ -35,17 +35,19 @@ const resumable = saved && !saved.over ? saved : null
 export const game = reactive({ s: resumable || newState() })
 export const ui = reactive({
   tab: 'raport', qty: 50, expRange: 'near', expTeam: 5, expGoal: 'dep', expSol: 0, expEng: 0, screen: 'boot', from: null, bootPlayed: false, busy: false, turn: null, devMsg: '',
-  savedDay: resumable ? resumable.m : null, saveDropped: loaded.dropped, lastPlace: null, turnsDone: 0, hint: null, reasons: []
+  savedDay: resumable ? resumable.m : null, saveDropped: loaded.dropped, lastPlace: null, turnsDone: 0, hint: null, reasons: [],
+  // telefon: wysuwane menu (src/drawers.js) – mobile: tryb włączony, drawer: null | 'tabs' | 'menu', swipeHint: wskazówka o gestach
+  mobile: false, drawer: null, swipeHint: false
 })
 export const c = computed(() => calc(game.s))
 
 const persist = () => save(game.s)
 
 // TECHNOLOGIE bez laboratorium są nieaktywne (także skrót klawiszowy)
-export function setTab(t) { if (t === 'nauka' && !(game.s && game.s.b.lab > 0)) return; if (t === 'fabryka' && !(game.s && game.s.b.factory > 0)) return; if (t === 'roboty' && !hasRobots(game.s)) return; if (t === 'statek' && !(game.s && game.s.dock)) return; ui.tab = t; beep(880, 0.03) }
+export function setTab(t) { if (t === 'nauka' && !(game.s && game.s.b.lab > 0)) return; if (t === 'fabryka' && !(game.s && game.s.b.factory > 0)) return; if (t === 'roboty' && !hasRobots(game.s)) return; if (t === 'statek' && !(game.s && game.s.dock)) return; ui.tab = t; ui.drawer = null; beep(880, 0.03) }
 // from – ekran, z którego przyszliśmy (ZASADY, O GRZE i ZMIANY wracają tam, skąd je otwarto: ekran startowy albo menu)
 export function showScreen(name) { ui.from = ui.screen; ui.screen = name }
-export function closeScreen() { ui.screen = null; ui.from = null }
+export function closeScreen() { ui.screen = null; ui.from = null; ui.drawer = null }
 export function goBack() { ui.screen = ui.from || null; ui.from = null }
 
 // NOWA GRA prowadzi do wyboru scenariusza, a wybór scenariusza – do wstępu fabularnego
