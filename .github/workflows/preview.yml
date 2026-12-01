@@ -1,0 +1,23 @@
+# Testy gałęzi wersji (v0.6 itd.). Gdy przejdą, deploy.yml publikuje grę z tej gałęzi
+# jako wersję testową w podkatalogu GitHub Pages (np. …/kolony-vibe/v0.6/).
+name: Test preview
+
+on:
+  push:
+    branches: ['v*']
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:e2e
+        env:
+          CI: true

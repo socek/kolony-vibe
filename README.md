@@ -18,6 +18,10 @@ Menu deweloperskie: dopisz `#iddqd` do adresu gry.
 Każda zmiana wypchnięta na `main` uruchamia testy, a gdy przejdą – publikuje grę na GitHub Pages
 (`.github/workflows/deploy.yml`). Opublikowana gra działa offline i można ją zainstalować na telefonie (PWA).
 
+Wersje testowe: gałęzie z listy `PREVIEWS` w `deploy.yml` (np. `v0.6`) są publikowane w podkatalogu,
+np. `…/kolony-vibe/v0.6/`, po każdym pushu na taką gałąź, o ile jej testy przejdą (`preview.yml`).
+Wersja testowa ma osobne zapisy i ustawienia (`src/preview.js`), nie ma analityki ani trybu offline.
+
 ## Testy
 
 ```sh

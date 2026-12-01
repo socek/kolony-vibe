@@ -1,9 +1,21 @@
-# Publikacja gry na GitHub Pages po każdej zmianie na main – tylko gdy wszystkie testy przejdą.
+# Publikacja gry na GitHub Pages – tylko gdy wszystkie testy przejdą.
+# Gra z main trafia do katalogu głównego strony, a wersje testowe gałęzi z listy PREVIEWS
+# do podkatalogów (np. gałąź v0.6 → …/kolony-vibe/v0.6/).
+#
+# Publikacja startuje:
+# - po każdej zmianie na main (ten plik testuje main i publikuje),
+# - po udanych testach gałęzi wersji (preview.yml) – wtedy przez workflow_run, który GitHub
+#   uruchamia w kontekście main, więc reguły środowiska github-pages (tylko main) go przepuszczają.
+# Za każdym razem budowane są wszystkie wersje naraz, bo publikacja podmienia całą stronę.
 name: Test and deploy
 
 on:
   push:
     branches: [main]
+  workflow_run:
+    workflows: [Test preview]
+    types: [completed]
+    branches: ['v*']
   workflow_dispatch:
 
 permissions:
@@ -15,8 +27,13 @@ concurrency:
   group: pages
   cancel-in-progress: true
 
+env:
+  # gałęzie publikowane jako wersje testowe (oddzielone spacją); nieistniejące są pomijane
+  PREVIEWS: v0.6
+
 jobs:
   test:
+    if: github.event_name != 'workflow_run'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -33,21 +50,38 @@ jobs:
 
   deploy:
     needs: test
+    # po workflow_run test jest pominięty – wtedy liczy się wynik testów gałęzi wersji
+    if: >-
+      always() && (needs.test.result == 'success' ||
+      (github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success'))
     runs-on: ubuntu-latest
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
       - uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: npm
       - run: npm ci
-      # identyfikator Google Analytics (zmienna repozytorium GA_ID) – tylko w opublikowanej grze
+      # identyfikator Google Analytics (zmienna repozytorium GA_ID) – tylko w opublikowanej grze z main
       - run: npm run build
         env:
           VITE_GA_ID: ${{ vars.GA_ID }}
+      # wersje testowe: bez analityki, z osobnymi zapisami (VITE_PREVIEW, zob. src/preview.js)
+      - name: Build previews
+        run: |
+          for b in $PREVIEWS; do
+            if ! git ls-remote --exit-code --heads origin "$b" > /dev/null; then
+              echo "Brak gałęzi $b – pomijam"; continue
+            fi
+            git fetch --depth 1 origin "$b"
+            git worktree add "$RUNNER_TEMP/$b" FETCH_HEAD
+            (cd "$RUNNER_TEMP/$b" && npm ci && VITE_PREVIEW="$b" npx vite build --outDir "$GITHUB_WORKSPACE/dist/$b" --emptyOutDir)
+          done
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

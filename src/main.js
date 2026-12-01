@@ -1,3 +1,4 @@
+import { PREVIEW } from './preview.js'
 import { createApp } from 'vue'
 import App from './App.vue'
 import { initAudio } from './game/audio.js'
@@ -31,7 +32,8 @@ setupAnalytics(ui)
 setupBackButton(ui, showScreen)
 setupKeys({ ui, game, advance, setTab, showScreen, closeScreen, goBack, closeHint })
 
-// tryb offline (PWA): tylko w zbudowanej grze serwowanej przez http(s), nie z dysku
-if (import.meta.env.PROD && 'serviceWorker' in navigator && location.protocol.startsWith('http')) {
+// tryb offline (PWA): tylko w zbudowanej grze serwowanej przez http(s), nie z dysku;
+// wersja testowa zawsze bierze najnowszą wersję z sieci
+if (import.meta.env.PROD && !PREVIEW && 'serviceWorker' in navigator && location.protocol.startsWith('http')) {
   navigator.serviceWorker.register('./sw.js')
 }

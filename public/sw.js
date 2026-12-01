@@ -17,6 +17,8 @@ self.addEventListener('activate', e => {
 self.addEventListener('fetch', e => {
   const req = e.request
   if (req.method !== 'GET' || !req.url.startsWith(self.location.origin)) return
+  // wersje testowe w podkatalogach (np. v0.6/) nie należą do tej gry – nie przechwytuj ich
+  if (/^v\d/.test(req.url.slice(self.registration.scope.length))) return
   if (req.mode === 'navigate') {
     e.respondWith(fetch(req)
       .then(res => { const copy = res.clone(); caches.open(CACHE).then(c => c.put('./index.html', copy)); return res })
