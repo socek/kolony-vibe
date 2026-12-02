@@ -13,10 +13,12 @@ import { fixRandom } from './helpers.js'
 afterEach(() => vi.restoreAllMocks())
 
 describe('drzewo technologii', () => {
-  it('ma 20 technologii wspólnych (plus scenariuszowe), każda w istniejącej gałęzi i z istniejącymi wymaganiami', () => {
+  it('ma 20 technologii wspólnych (plus scenariuszowe i Imperium), każda w istniejącej gałęzi i z istniejącymi wymaganiami', () => {
     const branches = TECH_BRANCHES.map(b => b.k)
-    expect(Object.keys(TECH).filter(k => !TECH[k].sc)).toHaveLength(20)
+    expect(Object.keys(TECH).filter(k => !TECH[k].sc && !TECH[k].imp)).toHaveLength(20)
     for (const [k, t] of Object.entries(TECH)) {
+      // technologie Imperium nie należą do drzewa (osobna lista na górze zakładki)
+      if (t.imp) { expect(t.req, k).toEqual([]); continue }
       expect(branches, k).toContain(t.g)
       for (const r of t.req) expect(TECH[r], k + ' wymaga ' + r).toBeDefined()
     }
