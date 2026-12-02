@@ -117,6 +117,10 @@ export default {
   'po.moods': 'Nastroje', 'po.base': 'Bazowo',
   'po.m.tax': 'Podatki', 'po.m.ration': 'Racje', 'po.m.rec': 'Rekreacja', 'po.m.crowd': 'Przeludnienie', 'po.m.unemp': 'Bezrobocie', 'po.m.synth': 'Syntetyczne jedzenie', 'po.m.black': 'Braki energii', 'po.m.starv': 'Głód', 'po.m.debt': 'Dług',
   // technologie
+  'rt.imp': 'TECHNOLOGIE IMPERIUM',
+  'rt.impInfo': 'Plany przekazane przez LUJ razem ze zleceniem. Nie ma ich w zwykłym drzewie technologii.',
+  'rt.impOrder': 'zlecenie LUJ: {d}',
+  'mk.impTech': 'Technologia Imperium ({d}) – nie ma jej w zwykłym drzewie; po przyjęciu zlecenia pojawi się na górze zakładki TECHNOLOGIE.',
   'rt.info': 'Laboratoria dają {n} pkt/dzień. Dodawaj technologie do kolejki – naukowcy badają je po kolei. Postęp przerwanego projektu nie przepada.',
   'rt.noLab': 'Zbuduj laboratorium, żeby prowadzić badania.', 'rt.active': 'Badana:', 'rt.nothing': 'nic', 'rt.queue': 'Kolejka:', 'rt.empty': 'pusta',
   'rt.cost': 'Koszt: {n} pkt', 'rt.progress': 'postęp {n}%', 'rt.requires': 'Wymaga:', 'rt.req': 'wymaga:', 'rt.pts': '{n} pkt', 'rt.qpos': 'KOLEJKA #{n}',

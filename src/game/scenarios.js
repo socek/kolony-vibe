@@ -191,7 +191,7 @@ export const seasonOf = s => { const f = scenarioOf(s).season; return f ? f(s) :
 
 // dostępność budynków i technologii w scenariuszu
 export const bldAvail = (s, k) => (!BLD[k].sc || BLD[k].sc.includes(scenarioOf(s).k)) && !(scenarioOf(s).ban || []).includes(k)
-export const techAvail = (s, k) => techIn({ sc: scenarioOf(s).k }, k)
+export const techAvail = (s, k) => techIn({ sc: scenarioOf(s).k, impTech: s.impTech }, k)
 
 // miejsca na budynki (tylko w scenariuszach z ograniczonym miejscem)
 export function slotsInfo(s) {

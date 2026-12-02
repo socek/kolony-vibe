@@ -1,6 +1,9 @@
 import { describe, it, expect, afterEach, vi } from 'vitest'
 import { newState, migrate } from '../../src/game/state.js'
-import { TECH, marketPrices } from '../../src/game/constants.js'
+import { TECH, IMP_TECH, marketPrices } from '../../src/game/constants.js'
+import { techAvail } from '../../src/game/scenarios.js'
+import { canQueue } from '../../src/game/research.js'
+import { calc } from '../../src/game/calc.js'
 import { makeOffer, accept, canAccept, deliver, canDeliver, tickOrders, ensureOrders } from '../../src/game/orders.js'
 import { fixRandom } from './helpers.js'
 
@@ -71,11 +74,37 @@ describe('zlecenia LUJ', () => {
     expect(canAccept(s, x.id)).toMatch(/najwyżej 3/)
   })
 
-  it('zlecenia nie dotyczą technologii z celu scenariusza (Tik-Tak: Rozciągacz Doby)', () => {
-    const s = newState('ticktock'), seen = new Set()
-    for (let i = 0; i < 400; i++) { const x = makeOffer(s); if (x.kind === 'tech') seen.add(x.tech) }
-    expect(seen.size).toBeGreaterThan(5)
-    for (const k of seen) expect(TECH[k].sc, k).toBeUndefined()
+  it('zlecenia na technologię dotyczą tylko technologii Imperium, każdej najwyżej raz w grze', () => {
+    const s = newState('ticktock'), seen = []
+    for (let i = 0; i < 400; i++) { const x = makeOffer(s); if (x.kind === 'tech') seen.push(x.tech) }
+    expect(seen.length).toBe(IMP_TECH.length)
+    expect(new Set(seen).size).toBe(seen.length)
+    for (const k of seen) expect(TECH[k].imp, k).toBe(true)
+  })
+
+  it('bez kopalń (Parapet) LUJ nie proponuje wierteł Imperium', () => {
+    const s = newState('sill'), seen = []
+    for (let i = 0; i < 400; i++) { const x = makeOffer(s); if (x.kind === 'tech') seen.push(x.tech) }
+    expect(seen).not.toContain('impDrill')
+  })
+
+  it('technologia Imperium pojawia się do badania dopiero po przyjęciu zlecenia', () => {
+    const s = newState(); s.b.lab = 1
+    expect(techAvail(s, 'impSoil')).toBe(false)
+    expect(canQueue(s, 'impSoil')).toBe(false)
+    ensureOrders(s)
+    s.ord.offers.push({ id: 7, kind: 'tech', tech: 'impSoil', days: 50, expires: s.m + 5, reward: { cr: 100, pop: 0, techpts: 0, building: null }, penalty: { kind: 'none' } })
+    expect(accept(s, 7)).toBe(true)
+    expect(s.impTech).toEqual(['impSoil'])
+    expect(techAvail(s, 'impSoil')).toBe(true)
+    expect(canQueue(s, 'impSoil')).toBe(true)
+  })
+
+  it('odkryta technologia Imperium daje swoją premię', () => {
+    const s = newState(); s.b.farm = 3
+    const before = calc(s).foodProd
+    s.impTech = ['impSoil']; s.tech.impSoil = 1
+    expect(calc(s).foodProd).toBeGreaterThan(before)
   })
 
   it('stary zapis: oferty na technologię scenariuszową znikają, przyjęte zostają', () => {

@@ -8,7 +8,7 @@ import { orderTitle, rewardText, penaltyText, canAccept, canDeliver } from '../.
 import { NB_TRADES, nbWait } from '../../game/expeditions.js'
 import { neighborTrade } from '../../store.js'
 import { daysTxt } from '../../game/format.js'
-import { RES, capOf } from '../../game/constants.js'
+import { RES, TECH, capOf } from '../../game/constants.js'
 import { fmt } from '../../game/format.js'
 import PixelIcon from '../PixelIcon.vue'
 import MeterBar from '../MeterBar.vue'
@@ -42,6 +42,7 @@ const rows = computed(() => Object.entries(RES).map(([k, r]) => {
     <div v-for="x in ord.offers" :key="x.id" class="order offer">
       <div class="row"><span>{{ t('mk.offer', { n: orderTitle(x) }) }}</span><span class="small">{{ t('mk.expires', { d: daysTxt(Math.max(1, x.expires - s.m + 1)) }) }}</span></div>
       <div class="small">{{ x.who }} – {{ x.why }}. {{ t('mk.time', { d: daysTxt(x.days) }) }} {{ t('mk.reward') }} <span class="pos">{{ rewardText(x) }}</span> · {{ t('mk.penalty') }} <span class="neg">{{ penaltyText(x) }}</span></div>
+      <div v-if="x.kind === 'tech' && TECH[x.tech] && TECH[x.tech].imp" class="small sub">{{ t('mk.impTech', { d: TECH[x.tech].d }) }}</div>
       <div class="row small"><span class="neg">{{ canAccept(s, x.id) }}</span><button :disabled="!!canAccept(s, x.id)" @click="acceptOrder(x.id)">{{ t('mk.accept') }}</button></div>
     </div>
   </div>

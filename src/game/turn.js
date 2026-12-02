@@ -1,5 +1,5 @@
 import { t } from '../i18n.js'
-import { BLD, TECH, RES, MORK, DAYS, SPEC, HUNGER_MAX, jobOn, jobName, capOf, batCapOf } from './constants.js'
+import { BLD, TECH, RES, MORK, DAYS, SPEC, HUNGER_MAX, jobOn, jobName, capOf, batCapOf, impFx } from './constants.js'
 import { calc, nextTech } from './calc.js'
 import { EVENTS, EVENT_BAD } from './events.js'
 import { mergeRep } from './report.js'
@@ -104,7 +104,7 @@ export function endTurn(s, acc, auto = {}) {
   edge('crowd', c.crowd > 0)
   if (c.crowd > 0) add('crowd')
   if (!deaths && !s.hungerDays && s.pop < c.cap) {
-    const g = Math.min(s.pop * 0.0082 * (s.mor / 60) * (s.tech.med ? 1.3 : 1) * (1 + lawFx(s, 'growth')), c.cap - s.pop)
+    const g = Math.min(s.pop * 0.0082 * (s.mor / 60) * (s.tech.med ? 1.3 : 1) * (1 + lawFx(s, 'growth')) * (1 + impFx(s, 'growth')), c.cap - s.pop)
     s.pop += g
     if (g > 0) add('born', { a: g })
   }

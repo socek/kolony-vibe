@@ -3,11 +3,12 @@ import { t } from '../../i18n.js'
 import { computed, ref, onMounted, onUnmounted, nextTick, watch } from 'vue'
 import { game, c, research, unresearch, researchFirst } from '../../store.js'
 import { TECH, TECH_BRANCHES, techReqs, techReady } from '../../game/constants.js'
-import { num } from '../../game/format.js'
+import { num, daysTxt } from '../../game/format.js'
 import { techPct, techEta, nextTech } from '../../game/calc.js'
 import { techState, canQueue, techDepth, techTabState, labMissing, TECH_STATE_CLS } from '../../game/research.js'
 import { techAvail } from '../../game/scenarios.js'
-const techKeys = () => Object.keys(TECH).filter(k => techAvail(game.s, k))
+// zwykłe drzewo – bez technologii Imperium (te są osobno, na górze zakładki)
+const techKeys = () => Object.keys(TECH).filter(k => !TECH[k].imp && techAvail(game.s, k))
 import MeterBar from '../MeterBar.vue'
 
 const s = computed(() => game.s)
@@ -49,6 +50,11 @@ const layout = computed(() => {
   return pos
 })
 
+// technologie Imperium odblokowane zleceniami LUJ, z terminem zlecenia (jeśli jeszcze trwa)
+const impList = computed(() => (s.value.impTech || []).filter(k => TECH[k] && techAvail(s.value, k)).map(k => {
+  const o = ((s.value.ord && s.value.ord.active) || []).find(x => x.kind === 'tech' && x.tech === k)
+  return { k, left: o ? o.deadline - s.value.m : null }
+}))
 const queueList = computed(() => (s.value.rq || []).map(k => TECH[k].n))
 const selInfo = computed(() => sel.value && info(sel.value))
 // zamykanie okienka z opisem klawiszem Esc
@@ -109,6 +115,16 @@ onUnmounted(() => ro && ro.disconnect())
 </script>
 
 <template>
+  <!-- technologie Imperium (zlecenia LUJ) – na górze zakładki, poza zwykłym drzewem -->
+  <div v-if="impList.length" class="card timp" data-imp>
+    <div class="t">{{ t('rt.imp') }}</div>
+    <div class="small">{{ t('rt.impInfo') }}</div>
+    <button v-for="x in impList" :key="x.k" :data-tech="x.k" class="tblock tlist" :class="[info(x.k).state, { sel: sel === x.k }]" @click="sel = sel === x.k ? null : x.k">
+      <span class="tname">{{ TECH[x.k].n }}</span>
+      <span class="tmeta">{{ TECH[x.k].d }} · {{ t('rt.pts', { n: TECH[x.k].c }) }} · {{ info(x.k).qpos ? t('rt.qpos', { n: info(x.k).qpos }) : STATE_TXT[info(x.k).state] }}<template v-if="x.left !== null && info(x.k).state !== 'done'"> · <span :class="x.left < 5 ? 'neg' : 'warn'">{{ t('rt.impOrder', { d: daysTxt(Math.max(1, x.left + 1)) }) }}</span></template></span>
+      <MeterBar v-if="info(x.k).state !== 'done' && info(x.k).pct > 0" :value="info(x.k).pct" :max="100" />
+    </button>
+  </div>
   <div v-if="tstate && tstate !== 'nolab'" class="card tstatus" :class="TECH_STATE_CLS[tstate]" data-tstatus>{{ t('tab.tech.' + tstate, { n: labMissing(c) }) }}</div>
   <div class="small">
     {{ t('rt.info', { n: num(c.resProd) }) }}

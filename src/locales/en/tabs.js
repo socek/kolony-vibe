@@ -117,6 +117,10 @@ export default {
   'po.moods': 'Moods', 'po.base': 'Base',
   'po.m.tax': 'Taxes', 'po.m.ration': 'Rations', 'po.m.rec': 'Recreation', 'po.m.crowd': 'Overcrowding', 'po.m.unemp': 'Unemployment', 'po.m.synth': 'Synthetic food', 'po.m.black': 'Power shortages', 'po.m.starv': 'Famine', 'po.m.debt': 'Debt',
   // technologies
+  'rt.imp': 'IMPERIAL TECHNOLOGIES',
+  'rt.impInfo': 'Plans handed over by the HUU together with an order. They are not in the regular technology tree.',
+  'rt.impOrder': 'HUU order: {d}',
+  'mk.impTech': 'Imperial technology ({d}) – not in the regular tree; once you accept the order it appears at the top of the TECHNOLOGY tab.',
   'rt.info': 'Labs produce {n} pts/day. Add technologies to the queue – scientists research them one by one. Progress on an interrupted project is not lost.',
   'rt.noLab': 'Build a laboratory to do research.', 'rt.active': 'Researching:', 'rt.nothing': 'nothing', 'rt.queue': 'Queue:', 'rt.empty': 'empty',
   'rt.cost': 'Cost: {n} pts', 'rt.progress': 'progress {n}%', 'rt.requires': 'Requires:', 'rt.req': 'requires:', 'rt.pts': '{n} pts', 'rt.qpos': 'QUEUE #{n}',

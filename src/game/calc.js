@@ -1,5 +1,5 @@
 import { t } from '../i18n.js'
-import { BLD, TECH, MAINT, INFRA, JOBS, HUNGER_MAX, SPEC, SPEC_REQ, SPEC_BONUS, techIn, PWR_ORDER, pwrOrder, plimOf, jobOrder, limOf, jobOn, capOf, batCapOf, houseCapOf } from './constants.js'
+import { BLD, TECH, MAINT, INFRA, JOBS, HUNGER_MAX, SPEC, SPEC_REQ, SPEC_BONUS, techIn, impFx, PWR_ORDER, pwrOrder, plimOf, jobOrder, limOf, jobOn, capOf, batCapOf, houseCapOf } from './constants.js'
 import { daysTxt } from './format.js'
 import { depTotal } from './expeditions.js'
 import { condMul, repairNeed, REPAIR_PER_WORKER } from './wear.js'
@@ -86,7 +86,7 @@ export function calc(s) {
     M[k] *= 1 + lawFx(s, 'eff')
   }
   // punkty napraw dziennie (inżynierowie naprawiają szybciej)
-  const repairPts = wNeed.repair * (M.repair || 0) / Math.max(af, 0.01) * REPAIR_PER_WORKER
+  const repairPts = wNeed.repair * (M.repair || 0) / Math.max(af, 0.01) * REPAIR_PER_WORKER * (1 + impFx(s, 'repair'))
 
   // budowniczowie trafiają na place budowy w kolejności kolejki, każdy plac najwyżej do swojego limitu
   const builders = wNeed.build * E.build, bMul = E.build > 0 ? M.build / E.build : 1
@@ -108,7 +108,7 @@ export function calc(s) {
   // i zużywa prąd proporcjonalnie do wykorzystania (nieużywany – wcale)
   const synthPot = out('synth'), synthUse = synthPot > 0 ? Math.min(1, Math.max(0, foodCons - otherFood) / synthPot) : 0
   const e = needed > 0 ? Math.min(1, workforce / needed) : 1
-  const enProd = (out('power') + out('power2')) * sea.solar + out('geo') // słońce zależy od pory roku
+  const enProd = ((out('power') + out('power2')) * sea.solar + out('geo')) * (1 + impFx(s, 'en')) // słońce zależy od pory roku
 
   // Prąd: najpierw ogrzewanie i infrastruktura (mieszkania, chłodnie, osłony…), potem odbiorcy w kolejności gracza,
   // każdy typ najwyżej dla tylu budynków, ile ustawiono w zakładce ELEKTRYCZNOŚĆ.
@@ -134,9 +134,9 @@ export function calc(s) {
   const f = enNeed > 0 ? enDone / enNeed : 1
   const pOut = k => out(k) * (P[k] ?? 1)
   const synthFood = synthPot * synthUse * (P.synth ?? 1)
-  const foodProd = (pOut('farm') + pOut('farm2')) * sea.food * (mods.farmMul || 1) + pOut('kelp') + huntFood + synthFood
-  const minPot = pOut('mine') + pOut('mine2'), deps = depTotal(s), minProd = Math.min(minPot, deps), resProd = pOut('lab') * (1 + lawFx(s, 'res'))
-  const taxInc = s.pop * s.tax * 0.0167 * (1 + lawFx(s, 'tax')), trade = pOut('port'), maint = nb * MAINT + lawFx(s, 'cr')
+  const foodProd = (pOut('farm') + pOut('farm2')) * sea.food * (mods.farmMul || 1) * (1 + impFx(s, 'farm')) + pOut('kelp') + huntFood + synthFood
+  const minPot = (pOut('mine') + pOut('mine2')) * (1 + impFx(s, 'min')), deps = depTotal(s), minProd = Math.min(minPot, deps), resProd = pOut('lab') * (1 + lawFx(s, 'res')) * (1 + impFx(s, 'res'))
+  const taxInc = s.pop * s.tax * 0.0167 * (1 + lawFx(s, 'tax')) * (1 + impFx(s, 'tax')), trade = pOut('port'), maint = nb * MAINT + lawFx(s, 'cr')
   const unemp = avail
   const foodAfter = s.food + foodProd - foodCons
   const shortRatio = foodAfter < 0 && foodCons > 0 ? Math.min(1, -foodAfter / foodCons) : 0
@@ -157,7 +157,7 @@ export function calc(s) {
   const faunaRed = 1 - Math.pow(0.7, (b.fence || 0) * (M.fence || 0) * P.fence), tameRate = (b.pen || 0) * (E.pen || 0) * P.pen * 0.2
   const tameMor = Math.min(10, (s.tamed || 0) * 0.2), iceProd = pOut('icefac')
   const robDef = mechs * MECH_DEF + drones * DRONE_DEF
-  const def = ((b.gun || 0) * M.gun * P.gun * (t.targeting ? 1.5 : 1) + robDef) * (1 + lawFx(s, 'def')), defRed = 1 - Math.pow(0.75, def)
+  const def = ((b.gun || 0) * M.gun * P.gun * (t.targeting ? 1.5 : 1) + robDef) * (1 + lawFx(s, 'def')) * (1 + impFx(s, 'def')), defRed = 1 - Math.pow(0.75, def)
   // przeludnienie: −2 morale od razu, do tego 0,7 pkt za każdy 1% ponad pojemność modułów (najwyżej −45)
   const crowd = s.pop > cap + 0.5 ? Math.min(45, 2 + (s.pop - cap) / Math.max(cap, 1) * 70) : 0
   const unempPen = s.pop > 0 ? unemp / s.pop * 30 : 0, black = (1 - f) * 30, starv = shortRatio * 40

@@ -1,4 +1,4 @@
-import { BLD, TECH, techReady, techIn, houseCapOf } from './constants.js'
+import { BLD, TECH, IMP_TECH, techReady, techIn, houseCapOf } from './constants.js'
 import { t, localize } from '../i18n.js'
 import { lawFx } from './laws.js'
 
@@ -21,6 +21,7 @@ const repMul = s => 0.5 + (s.ord ? s.ord.rep : 50) / 100 // reputacja 0..100 →
 
 export function ensureOrders(s) {
   if (!s.ord) s.ord = { rep: 50, next: 15, offers: [], active: [], seq: 0 }
+  if (!s.ord.impUsed) s.ord.impUsed = []
   return s.ord
 }
 
@@ -30,9 +31,10 @@ export function makeOffer(s) {
   const kinds = ['food', 'min', 'people', 'tech', ...(s.b.port ? ['energy'] : [])]
   let kind = pick(kinds), tech = null
   if (kind === 'tech') {
-    // bez technologii scenariuszowych – to droga do celu scenariusza (np. Rozciągacz Doby), za którą LUJ nie powinna płacić
-    tech = pick(Object.keys(TECH).filter(k => techIn(s, k) && !TECH[k].sc && !s.tech[k] && k !== s.rs)) || null
-    if (!tech) kind = 'food'
+    // tylko technologie Imperium, których nie ma w zwykłym drzewie – każda najwyżej raz w grze
+    tech = pick(impOffer(s)) || null
+    if (tech) o.impUsed.push(tech)
+    else kind = 'food'
   }
   const amount = { food: R(120 * scale / 10) * 10, min: R(100 * scale / 10) * 10, energy: R(80 * scale / 10) * 10, people: R(5 + 5 * scale), tech: 0 }[kind]
   const days = kind === 'tech' ? 40 + R(rnd() * 30) : 15 + R(rnd() * 20)
@@ -48,6 +50,9 @@ export function makeOffer(s) {
   o.offers.push(offer)
   return offer
 }
+
+// technologie Imperium, które LUJ może jeszcze zaproponować w tej grze (pasujące do scenariusza, jeszcze nie proponowane)
+export const impOffer = s => IMP_TECH.filter(k => techIn({ sc: s.sc, impTech: [k] }, k) && !(s.ord && s.ord.impUsed || []).includes(k) && !s.tech[k])
 
 export const orderTitle = x => x.kind === 'tech' ? t('ord.techTitle', { n: TECH[x.tech].n }) : ORDER_KINDS[x.kind].n + ': ' + x.amount + ' ' + ORDER_KINDS[x.kind].what
 
@@ -75,6 +80,8 @@ export function accept(s, id) {
   o.offers = o.offers.filter(y => y.id !== id)
   x.deadline = s.m + x.days
   o.active.push(x)
+  // technologia Imperium staje się dostępna w zakładce TECHNOLOGIE (zostaje też po niewykonaniu zlecenia)
+  if (x.kind === 'tech' && TECH[x.tech].imp && !(s.impTech || []).includes(x.tech)) s.impTech = [...(s.impTech || []), x.tech]
   return true
 }
 

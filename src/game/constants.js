@@ -55,6 +55,9 @@ export const TECH_BRANCHES = [
   { k: 'exp', color: 'var(--white)' },
   { k: 'trade', color: 'var(--text)' }
 ]
+// Technologie Imperium (imp): nie ma ich w drzewie. Pojawiają się tylko przez zlecenie LUJ na technologię
+// (orders.js) – po przyjęciu zlecenia trafiają do s.impTech i na górę zakładki TECHNOLOGIE.
+// Każda może być zaproponowana najwyżej raz w grze. fx – premie (impFx), np. farm: 0.2 = +20% plonów z farm.
 
 // Technologie: g – gałąź, c – koszt w punktach badań, req – wymagane technologie, d – efekt
 export const TECH = {
@@ -80,8 +83,19 @@ export const TECH = {
   chrono2: { g: 'ind', c: 180, req: ['chrono1', 'auto'], sc: ['ticktock'] },
   stretch: { g: 'ind', c: 300, req: ['chrono2', 'med'], sc: ['ticktock'] },
   exchange: { g: 'trade', c: 60, req: [] },
-  propa: { g: 'trade', c: 80, req: ['exchange', 'holo'] }
+  propa: { g: 'trade', c: 80, req: ['exchange', 'holo'] },
+  impSoil: { g: 'imp', imp: true, c: 110, req: [], fx: { farm: 0.2 } },
+  impFusion: { g: 'imp', imp: true, c: 130, req: [], fx: { en: 0.2 } },
+  impDrill: { g: 'imp', imp: true, c: 120, req: [], fx: { min: 0.25 }, nosc: ['sill'] },
+  impArchive: { g: 'imp', imp: true, c: 140, req: [], fx: { res: 0.2 } },
+  impTax: { g: 'imp', imp: true, c: 100, req: [], fx: { tax: 0.2 } },
+  impAlloy: { g: 'imp', imp: true, c: 110, req: [], fx: { repair: 0.4 } },
+  impCradle: { g: 'imp', imp: true, c: 120, req: [], fx: { growth: 0.25 } },
+  impGuard: { g: 'imp', imp: true, c: 120, req: [], fx: { def: 0.3 } }
 }
+export const IMP_TECH = Object.keys(TECH).filter(k => TECH[k].imp)
+// suma premii odkrytych technologii Imperium dla danego klucza (0, gdy żadnej)
+export const impFx = (s, key) => IMP_TECH.reduce((a, k) => a + ((s.tech && s.tech[k] && TECH[k].fx[key]) || 0), 0)
 
 export const RES = { food: { base: 4 }, min: { base: 6 } }
 // Ceny w Imperium: stacja handlowa i giełda poprawiają obie strony o 5%, ale zakup zawsze zostaje droższy od sprzedaży
@@ -146,7 +160,8 @@ export const HOUSE_CAP = 60
 export const houseCapOf = s => (s.b.house || 0) * HOUSE_CAP * (s.tech.stack ? 1.5 : 1)
 // czy technologia istnieje w scenariuszu tej gry (część technologii jest tylko w wybranych scenariuszach)
 // technologia jest w scenariuszu: sc – tylko w tych scenariuszach, nosc – nie w tych (np. bez budynku, który odblokowuje)
-export const techIn = (s, k) => { const x = TECH[k], sc = s.sc || 'moon'; return (!x.sc || x.sc.includes(sc)) && !(x.nosc || []).includes(sc) }
+// technologia Imperium – dopiero po przyjęciu zlecenia LUJ (s.impTech)
+export const techIn = (s, k) => { const x = TECH[k], sc = s.sc || 'moon'; return (!x.sc || x.sc.includes(sc)) && !(x.nosc || []).includes(sc) && (!x.imp || (s.impTech || []).includes(k)) }
 // wymagania liczące się w tym scenariuszu – technologii nieobecnych w scenariuszu nie trzeba badać
 export const techReqs = (s, k) => TECH[k].req.filter(r => techIn(s, r))
 // czy wszystkie wymagania technologii są odkryte
