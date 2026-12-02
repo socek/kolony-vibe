@@ -239,3 +239,4 @@ html[data-contrast] .dhandle{border:1px solid #fff}
 .rlog p:last-child{border-bottom:0}
 .rlog p::before{content:none}
 .rlog p .ic{flex:none;width:1.05em;height:1.05em;margin:.08em 0 0}
+.inbuild{text-align:right;margin-top:2px}
