@@ -1,7 +1,8 @@
 <script setup>
 import { t } from '../../i18n.js'
 import { computed, ref, onMounted, onUnmounted, nextTick, watch } from 'vue'
-import { game, c, research, unresearch, researchFirst } from '../../store.js'
+import { game, c, research, unresearch, researchFirst, chooseProject } from '../../store.js'
+import { PROJECTS, PATENT_CR, projAvail, optLevel, optCost, optPct } from '../../game/projects.js'
 import { TECH, TECH_BRANCHES, techReqs, techReady } from '../../game/constants.js'
 import { num, daysTxt } from '../../game/format.js'
 import { techPct, techEta, nextTech } from '../../game/calc.js'
@@ -123,6 +124,16 @@ onUnmounted(() => ro && ro.disconnect())
       <span class="tname">{{ TECH[x.k].n }}</span>
       <span class="tmeta">{{ TECH[x.k].d }} · {{ t('rt.pts', { n: TECH[x.k].c }) }} · {{ info(x.k).qpos ? t('rt.qpos', { n: info(x.k).qpos }) : STATE_TXT[info(x.k).state] }}<template v-if="x.left !== null && info(x.k).state !== 'done'"> · <span :class="x.left < 5 ? 'neg' : 'warn'">{{ t('rt.impOrder', { d: daysTxt(Math.max(1, x.left + 1)) }) }}</span></template></span>
       <MeterBar v-if="info(x.k).state !== 'done' && info(x.k).pct > 0" :value="info(x.k).pct" :max="100" />
+    </button>
+  </div>
+  <!-- całe drzewo zbadane: projekty laboratoriów (patenty albo powtarzalne optymalizacje) -->
+  <div v-if="c.labIdle || s.proj" class="card tproj" data-proj>
+    <div class="t">{{ t('proj.title') }}</div>
+    <div class="small">{{ t('proj.info') }}</div>
+    <button v-for="k in PROJECTS.filter(k => projAvail(s, k))" :key="k" :data-project="k" class="tblock tlist" :class="{ sel: s.proj === k }" @click="chooseProject(k)">
+      <span class="tname">{{ t('proj.' + k + '.n') }}<template v-if="k !== 'patent' && optLevel(s, k)"> · {{ t('proj.level', { n: optLevel(s, k) }) }}</template><template v-if="s.proj === k"> · <span class="warn">{{ t('proj.active') }}</span></template></span>
+      <span class="tmeta">{{ t('proj.' + k + '.d', { n: PATENT_CR }) }} · <template v-if="k === 'patent'">{{ t('proj.perDay', { n: Math.round(c.resProd * PATENT_CR) }) }}</template><template v-else>{{ t('proj.cost', { n: optCost(s, k) }) }}</template></span>
+      <MeterBar v-if="k !== 'patent' && optPct(s, k) > 0" :value="optPct(s, k)" :max="100" />
     </button>
   </div>
   <div v-if="tstate && tstate !== 'nolab'" class="card tstatus" :class="TECH_STATE_CLS[tstate]" data-tstatus>{{ t('tab.tech.' + tstate, { n: labMissing(c) }) }}</div>

@@ -57,7 +57,7 @@ export const TECH_BRANCHES = [
 ]
 // Technologie Imperium (imp): nie ma ich w drzewie. Pojawiają się tylko przez zlecenie LUJ na technologię
 // (orders.js) – po przyjęciu zlecenia trafiają do s.impTech i na górę zakładki TECHNOLOGIE.
-// Każda może być zaproponowana najwyżej raz w grze. fx – premie (impFx), np. farm: 0.2 = +20% plonów z farm.
+// Każda może być zaproponowana najwyżej raz w grze. fx – premie (techFx), np. farm: 0.2 = +20% plonów z farm.
 
 // Technologie: g – gałąź, c – koszt w punktach badań, req – wymagane technologie, d – efekt
 export const TECH = {
@@ -94,8 +94,18 @@ export const TECH = {
   impGuard: { g: 'imp', imp: true, c: 120, req: [], fx: { def: 0.3 } }
 }
 export const IMP_TECH = Object.keys(TECH).filter(k => TECH[k].imp)
-// suma premii odkrytych technologii Imperium dla danego klucza (0, gdy żadnej)
-export const impFx = (s, key) => IMP_TECH.reduce((a, k) => a + ((s.tech && s.tech[k] && TECH[k].fx[key]) || 0), 0)
+// Optymalizacje – projekty laboratoriów po zbadaniu całego drzewa (src/game/projects.js): każdy poziom
+// daje per premii w dziedzinie fx, koszt kolejnego poziomu rośnie o połowę (c – koszt pierwszego)
+export const OPT = {
+  optFarm: { fx: 'farm', per: 0.03, c: 80 },
+  optEn: { fx: 'en', per: 0.03, c: 80 },
+  optMin: { fx: 'min', per: 0.03, c: 80, nosc: ['sill'] },
+  optRepair: { fx: 'repair', per: 0.05, c: 60 },
+  optDef: { fx: 'def', per: 0.05, c: 70 }
+}
+// suma premii z odkrytych technologii Imperium i poziomów optymalizacji dla danego klucza (0, gdy żadnych)
+export const techFx = (s, key) => IMP_TECH.reduce((a, k) => a + ((s.tech && s.tech[k] && TECH[k].fx[key]) || 0), 0) +
+  Object.keys(OPT).reduce((a, k) => a + (OPT[k].fx === key ? ((s.opt && s.opt[k]) || 0) * OPT[k].per : 0), 0)
 
 export const RES = { food: { base: 4 }, min: { base: 6 } }
 // Ceny w Imperium: stacja handlowa i giełda poprawiają obie strony o 5%, ale zakup zawsze zostaje droższy od sprzedaży

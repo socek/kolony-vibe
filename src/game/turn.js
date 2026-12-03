@@ -1,5 +1,5 @@
 import { t } from '../i18n.js'
-import { BLD, TECH, RES, MORK, DAYS, SPEC, HUNGER_MAX, jobOn, jobName, capOf, batCapOf, impFx } from './constants.js'
+import { BLD, TECH, RES, MORK, DAYS, SPEC, HUNGER_MAX, jobOn, jobName, capOf, batCapOf, techFx } from './constants.js'
 import { calc, nextTech } from './calc.js'
 import { EVENTS, EVENT_BAD } from './events.js'
 import { mergeRep } from './report.js'
@@ -20,6 +20,7 @@ import { runEmp } from './empireTrade.js'
 import { tickRobots } from './robots.js'
 import { syncCond, tickWear } from './wear.js'
 import { applyDemolish } from './demolish.js'
+import { tickProject } from './projects.js'
 import { trackStats, bumpStat } from './badges.js'
 
 export function clampStore(s) {
@@ -78,7 +79,7 @@ export function endTurn(s, acc, auto = {}) {
   for (const n of extract(s, c.minProd)) { note('Wyczerpano: ' + n + '.', 'warn', null, 'min'); stops.add('depleted') }
   edge('nodep', s.b.mine > 0 && !s.dep.length)
   if (s.b.mine > 0 && !s.dep.length) add('nodep')
-  s.cr += c.taxInc + c.trade - c.maint
+  s.cr += c.taxInc + c.trade - c.maint + c.patentInc
   s.mor += (c.mt - s.mor) * MORK
 
   // postęp budowy
@@ -105,7 +106,7 @@ export function endTurn(s, acc, auto = {}) {
   edge('crowd', c.crowd > 0)
   if (c.crowd > 0) add('crowd')
   if (!deaths && !s.hungerDays && s.pop < c.cap) {
-    const g = Math.min(s.pop * 0.0082 * (s.mor / 60) * (s.tech.med ? 1.3 : 1) * (1 + lawFx(s, 'growth')) * (1 + impFx(s, 'growth')), c.cap - s.pop)
+    const g = Math.min(s.pop * 0.0082 * (s.mor / 60) * (s.tech.med ? 1.3 : 1) * (1 + lawFx(s, 'growth')) * (1 + techFx(s, 'growth')), c.cap - s.pop)
     s.pop += g
     if (g > 0) add('born', { a: g })
   }
@@ -171,6 +172,13 @@ export function endTurn(s, acc, auto = {}) {
       stops.add('research'); s.tech[k] = 1; delete s.rp[k]; s.rs = null
       nextResearch(s)
       note(t('turn.researched', { n: tc.n, d: tc.d, next: s.rs ? TECH[s.rs].n : null }), 'pos', s.rs ? null : t('turn.researchedTip'), 'res'); beep(990, 0.15)
+    }
+  } else if (c.labIdle && c.resProd > 0) {
+    // całe drzewo zbadane: laboratoria pracują nad wybranym projektem (patenty liczą się wyżej, w kredytach)
+    if (!s.proj) add('noproj')
+    else if (s.proj !== 'patent') {
+      const lvl = tickProject(s, c.resProd)
+      if (lvl) { stops.add('research'); note(t('turn.optDone', { n: t('proj.' + s.proj + '.n'), l: lvl }), 'pos', null, 'res'); beep(990, 0.15) }
     }
   } else if (!s.rs && c.resProd > 0 && nextTech(s)) add('nores')
   edge('nores', !s.rs && c.resProd > 0 && nextTech(s))

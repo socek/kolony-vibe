@@ -61,6 +61,8 @@ export default {
     if (v.rb > 0) a.push('sold the colony ' + v.rb + ' ' + enForm(v.rb, 'robot', 'robots'))
     return (a.length ? 'The trade ship ' + a.join(', ') + ' (' + c + R(Math.abs(v.cr)) + ' cr).' : 'The trade ship came back empty.') },
   'rep.shipIn': ({ v, d }, t) => (v._l ? 'A ' + t('sh.n.' + v._l).toLowerCase() + ' arrived' : 'A shuttle arrived') + (d > 1 ? ' (' + d + ' times)' : '') + ' – a ' + v._h + ' t hold' + (v._p ? ', with ' + v._p + ' ' + enForm(v._p, 'person', 'people') + ' aboard who want to settle' : '') + '.', 'rep.shipIn.tip': 'Trade and invite colonists in the SHIP tab until the end of the day.',
+  'rep.noproj': (p, t) => 'The labs have no project' + dd(p.d, t) + '.', 'rep.noproj.tip': 'All technologies researched – choose a lab project in the TECHNOLOGIES tab.',
+  'turn.optDone': '{n} – level {l} reached.',
   'rep.nores': (p, t) => 'The labs have no project' + dd(p.d, t) + '.', 'rep.nores.tip': 'Choose a technology in the TECHNOLOGIES tab.',
   'rep.dayPrefix': 'Day {d}: ', 'rep.calmDay': 'A quiet day in the colony.', 'rep.calmDays': 'Quiet days in the colony.',
 

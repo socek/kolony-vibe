@@ -61,6 +61,8 @@ export default {
     if (v.rb > 0) a.push('sprzedał kolonii ' + v.rb + ' ' + plForm(v.rb, 'robota', 'roboty', 'robotów'))
     return (a.length ? 'Statek handlowy ' + a.join(', ') + ' (' + c + R(Math.abs(v.cr)) + ' kr).' : 'Statek handlowy wrócił pusty.') },
   'rep.shipIn': ({ v, d }, t) => (v._l ? 'Przyleciał ' + t('sh.n.' + v._l).toLowerCase() : 'Przyleciał wahadłowiec') + (d > 1 ? ' (' + d + ' razy)' : '') + ' – ładownia ' + v._h + ' t' + (v._p ? ', na pokładzie ' + v._p + ' ' + plForm(v._p, 'chętny', 'chętnych', 'chętnych') + ' do osiedlenia się' : '') + '.', 'rep.shipIn.tip': 'Handluj i zaproś kolonistów w zakładce STATEK do końca dnia.',
+  'rep.noproj': (p, t) => 'Laboratoria nie mają projektu' + dd(p.d, t) + '.', 'rep.noproj.tip': 'Wszystkie technologie zbadane – wybierz projekt laboratoriów w zakładce TECHNOLOGIE.',
+  'turn.optDone': '{n} – osiągnięto poziom {l}.',
   'rep.nores': (p, t) => 'Laboratoria nie mają projektu' + dd(p.d, t) + '.', 'rep.nores.tip': 'Wybierz technologię w zakładce TECHNOLOGIE.',
   'rep.dayPrefix': 'Dzień {d}: ', 'rep.calmDay': 'Spokojny dzień w kolonii.', 'rep.calmDays': 'Spokojne dni w kolonii.',
   // powody zatrzymania przewijania i podpowiedzi samouczka

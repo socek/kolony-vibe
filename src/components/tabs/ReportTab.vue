@@ -72,7 +72,7 @@ const depDays = computed(() => c.value.minProd > 0 ? Math.floor(c.value.deps / c
       <span><SignedNum :n="c.minProd" /> t <span class="small" :class="{ neg: !s.dep.length && s.b.mine, warn: depDays !== null && depDays < 30 }">({{ s.dep.length ? t('rp.deps', { t: fmt(c.deps), d: depDays !== null ? daysTxt(depDays) : null }) : t('rp.noDeps') }})</span></span>
     </div>
     <div v-if="s.exp.length" class="row"><span><PixelIcon name="exp" />{{ t('tab.wyprawy') }}</span><span>{{ t('rp.exp', { n: s.exp.length }) }} <span class="small">({{ t('rp.expBack', { d: daysTxt(Math.min(...s.exp.map(x => x.left))) }) }})</span></span></div>
-    <div class="row"><span><PixelIcon name="cr" />{{ t('tile.cr') }}</span><span><SignedNum :n="c.taxInc + c.trade - c.maint" /> <span class="small">({{ t('rp.money', { tax: R(c.taxInc), trade: c.trade ? R(c.trade) : null, maint: c.maint }) }})</span></span></div>
+    <div class="row"><span><PixelIcon name="cr" />{{ t('tile.cr') }}</span><span><SignedNum :n="c.taxInc + c.trade + c.patentInc - c.maint" /> <span class="small">({{ t('rp.money', { tax: R(c.taxInc), trade: c.trade ? R(c.trade) : null, pat: c.patentInc ? R(c.patentInc) : null, maint: c.maint }) }})</span></span></div>
     <div class="row">
       <span><PixelIcon name="res" />{{ t('tile.res') }}</span>
       <span v-if="s.rs"><span class="pos">+{{ num(c.resProd / TECH[s.rs].c * 100) }}%</span> <span class="small">({{ TECH[s.rs].n }}: {{ Math.floor(techPct(s, s.rs)) }}%, {{ techEta(s, s.rs, c) }})</span></span>
