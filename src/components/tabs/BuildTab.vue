@@ -1,7 +1,8 @@
 <script setup>
 import { t } from '../../i18n.js'
 import { computed } from 'vue'
-import { game, c, build, demolish, cancelSite, siteTo, siteShift, siteLimit } from '../../store.js'
+import { game, c, build, demolish, undoDemolishB, cancelSite, siteTo, siteShift, siteLimit } from '../../store.js'
+import { canDemolish, demPending } from '../../game/demolish.js'
 import { useDragList } from '../../dragList.js'
 import { siteIds } from '../../game/jobs.js'
 import { BLD, BLD_GROUPS, TECH, MAINT } from '../../game/constants.js'
@@ -46,12 +47,13 @@ const rowOf = computed(() => Object.fromEntries(Object.entries(BLD).map(([k, b])
     <div class="row">
       <span class="t"><PixelIcon :name="r.k" />{{ r.b.n }} ×{{ s.b[r.k] }}</span>
       <span>
-        <button :disabled="!s.b[r.k]" :title="t('bt.demolish')" @click="demolish(r.k)">−</button>
+        <button :disabled="!canDemolish(s, r.k)" :title="t('bt.demolishTip')" :aria-label="t('bt.demolish')" @click="demolish(r.k)">−</button>
         <button :disabled="!r.can" @click="build(r.k)">{{ t('bt.build') }}</button>
       </span>
     </div>
     <!-- ile jest w budowie: w osobnej linii pod przyciskiem BUDUJ -->
     <div v-if="r.n" class="small warn inbuild">{{ t('bt.inBuild', { n: r.n }) }}</div>
+    <div v-if="demPending(s, r.k)" class="small neg inbuild" data-dem>{{ t('bt.demPending', { n: demPending(s, r.k) }) }} <button class="mini" @click="undoDemolishB(r.k)">{{ t('bt.undo') }}</button></div>
     <div class="small">
       {{ r.b.d }} · {{ t('bt.cost', { cr: r.b.cr, mi: r.b.mi }) }} · {{ r.b.w > 0 && r.b.w < 1 ? t('bt.workersPer', { n: Math.round(1 / r.b.w) }) : t('bt.workers', { n: r.b.w }) }} · {{ t('bt.energy', { n: num(r.b.en) }) }} · {{ t('bt.time', { d: daysTxt(Math.ceil(r.b.bt / r.b.crew)), n: r.b.crew }) }}<template v-if="r.b.max"> · {{ t('bt.max', { n: r.b.max }) }}</template>
     </div>

@@ -124,6 +124,7 @@ export default {
   'hint.exp.t': 'An expedition has returned',
   'hint.exp.d': 'Expeditions search for the chosen target, but sometimes they find something else. Soldiers in the team lower the risk of losses, and engineers increase the gain.',
   // game day: messages, game over, start
+  'turn.demolished': 'Demolished: {n}.',
   'turn.hungerEnd': 'The famine is over – the colonists are eating their fill again.', 'turn.built': '★ Construction completed: {n}.',
   'turn.collapsed': 'A building collapsed from old age: {n}. It has to be built again from scratch.', 'turn.auto': '(automatic answer)',
   'turn.waiting': '★ {n} – waiting for your decision.',

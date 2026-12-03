@@ -241,3 +241,4 @@ html[data-contrast] .dhandle{border:1px solid #fff}
 .rlog p .ic{flex:none;width:1.05em;height:1.05em;margin:.08em 0 0}
 .inbuild{text-align:right;margin-top:2px}
 .timp{border-color:var(--yellow)}.timp .tblock{margin-top:6px}
+button.mini{padding:1px 6px;font-size:.9em;margin-left:6px}

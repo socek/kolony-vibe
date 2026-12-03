@@ -20,6 +20,9 @@ export default {
   'rp.morale': '{a}% → {b}%; przy obecnych warunkach ustali się na {c}%',
   // budowa
   'bt.info': 'Zapłacone budynki trafiają na plac budowy (lista na dole). Im więcej budowniczych, tym szybciej powstają – ich liczbę ustalasz kolejnością i limitem w zakładce PRACOWNICY. Wolni budowniczowie trafiają najpierw na pierwszy plac w kolejce. Utrzymanie: {m} kr/dzień za budynek.',
+  'bt.demolishTip': 'Rozbierz: najpierw anuluje zaplanowaną budowę, potem trwającą, na końcu rozbiera budynek z końcem dnia',
+  'bt.demPending': '−{n} do rozbiórki z końcem dnia',
+  'bt.undo': 'COFNIJ',
   'bt.slots': 'Miejsca na budynki', 'bt.inBuild': '+{n} w budowie', 'bt.demolish': 'Rozbierz', 'bt.build': 'BUDUJ',
   'bt.cost': 'koszt {cr} kr, {mi} t min.', 'bt.workers': '{n} prac.', 'bt.workersPer': '1 prac. na {n} budynki', 'bt.energy': '{n} kWh/dzień',
   'bt.time': 'budowa {d} przy {n} budowniczych', 'bt.max': 'maks. {n}', 'bt.cond': 'stan: {n}%', 'bt.eff': 'sprawność {n}%',

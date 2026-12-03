@@ -19,6 +19,7 @@ import { shipDepart, tickShipArrival, shipOf } from './market.js'
 import { runEmp } from './empireTrade.js'
 import { tickRobots } from './robots.js'
 import { syncCond, tickWear } from './wear.js'
+import { applyDemolish } from './demolish.js'
 import { trackStats, bumpStat } from './badges.js'
 
 export function clampStore(s) {
@@ -157,6 +158,9 @@ export function endTurn(s, acc, auto = {}) {
   // szpitale z dzisiaj wpływają na jutrzejszą liczbę zdolnych do pracy; choroby mijają
   s.hospRed = c.hospRed
   s.synthMor = c.synthMor // kara morale za syntetyczne jedzenie (do rozbicia „zdolnych do pracy”)
+  // rozbiórki zlecone w ciągu dnia – dopiero z końcem tury, żeby gracz mógł je cofnąć
+  for (const [k, n] of applyDemolish(s)) note(t('turn.demolished', { n: BLD[k].n + (n > 1 ? ' ×' + n : '') }), '', null, ICONS[k] ? k : 'build')
+  syncCond(s)
   if (s.sick > 0) s.sick = Math.max(0, s.sick - 1)
   s.mor = Math.max(0, Math.min(100, s.mor)); s.pop = Math.max(0, s.pop); s.energy = Math.min(s.energy, batCapOf(s))
   { const l = clampStore(s); edge('loss', l.food >= 1 || l.min >= 1); if (l.food > 0 || l.min > 0) add('loss', { f: l.food, m: l.min }) }

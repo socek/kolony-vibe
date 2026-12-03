@@ -20,6 +20,9 @@ export default {
   'rp.morale': '{a}% → {b}%; under current conditions it will settle at {c}%',
   // build
   'bt.info': 'Paid-for buildings go to a construction site (list at the bottom). The more builders, the faster they rise – set their number with the job order and limit in the WORKERS tab. Free builders go to the first site in the queue first. Upkeep: {m} cr/day per building.',
+  'bt.demolishTip': 'Demolish: first cancels planned construction, then ongoing, finally demolishes the building at the end of the day',
+  'bt.demPending': '−{n} to be demolished at the end of the day',
+  'bt.undo': 'UNDO',
   'bt.slots': 'Building slots', 'bt.inBuild': '+{n} under construction', 'bt.demolish': 'Demolish', 'bt.build': 'BUILD',
   'bt.cost': 'cost {cr} cr, {mi} t min.', 'bt.workers': '{n} workers', 'bt.workersPer': '1 worker per {n} buildings', 'bt.energy': '{n} kWh/day',
   'bt.time': 'build time {d} with {n} builders', 'bt.max': 'max. {n}', 'bt.cond': 'condition: {n}%', 'bt.eff': 'efficiency {n}%',

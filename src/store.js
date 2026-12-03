@@ -1,7 +1,8 @@
 import { moveJob, shiftJob, setLim, movePwr, shiftPwr, setPlim, newSite, moveSite, shiftSite, setSiteLim } from './game/jobs.js'
+import { siteToCancel, markDemolish, undoDemolish } from './game/demolish.js'
 import { t } from './i18n.js'
 import { reactive, computed } from 'vue'
-import { BLD, TECH, DAYS, batCapOf, marketPrices } from './game/constants.js'
+import { BLD, TECH, DAYS, marketPrices } from './game/constants.js'
 import { calc } from './game/calc.js'
 import { newState, save, load } from './game/state.js'
 import { endTurn, clampStore, snapshot } from './game/turn.js'
@@ -81,11 +82,13 @@ export function cancelSite(i) {
 export function siteTo(id, before) { if (moveSite(game.s, id, before)) { beep(600, 0.03); persist() } }
 export function siteShift(id, d) { if (shiftSite(game.s, id, d)) { beep(600, 0.03); persist() } }
 export function siteLimit(id, v) { setSiteLim(game.s, id, v); persist() }
+// rozbiórka: najpierw plac zaplanowany, potem trwający, a na końcu istniejący budynek – z końcem tury (src/game/demolish.js)
 export function demolish(k) {
-  const s = game.s
-  s.b[k]--; syncCond(s); s.energy = Math.min(s.energy, batCapOf(s)); clampStore(s)
-  beep(180, 0.08); persist()
+  const s = game.s, i = siteToCancel(s, k)
+  if (i >= 0) return cancelSite(i)
+  if (markDemolish(s, k)) { beep(180, 0.08); persist() }
 }
+export function undoDemolishB(k) { if (undoDemolish(game.s, k)) { beep(520, 0.05); persist() } }
 
 export const prices = k => marketPrices(game.s, k)
 // Imperium: wysyłka i zamówienie trafiają na statek, który odleci na koniec dnia (rozliczenie w następnej turze)

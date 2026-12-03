@@ -121,6 +121,7 @@ export default {
   'hint.exp.t': 'Wyprawa wróciła',
   'hint.exp.d': 'Wyprawy szukają wybranego celu, ale czasem znajdą coś innego. Żołnierze w ekipie zmniejszają ryzyko strat, a inżynierowie zwiększają zysk.',
   // dzień gry: wiadomości, koniec gry, start
+  'turn.demolished': 'Rozebrano: {n}.',
   'turn.hungerEnd': 'Koniec głodu – koloniści znów jedzą do syta.', 'turn.built': '★ Ukończono budowę: {n}.',
   'turn.collapsed': 'Budynek rozpadł się ze starości: {n}. Trzeba zbudować go od nowa.', 'turn.auto': '(odpowiedź automatyczna)',
   'turn.waiting': '★ {n} – czeka na twoją decyzję.',
