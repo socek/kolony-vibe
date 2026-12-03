@@ -1,5 +1,5 @@
 import { moveJob, shiftJob, setLim, movePwr, shiftPwr, setPlim, newSite, moveSite, shiftSite, setSiteLim } from './game/jobs.js'
-import { siteToCancel, markDemolish, undoDemolish } from './game/demolish.js'
+import { siteToCancel, markDemolish, undoDemolish, siteRefund } from './game/demolish.js'
 import { t } from './i18n.js'
 import { reactive, computed } from 'vue'
 import { BLD, TECH, DAYS, marketPrices } from './game/constants.js'
@@ -73,9 +73,10 @@ export function build(k) {
   track('build', { building: k, day: s.m })
   beep(520, 0.08); persist()
 }
+// anulowanie budowy: zwrot według postępu (siteRefund) – niezaczęta w całości, przy trwającej przepada połowa zużytego
 export function cancelSite(i) {
   const s = game.s, x = s.q.splice(i, 1)[0]
-  if (x) { s.cr += Math.round(BLD[x.k].cr / 2); s.min += Math.round(BLD[x.k].mi / 2); clampStore(s) }
+  if (x) { const r = siteRefund(x); s.cr += r.cr; s.min += r.mi; clampStore(s) }
   beep(180, 0.08); persist()
 }
 // kolejność placów budowy (id placu) i limit budowniczych na placu

@@ -3,6 +3,15 @@
 // 3) a dopiero gdy placów nie ma – zaznacza istniejący budynek do rozbiórki (s.dem[k]).
 // Rozbiórka istniejącego budynku następuje z końcem tury (applyDemolish w turn.js), do tego czasu można ją cofnąć.
 
+import { BLD } from './constants.js'
+
+// zwrot za anulowany plac budowy: niewykorzystana część kosztu w całości + połowa części już zużytej
+// (zużyte = koszt × postęp budowy); niezaczęta budowa – cały koszt
+export function siteRefund(x) {
+  const used = Math.min(1, Math.max(0, (x.d || 0) / BLD[x.k].bt)), f = 1 - used / 2
+  return { cr: Math.round(BLD[x.k].cr * f), mi: Math.round(BLD[x.k].mi * f) }
+}
+
 export const demPending = (s, k) => (s.dem && s.dem[k]) || 0
 
 // indeks placu budowy danego budynku do anulowania albo -1

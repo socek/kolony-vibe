@@ -1,8 +1,9 @@
 import { describe, it, expect, afterEach, vi } from 'vitest'
 import { newState } from '../../src/game/state.js'
 import { endTurn } from '../../src/game/turn.js'
-import { siteToCancel, canDemolish, markDemolish, undoDemolish, demPending, applyDemolish } from '../../src/game/demolish.js'
+import { siteRefund, siteToCancel, canDemolish, markDemolish, undoDemolish, demPending, applyDemolish } from '../../src/game/demolish.js'
 import { fixRandom } from './helpers.js'
+import { BLD } from '../../src/game/constants.js'
 
 afterEach(() => vi.restoreAllMocks())
 const site = (k, d) => ({ id: Math.random(), k, d })
@@ -16,6 +17,13 @@ describe('rozbiórka budynków', () => {
     s.q.splice(3, 1); expect(siteToCancel(s, 'farm')).toBe(2)
     s.q.splice(2, 1); expect(siteToCancel(s, 'farm')).toBe(0)
     s.q.splice(0, 1); expect(siteToCancel(s, 'farm')).toBe(-1)
+  })
+
+  it('zwrot za anulowaną budowę: niezaczęta – całość, trwająca – przepada połowa zużytego', () => {
+    expect(siteRefund({ k: 'farm', d: 0 })).toEqual({ cr: BLD.farm.cr, mi: BLD.farm.mi })
+    const half = siteRefund({ k: 'farm', d: BLD.farm.bt / 2 })
+    expect(half.cr).toBe(Math.round(BLD.farm.cr * 0.75))
+    expect(siteRefund({ k: 'farm', d: BLD.farm.bt * 2 }).cr).toBe(Math.round(BLD.farm.cr / 2))
   })
 
   it('istniejący budynek tylko zaznacza do rozbiórki – najwyżej tyle, ile stoi – i można to cofnąć', () => {
