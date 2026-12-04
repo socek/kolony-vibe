@@ -49,3 +49,16 @@ describe('ikonki robotów', () => {
     expect(ic([{ k: 'robRot', v: { a: 1 }, d: 1 }])).toBe('robot')
   })
 })
+
+describe('łączenie tych samych linii raportu', () => {
+  it('te same linie łączą się w jedną z licznikiem, także z różnych dni (bez przedrostka dnia)', () => {
+    const e = (t, day) => ({ k: 'txt', t, c: 'pos', i: 'farm', day })
+    const L = repLines({ repDays: 3, report: [e('Ukończono budowę: Farma.', 1), e('Ukończono budowę: Kopalnia.', 1), e('Ukończono budowę: Farma.', 2), e('Ukończono budowę: Farma.', 3)] })
+    expect(L.map(l => [l.text, l.n])).toEqual([['Ukończono budowę: Farma.', 3], [expect.stringContaining('Ukończono budowę: Kopalnia.'), 1]])
+  })
+  it('pojedyncza linia zachowuje przedrostek dnia', () => {
+    const L = repLines({ repDays: 2, report: [{ k: 'txt', t: 'Coś.', c: '', day: 2 }] })
+    expect(L[0].n).toBe(1)
+    expect(L[0].text).not.toBe('Coś.')
+  })
+})

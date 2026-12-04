@@ -33,16 +33,28 @@ export function mergeRep(old, neu) {
   }
 }
 
-// Zwraca linie raportu do wyświetlenia: [{ cls, text, ic }]; short – skrócone komunikaty (bez rad, co zrobić)
+// Zwraca linie raportu do wyświetlenia: [{ cls, text, ic, n – ile razy wystąpiła ta linia }]; short – skrócone komunikaty (bez rad, co zrobić)
 const withTip = (text, tip, short) => text && (tip && !short ? text + ' ' + tip : text)
 export function repLines(s, short = false) {
   const D = s.repDays || 1, rp = s.report || []
   const L = [...rp.filter(e => e.top), ...rp.filter(e => !e.top)].map(e => {
     if (typeof e === 'string') return { cls: '', text: e.replace(/<[^>]+>/g, ''), ic: 'info' }
-    if (e.k === 'txt') return { cls: e.c || '', text: (D > 1 && e.day ? t('rep.dayPrefix', { d: e.day }) : '') + withTip(e.t, e.tip, short), ic: iconOf(e.i, e.c) }
+    if (e.k === 'txt') {
+      const base = withTip(e.t, e.tip, short)
+      return { cls: e.c || '', text: (D > 1 && e.day ? t('rep.dayPrefix', { d: e.day }) : '') + base, base, ic: iconOf(e.i, e.c) }
+    }
     const x = withTip(REP[e.k].f(e.v, e.d), REP[e.k].tip, short)
     const ic = REP[e.k].i
     return x && { cls: REP[e.k].c, text: x, ic: typeof ic === 'function' ? ic(e.v || {}) : ic }
   }).filter(Boolean)
-  return L.length ? L : [{ cls: '', text: t(D > 1 ? 'rep.calmDays' : 'rep.calmDay'), ic: 'ok' }]
+  // te same linie (np. kilka ukończonych budów tego samego budynku) łączymy w jedną z licznikiem n;
+  // połączone wpisy z różnych dni tracą przedrostek dnia
+  const out = [], seen = new Map()
+  for (const l of L) {
+    const key = l.cls + '|' + l.ic + '|' + (l.base != null ? l.base : l.text), m = seen.get(key)
+    if (m) { m.n++; if (l.base != null) m.text = l.base; continue }
+    const x = { cls: l.cls, text: l.text, ic: l.ic, n: 1 }
+    seen.set(key, x); out.push(x)
+  }
+  return out.length ? out : [{ cls: '', text: t(D > 1 ? 'rep.calmDays' : 'rep.calmDay'), ic: 'ok', n: 1 }]
 }
