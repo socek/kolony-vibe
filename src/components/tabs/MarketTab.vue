@@ -1,4 +1,5 @@
 <script setup>
+import CoupPanel from '../CoupPanel.vue'
 import { fitAmount } from '../../game/tradeFit.js'
 import { t, locale } from '../../i18n.js'
 import { computed } from 'vue'
@@ -30,6 +31,7 @@ const rows = computed(() => Object.entries(RES).map(([k, r]) => {
 </script>
 
 <template>
+  <CoupPanel />
   <div class="card" style="border-top:0">
     <div class="row"><span class="t"><PixelIcon name="exp" />{{ t('mk.orders') }}</span><span class="small">{{ t('mk.rep') }} <span :class="ord.rep >= 50 ? 'pos' : 'neg'">{{ Math.round(ord.rep) }}/100</span></span></div>
     <div class="small">{{ t('mk.ordersInfo') }}</div>

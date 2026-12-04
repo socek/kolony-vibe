@@ -4,6 +4,10 @@ import { BLD, TECH, DAYS, techIn, robOut, ROB_PER_SLOT } from './constants.js'
 import { t, localize } from '../i18n.js'
 import { addDeposit, depositName } from './expeditions.js'
 
+// stosunek sił w Przewrocie – ustawiany przez coup.js (bez cyklicznego importu)
+let coupRatio = () => 0
+export const setCoupRatio = f => { coupRatio = f }
+
 export const DIFF = {
   easy: { mult: 1, color: 'var(--green)' },
   normal: { mult: 1.5, color: 'var(--yellow)' },
@@ -177,8 +181,18 @@ export const SCENARIOS = [
     start: s => { s.ord = { rep: 50, next: 3, offers: [], active: [], seq: 0, impUsed: [] }; s.cr = 700; s.min = 300; s.food = 400 }
   },
   {
+    // Przewrót: pokonać Imperium wojskowo, bez limitu czasu; kolonie, czujność, garnizon – src/game/coup.js
+    k: 'coup', diff: 'hard', ready: true, endless: true, coup: true,
+    goal: {
+      get text () { return t('sc.coup.goal') }, get short () { return t('sc.coup.short') },
+      progress: s => s.cp ? pct(coupRatio(s), 1.4) : 0, done: s => !!(s.cp && s.cp.won),
+      status: s => s.cp ? t('sc.coup.status', { r: coupRatio(s).toFixed(2) }) : ''
+    },
+    start: s => { s.cr = 800; s.min = 300; s.food = 400 }
+  },
+  {
     // Piaskownica: bez celu i bez końca kadencji, przegrać można nadal; wynik nie trafia do tabeli
-    k: 'sandbox', diff: 'free', ready: true, endless: true, noScore: true,
+    k: 'sandbox', diff: 'free', ready: true, endless: true, endlessGoals: true, noScore: true,
     goal: {
       get text () { return t('sc.sandbox.goal') }, get short () { return t('sc.sandbox.short') },
       progress: () => null, done: () => false,

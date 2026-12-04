@@ -1,6 +1,7 @@
 import { moveJob, shiftJob, setLim, movePwr, shiftPwr, setPlim, newSite, moveSite, shiftSite, setSiteLim } from './game/jobs.js'
 import { setProject } from './game/projects.js'
 import { payTribute } from './game/endless.js'
+import { acceptCol, deliverCol, launchCoup } from './game/coup.js'
 import { siteToCancel, markDemolish, undoDemolish, siteRefund } from './game/demolish.js'
 import { t } from './i18n.js'
 import { reactive, computed } from 'vue'
@@ -92,6 +93,17 @@ export function demolish(k) {
   if (markDemolish(s, k)) { beep(180, 0.08); persist() }
 }
 export function undoDemolishB(k) { if (undoDemolish(game.s, k)) { beep(520, 0.05); persist() } }
+
+// scenariusz Przewrót (src/game/coup.js): zlecenia kolonii i ogłoszenie przewrotu
+export function acceptColB(id) { if (acceptCol(game.s, id)) { beep(660, 0.05); persist() } }
+export function deliverColB(id) { if (deliverCol(game.s, id)) { beep(990, 0.1); persist() } }
+export function launchCoupB() {
+  const r = launchCoup(game.s)
+  if (!r) return null
+  beep(r.win ? 880 : 150, 0.3)
+  afterTurns()
+  return r
+}
 
 // danina Imperium w grze bez końca (src/game/endless.js)
 export function payTributeB() { if (payTribute(game.s)) { beep(990, 0.12); persist() } }

@@ -57,6 +57,8 @@ export default {
   'bld.geo.d': '+18 kWh dziennie z ciepła planety – działa także w wiecznej zimie',
   'bld.icefac.n': 'Oczyszczalnia lodu',
   'bld.icefac.d': '+6 t Lodu Ceremonialnego dziennie, wysyłanego prosto do Imperatora',
+  'bld.embassy.n': 'Stacja dyplomatyczna',
+  'bld.embassy.d': 'każda stacja nawiązuje kontakt z 2 nowymi koloniami (najwyżej 8); podnosi czujność Imperium',
   'bld.gun.n': 'Działo magnetyczne',
   'bld.gun.d': 'zmniejsza straty od piratów i meteorytów, gdy jest obsadzone',
   'tech.hydro.n': 'Aeroponika',

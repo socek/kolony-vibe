@@ -16,6 +16,15 @@ export default {
   'sc.huu.goal': 'zdobyć 100% reputacji u LUJ', 'sc.huu.short': 'CEL: REPUTACJA 100%', 'sc.huu.status': 'reputacja u LUJ {r}/100',
   'sc.huu.win': 'Naczelny Kontroler przybił Mosiężną Pieczątkę „Wykonano” na tablicy przed ratuszem. Kolonia jest Prymusem Unii, a Kontroler podobno pierwszy raz w życiu się uśmiechnął.',
   'sc.huu.features': 'Zlecenia LUJ przyjmowane z automatu, zawsze tylko jedno naraz. Każde wykonane podnosi reputację, każde niewykonane mocno ją obniża.',
+  'sc.coup.n': 'Wielki Przewrót',
+  'sc.coup.patron': 'Tajny Komitet Wyzwolenia Kolonii, działający oficjalnie jako Klub Miłośników Imperialnych Rocznic',
+  'sc.coup.story': [
+    'Setne urodziny Imperatora to idealna okazja – cała Gwardia Imperialna będzie zajęta paradą. Tajny Komitet uznał, że to czas, by kolonie odzyskały wolność.',
+    'Twoja kolonia ma stanąć na czele przewrotu. Zbuduj wojsko, nawiąż kontakty przez stację dyplomatyczną i zdobądź zaufanie innych kolonii – ale ostrożnie: im bardziej Imperium cię podejrzewa, tym silniejszy garnizon i tym bliżej czystki.'
+  ],
+  'sc.coup.goal': 'obalić Imperium wojskowo', 'sc.coup.short': 'CEL: PRZEWRÓT', 'sc.coup.status': 'stosunek sił {r}',
+  'sc.coup.win': 'Gwardia Imperialna złożyła broń, a kolonie ogłosiły wolność. Imperator świętuje setne urodziny na emeryturze.',
+  'sc.coup.features': 'Bez limitu czasu. Stacja dyplomatyczna, zlecenia innych kolonii, czujność Imperium, rosnący garnizon i przewrót – z szansą, nie pewnością.',
   'sc.sandbox.n': 'Piaskownica Imperatora',
   'sc.sandbox.patron': 'Opiekun Imperialnej Piaskownicy, Strażnik Wiaderka i Kustosz Foremek w Kształcie Rybki',
   'sc.sandbox.story': [

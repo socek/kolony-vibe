@@ -106,6 +106,8 @@ function grant(s, x) {
   if (r.techpts) { if (s.rs) s.rp[s.rs] = (s.rp[s.rs] || 0) + r.techpts; else { const k = Object.keys(TECH).find(t => techIn(s, t) && !s.tech[t] && techReady(s, t)); if (k) s.rp[k] = (s.rp[k] || 0) + r.techpts } }
   if (r.building) s.b[r.building]++
   o.rep = Math.min(100, o.rep + 6)
+  // scenariusz Przewrót: zlecenia LUJ są przykrywką – czujność Imperium spada (src/game/coup.js)
+  if (s.cp) s.cp.alert = Math.max(0, s.cp.alert - 5)
   o.active = o.active.filter(y => y.id !== x.id)
 }
 

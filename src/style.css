@@ -245,3 +245,4 @@ button.mini{padding:1px 6px;font-size:.9em;margin-left:6px}
 .tproj{border-color:var(--green)}.tproj .tblock{margin-top:6px}
 .rcnt{color:var(--yellow);white-space:nowrap}
 .endless{border-color:var(--yellow)}.endless .ereq{margin-right:10px;white-space:nowrap;display:inline-block}
+.coup{border-color:var(--red)}.coup .colony{margin-top:10px;padding-top:6px;border-top:1px dashed var(--deep)}

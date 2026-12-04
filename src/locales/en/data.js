@@ -29,6 +29,8 @@ export default {
   'bld.gallery.n': 'Imperial Viewing Gallery', 'bld.gallery.d': 'a windowsill with a view of all the fireworks at once – the scenario goal',
   'bld.geo.n': 'Geothermal power plant', 'bld.geo.d': "+18 kWh per day from the planet's heat – works even in eternal winter",
   'bld.icefac.n': 'Ice purification plant', 'bld.icefac.d': '+6 t of Ceremonial Ice per day, shipped straight to the Emperor',
+  'bld.embassy.n': 'Diplomatic station',
+  'bld.embassy.d': "each station contacts 2 new colonies (up to 8); raises the Empire's alert",
   'bld.gun.n': 'Magnetic gun', 'bld.gun.d': 'reduces losses from pirates and meteorites when staffed',
 
   'tech.hydro.n': 'Aeroponics', 'tech.hydro.d': 'Unlocks aeroponic farms (+12 t of food instead of +8)',

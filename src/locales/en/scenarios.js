@@ -16,6 +16,15 @@ export default {
   'sc.huu.goal': 'reach 100% reputation with the HUU', 'sc.huu.short': 'GOAL: REPUTATION 100%', 'sc.huu.status': 'HUU reputation {r}/100',
   'sc.huu.win': 'The Chief Controller pressed the Brass “Done” Stamp onto the plaque in front of the town hall. The colony is Top of the Union, and the Controller reportedly smiled for the first time in his life.',
   'sc.huu.features': 'HUU orders are accepted automatically, always only one at a time. Every completed order raises your reputation, every failed one lowers it a lot.',
+  'sc.coup.n': 'The Great Coup',
+  'sc.coup.patron': 'Secret Committee for the Liberation of the Colonies, officially operating as the Imperial Anniversaries Fan Club',
+  'sc.coup.story': [
+    'The Emperor’s hundredth birthday is the perfect moment – the entire Imperial Guard will be busy with the parade. The Secret Committee has decided it is time for the colonies to regain their freedom.',
+    'Your colony is to lead the coup. Build an army, make contacts through the diplomatic station and win the trust of other colonies – but carefully: the more the Empire suspects you, the stronger its garrison and the closer the purge.'
+  ],
+  'sc.coup.goal': 'overthrow the Empire by force', 'sc.coup.short': 'GOAL: COUP', 'sc.coup.status': 'force ratio {r}',
+  'sc.coup.win': 'The Imperial Guard laid down its arms and the colonies declared freedom. The Emperor celebrates his hundredth birthday in retirement.',
+  'sc.coup.features': 'No time limit. A diplomatic station, orders from other colonies, imperial alert, a growing garrison and a coup – with a chance, not a certainty.',
   'sc.sandbox.n': "The Emperor's Sandbox",
   'sc.sandbox.patron': 'Keeper of the Imperial Sandbox, Guardian of the Bucket and Curator of the Fish-Shaped Moulds',
   'sc.sandbox.story': [

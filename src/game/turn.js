@@ -22,6 +22,7 @@ import { syncCond, tickWear } from './wear.js'
 import { applyDemolish } from './demolish.js'
 import { tickProject } from './projects.js'
 import { tickEndless, eventChance, badBias, TRIB_LOSE } from './endless.js'
+import { tickCoup } from './coup.js'
 import { trackStats, bumpStat } from './badges.js'
 
 export function clampStore(s) {
@@ -137,7 +138,9 @@ export function endTurn(s, acc, auto = {}) {
   // zasady właściwe dla scenariusza (fauna, anomalie, sztormy, rozszczelnienia, lód)
   { const sc = scenarioOf(s); if (sc.tick) for (const r of sc.tick(s, c, note, add)) stops.add(r) }
   // gra bez końca: awanse, daniny Imperium, najazdy (src/game/endless.js)
-  if (scenarioOf(s).endless) for (const r of tickEndless(s, note)) stops.add(r)
+  if (scenarioOf(s).endlessGoals) for (const r of tickEndless(s, note)) stops.add(r)
+  // Przewrót: kolonie, czujność, inspekcje, atak Imperium (src/game/coup.js)
+  if (scenarioOf(s).coup) for (const r of tickCoup(s, note)) stops.add(r)
   // zużycie, awarie, rozpad i naprawy budynków
   { const w = tickWear(s, c.repairPts)
     w.stops.forEach(r => stops.add(r))

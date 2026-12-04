@@ -4,6 +4,7 @@ import { START_DEPOSIT } from './expeditions.js'
 import { siteIds } from './jobs.js'
 import { SCENARIOS, scenarioOf, diffOf } from './scenarios.js'
 import { initEndless } from './endless.js'
+import { initCoup } from './coup.js'
 
 // Wersja formatu zapisu. Zapisy starsze niż MIN_SAVE_VERSION nie dają się wczytać.
 // 4: bateria mieści 25 kWh zamiast 100
@@ -27,11 +28,13 @@ export function newState(sc = 'moon') {
   }
   if (scen.start) scen.start(s)
   // gra bez końca: rangi, daniny, najazdy (src/game/endless.js)
-  if (scen.endless) initEndless(s)
+  if (scen.endlessGoals) initEndless(s)
+  // Przewrót: kolonie, czujność i garnizon Imperium (src/game/coup.js)
+  if (scen.coup) initCoup(s)
   // powitanie po zmianach scenariusza (liczba osadników może być inna niż 100)
   s.report = [
     { k: 'txt', t: t('state.welcome', { n: scen.n, pop: s.pop }), i: 'port' },
-    { k: 'txt', t: scen.endless ? t('state.goalFree') : t('state.goal', { g: scen.goal.text, d: DAYS }), i: 'pop' }
+    { k: 'txt', t: scen.endlessGoals ? t('state.goalFree') : scen.endless ? t('state.goalNoLimit', { g: scen.goal.text }) : t('state.goal', { g: scen.goal.text, d: DAYS }), i: 'pop' }
   ]
   return s
 }
@@ -84,5 +87,5 @@ export function migrate(o) {
 }
 
 // wynik: punkty za stan kolonii pomnożone przez trudność scenariusza
-export const baseScore = s => Math.round(s.pop + s.mor * 5 + Math.max(0, s.cr) / 10 + Object.keys(s.tech).length * 50 + (s.over && s.over.win ? (DAYS - s.m) * 7 : 0))
+export const baseScore = s => Math.round(s.pop + s.mor * 5 + Math.max(0, s.cr) / 10 + Object.keys(s.tech).length * 50 + (s.over && s.over.win ? Math.max(0, DAYS - s.m) * 7 : 0))
 export const score = s => Math.round(baseScore(s) * diffOf(s).mult)

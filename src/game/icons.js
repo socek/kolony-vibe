@@ -56,6 +56,7 @@ export const ICONS = {
   minerBot: ['...ee...', '...e....', '.eeeeee.', '.eaeeae.', '.eeeeee.', 'eeeeeebb', '..e..e..', '.ee..ee.'],
   mech: ['.ffffff.', '.faaaaf.', '.ffffff.', 'dffffffd', '.ffffff.', '..f..f..', '..f..f..', '.ff..ff.'],
   drone: ['dd....dd', 'dd.aa.dd', '..aaaa..', '.aaddaa.', '.aaddaa.', '..aaaa..', 'dd.aa.dd', 'dd....dd'],
+  embassy: ['.....a..', '..eea...', '.eeeea..', 'eeeeee..', '.eeee...', '...b....', '..bbb...', '.bbbbb..'],
   // ikonki wpisów raportu (src/game/report.js)
   event: ['...bb...', '...bb...', 'bbbbbbbb', '.bbbbbb.', '..bbbb..', '.bbbbbb.', '.bb..bb.', 'b......b'],
   evbad: ['....dd..', '...dd...', '..dd....', '.dddddd.', '....dd..', '...dd...', '..dd....', '.d......'],

@@ -34,7 +34,9 @@ export const BLD = {
   gallery: { cr: 2500, mi: 800, w: 10, en: 6, crew: 20, bt: 400, sc: ['sill'], max: 1 },
   geo: { cr: 260, mi: 120, w: 5, en: 0, p: 18, crew: 6, bt: 50, sc: ['ice'] },
   icefac: { cr: 300, mi: 150, w: 8, en: 4, p: 6, crew: 6, bt: 50, sc: ['ice'] },
-  gun: { cr: 220, mi: 100, w: 4, en: 1, crew: 5, bt: 40, req: 'cannon' }
+  gun: { cr: 220, mi: 100, w: 4, en: 1, crew: 5, bt: 40, req: 'cannon' },
+  // stacja dyplomatyczna (scenariusz Przewrót): każda odkrywa 2 kolonie (src/game/coup.js)
+  embassy: { cr: 450, mi: 200, w: 0, en: 1.5, crew: 4, bt: 70, max: 4, sc: ['coup'] }
 }
 
 // Grupy budynków na liście budowy
@@ -43,7 +45,7 @@ export const BLD_GROUPS = [
   { k: 'ind', icon: 'mine', color: 'var(--yellow)', ks: ['power', 'power2', 'geo', 'battery', 'mine', 'mine2', 'store', 'lab', 'factory', 'hangar'] },
   { k: 'pop', icon: 'pop', color: 'var(--red)', ks: ['house', 'school', 'hosp', 'rec', 'pen', 'port', 'platform', 'module'] },
   { k: 'def', icon: 'shield', color: 'var(--cyan)', ks: ['shield', 'gun', 'fence'] },
-  { k: 'goal', icon: 'res', color: 'var(--white)', ks: ['golf', 'gallery', 'icefac'] }
+  { k: 'goal', icon: 'res', color: 'var(--white)', ks: ['golf', 'gallery', 'icefac', 'embassy'] }
 ]
 
 // Gałęzie drzewa technologii (kolumny schematu)
@@ -128,7 +130,7 @@ export const BATCAP = 25, STBASE = 150, STCAP = 250, MAINT = 1, MORK = 0.11
 export const HUNGER_MAX = 12 // po tylu dniach głodu kolonia wymiera
 export const DAYS = 365, YEAR = 2150, KEY = 'kolony-vibe-v2'
 
-export const INFRA = ['battery', 'fridge', 'store', 'house', 'shield', 'platform', 'module', 'golf', 'hangar']
+export const INFRA = ['battery', 'fridge', 'store', 'house', 'shield', 'platform', 'module', 'golf', 'hangar', 'embassy']
 // Roboty: s.rob – liczba robotów każdego typu (robots.js). Hangar mieści HANGAR_CAP robotów, reszta stoi pod gołym niebem
 // (niszczeje), a w scenariuszach z ograniczonym miejscem zajmuje miejsce: ROB_PER_SLOT robotów na jedno miejsce.
 export const HANGAR_CAP = 10, ROB_PER_SLOT = 5
