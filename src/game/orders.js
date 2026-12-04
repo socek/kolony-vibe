@@ -1,6 +1,7 @@
 import { BLD, TECH, IMP_TECH, techReady, techIn, houseCapOf } from './constants.js'
 import { t, localize } from '../i18n.js'
 import { lawFx } from './laws.js'
+import { scenarioOf } from './scenarios.js'
 
 // Zlecenia Ludzkiej Unii Jedności (LUJ). Co jakiś czas przychodzi oferta; przyjęte zlecenie
 // ma termin, nagrodę i karę za niewykonanie. Reputacja u LUJ zmienia wysokość nagród.
@@ -28,7 +29,8 @@ export function ensureOrders(s) {
 // tworzy nową ofertę dopasowaną do wielkości kolonii
 export function makeOffer(s) {
   const o = ensureOrders(s), scale = Math.max(1, s.pop / 100)
-  const kinds = ['food', 'min', 'people', 'tech', ...(s.b.port ? ['energy'] : [])]
+  // zlecenia z automatu (nie da się odmówić): technologia dopiero, gdy kolonia ma laboratorium
+  const kinds = ['food', 'min', 'people', ...(ordAuto(s) && !s.b.lab ? [] : ['tech']), ...(s.b.port ? ['energy'] : [])]
   let kind = pick(kinds), tech = null
   if (kind === 'tech') {
     // tylko technologie Imperium, których nie ma w zwykłym drzewie – każda najwyżej raz w grze
@@ -69,9 +71,13 @@ export function penaltyText(x) {
   return t('ord.p.' + p.kind, p)
 }
 
+// ile zleceń naraz (scenariusz może ograniczyć, np. Prymus Unii – jedno) i czy są przyjmowane z automatu
+const AUTO_GAP = 7
+export const ordMax = s => scenarioOf(s).ordMax || 3
+export const ordAuto = s => !!scenarioOf(s).ordAuto
 export function canAccept(s, id) {
   const o = ensureOrders(s)
-  if (o.active.length >= 3) return t('ord.max3')
+  if (o.active.length >= ordMax(s)) return ordMax(s) === 1 ? t('ord.max1') : t('ord.max3')
   return o.offers.some(x => x.id === id) ? '' : t('ord.expired')
 }
 export function accept(s, id) {
@@ -127,10 +133,13 @@ export function tickOrders(s, note) {
       stops.push('orderFail')
     }
   }
+  // zlecenia z automatu: nowe przychodzi AUTO_GAP dni po zakończeniu poprzedniego i od razu jest przyjęte
+  if (ordAuto(s) && o.active.length >= ordMax(s)) o.next = Math.max(o.next, s.m + AUTO_GAP)
   if (s.m >= o.next) {
     const x = makeOffer(s)
-    o.next = s.m + 15 + R(rnd() * 15)
-    note(t('ord.new', { n: orderTitle(x) }), 'sub', t('ord.newTip'))
+    o.next = ordAuto(s) ? s.m + AUTO_GAP + R(rnd() * AUTO_GAP) : s.m + 15 + R(rnd() * 15)
+    if (ordAuto(s) && accept(s, x.id)) note(t('ord.autoNew', { n: orderTitle(x), d: x.days, r: rewardText(x) }), 'sub', t('ord.autoTip'), 'cr')
+    else note(t('ord.new', { n: orderTitle(x) }), 'sub', t('ord.newTip'))
     stops.push('order')
   }
   return stops

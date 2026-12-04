@@ -69,6 +69,7 @@ export default {
   'ex.line': p => p.r + ' · cel: ' + p.g + ' · ' + p.n + ' osób' + (p.sol || p.eng ? ' (żołn. ' + p.sol + ', inż. ' + p.eng + ')' : ''),
   'ex.back': 'wraca za {d}',
   // imperium (rynek, zlecenia)
+  'mk.ordersAuto': 'W tym scenariuszu zlecenia są przyjmowane z automatu, zawsze tylko jedno naraz. Następne przychodzi około tygodnia po zakończeniu poprzedniego.',
   'mk.orders': 'ZLECENIA LUJ', 'mk.rep': 'reputacja u LUJ:',
   'mk.ordersInfo': 'Ludzka Unia Jedności co jakiś czas zleca kolonii zadania. Przyjęte zlecenie ma termin i karę za niewykonanie. Wyższa reputacja – wyższe nagrody.',
   'mk.noOrders': 'Na razie brak zleceń.', 'mk.deadline': 'termin: {d}', 'mk.today': 'dziś', 'mk.reward': 'Nagroda:', 'mk.penalty': 'kara:',

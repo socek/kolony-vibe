@@ -69,6 +69,7 @@ export default {
   'ex.line': p => p.r + ' · target: ' + p.g + ' · ' + p.n + ' people' + (p.sol || p.eng ? ' (sold. ' + p.sol + ', eng. ' + p.eng + ')' : ''),
   'ex.back': 'back in {d}',
   // empire (market, orders)
+  'mk.ordersAuto': 'In this scenario orders are accepted automatically, always only one at a time. The next one arrives about a week after the previous one ends.',
   'mk.orders': 'HUU ORDERS', 'mk.rep': 'reputation with the HUU:',
   'mk.ordersInfo': 'The Human Union of Unity gives the colony tasks from time to time. An accepted order has a deadline and a penalty for failure. Higher reputation – higher rewards.',
   'mk.noOrders': 'No orders for now.', 'mk.deadline': 'deadline: {d}', 'mk.today': 'today', 'mk.reward': 'Reward:', 'mk.penalty': 'penalty:',

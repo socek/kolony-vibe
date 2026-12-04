@@ -7,6 +7,15 @@ export default {
   'sc.and': ' i ',
 
   'diff.free': 'SWOBODNY',
+  'sc.huu.n': 'Prymus Unii',
+  'sc.huu.patron': 'Naczelny Kontroler Zamówień Ludzkiej Unii Jedności i Strażnik Mosiężnej Pieczątki „Wykonano”',
+  'sc.huu.story': [
+    'Na Jubileusz Imperatora Ludzka Unia Jedności wybiera kolonię, która dostąpi zaszczytu nadania „Prymusa Unii”. Kryterium jest jedno: idealna reputacja w rejestrze zleceń LUJ.',
+    'Naczelny Kontroler nie znosi bałaganu: zlecenia przydziela sam i nikt nie ma prawa odmówić. Na szczęście zawsze tylko jedno naraz – ale każde niewykonane zostaje w rejestrze na zawsze.'
+  ],
+  'sc.huu.goal': 'zdobyć 100% reputacji u LUJ', 'sc.huu.short': 'CEL: REPUTACJA 100%', 'sc.huu.status': 'reputacja u LUJ {r}/100',
+  'sc.huu.win': 'Naczelny Kontroler przybił Mosiężną Pieczątkę „Wykonano” na tablicy przed ratuszem. Kolonia jest Prymusem Unii, a Kontroler podobno pierwszy raz w życiu się uśmiechnął.',
+  'sc.huu.features': 'Zlecenia LUJ przyjmowane z automatu, zawsze tylko jedno naraz. Każde wykonane podnosi reputację, każde niewykonane mocno ją obniża.',
   'sc.sandbox.n': 'Piaskownica Imperatora',
   'sc.sandbox.patron': 'Opiekun Imperialnej Piaskownicy, Strażnik Wiaderka i Kustosz Foremek w Kształcie Rybki',
   'sc.sandbox.story': [

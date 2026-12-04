@@ -4,7 +4,7 @@ import { t, locale } from '../../i18n.js'
 import { computed } from 'vue'
 import { game, ui, prices, empSend, empRequest, cancelEmp, acceptOrder, deliverOrder } from '../../store.js'
 import { empNet, empCan } from '../../game/empireTrade.js'
-import { orderTitle, rewardText, penaltyText, canAccept, canDeliver } from '../../game/orders.js'
+import { orderTitle, rewardText, penaltyText, canAccept, canDeliver, ordAuto } from '../../game/orders.js'
 import { NB_TRADES, nbWait } from '../../game/expeditions.js'
 import { neighborTrade } from '../../store.js'
 import { daysTxt } from '../../game/format.js'
@@ -33,6 +33,7 @@ const rows = computed(() => Object.entries(RES).map(([k, r]) => {
   <div class="card" style="border-top:0">
     <div class="row"><span class="t"><PixelIcon name="exp" />{{ t('mk.orders') }}</span><span class="small">{{ t('mk.rep') }} <span :class="ord.rep >= 50 ? 'pos' : 'neg'">{{ Math.round(ord.rep) }}/100</span></span></div>
     <div class="small">{{ t('mk.ordersInfo') }}</div>
+    <div v-if="ordAuto(s)" class="small warn">{{ t('mk.ordersAuto') }}</div>
     <div v-if="!ord.offers.length && !ord.active.length" class="small" style="margin-top:4px">{{ t('mk.noOrders') }}</div>
     <div v-for="x in ord.active" :key="x.id" class="order">
       <div class="row"><span>{{ orderTitle(x) }}</span><span :class="x.deadline - s.m < 5 ? 'neg' : 'warn'">{{ t('mk.deadline', { d: x.deadline - s.m >= 0 ? daysTxt(x.deadline - s.m + 1) : t('mk.today') }) }}</span></div>

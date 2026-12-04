@@ -7,6 +7,15 @@ export default {
   'sc.and': ' and ',
 
   'diff.free': 'FREE PLAY',
+  'sc.huu.n': 'Top of the Union',
+  'sc.huu.patron': 'Chief Controller of Orders of the Human Union of Unity and Keeper of the Brass “Done” Stamp',
+  'sc.huu.story': [
+    'For the Emperor’s Jubilee the Human Union of Unity chooses one colony to be named “Top of the Union”. There is only one criterion: a perfect reputation in the HUU order register.',
+    'The Chief Controller hates disorder: he assigns the orders himself and nobody may refuse. Luckily there is only ever one at a time – but every failed one stays in the register forever.'
+  ],
+  'sc.huu.goal': 'reach 100% reputation with the HUU', 'sc.huu.short': 'GOAL: REPUTATION 100%', 'sc.huu.status': 'HUU reputation {r}/100',
+  'sc.huu.win': 'The Chief Controller pressed the Brass “Done” Stamp onto the plaque in front of the town hall. The colony is Top of the Union, and the Controller reportedly smiled for the first time in his life.',
+  'sc.huu.features': 'HUU orders are accepted automatically, always only one at a time. Every completed order raises your reputation, every failed one lowers it a lot.',
   'sc.sandbox.n': "The Emperor's Sandbox",
   'sc.sandbox.patron': 'Keeper of the Imperial Sandbox, Guardian of the Bucket and Curator of the Fish-Shaped Moulds',
   'sc.sandbox.story': [

@@ -166,6 +166,17 @@ export const SCENARIOS = [
     tick: (s, c, note, add) => { if (c.iceProd > 0) { s.iceSent = (s.iceSent || 0) + c.iceProd; add('ice', { a: c.iceProd }) } return [] }
   },
   {
+    // Prymus Unii: cel – reputacja u LUJ 100%; zlecenia LUJ przyjmowane z automatu, najwyżej jedno naraz (orders.js)
+    k: 'huu', diff: 'normal', ready: true, ordAuto: true, ordMax: 1,
+    goal: {
+      get text () { return t('sc.huu.goal') }, get short () { return t('sc.huu.short') },
+      progress: s => pct(s.ord ? s.ord.rep : 50, 100), done: s => !!s.ord && s.ord.rep >= 100,
+      status: s => t('sc.huu.status', { r: Math.round(s.ord ? s.ord.rep : 50) })
+    },
+    // pierwsze zlecenie już 3. dnia; trochę więcej zapasów na pierwsze dostawy
+    start: s => { s.ord = { rep: 50, next: 3, offers: [], active: [], seq: 0, impUsed: [] }; s.cr = 700; s.min = 300; s.food = 400 }
+  },
+  {
     // Piaskownica: bez celu i bez końca kadencji, przegrać można nadal; wynik nie trafia do tabeli
     k: 'sandbox', diff: 'free', ready: true, endless: true, noScore: true,
     goal: {
