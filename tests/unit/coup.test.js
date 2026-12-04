@@ -77,7 +77,7 @@ describe('scenariusz Przewrót', () => {
 
   it('garnizon rośnie z czasem, czujnością i nieudanymi przewrotami', () => {
     const s = newState('coup'), g0 = garrison(s)
-    s.m += 100; expect(garrison(s)).toBeCloseTo(g0 + 40)
+    s.m += 100; expect(garrison(s)).toBeCloseTo(g0 + 40 * (1 + s.cp.alert / 100))
     s.cp.alert = 60; const g1 = garrison(s)
     s.cp.fails = 1; expect(garrison(s)).toBeCloseTo(g1 * 1.2)
   })
