@@ -21,6 +21,7 @@ import { tickRobots } from './robots.js'
 import { syncCond, tickWear } from './wear.js'
 import { applyDemolish } from './demolish.js'
 import { tickProject } from './projects.js'
+import { tickEndless, eventChance, badBias, TRIB_LOSE } from './endless.js'
 import { trackStats, bumpStat } from './badges.js'
 
 export function clampStore(s) {
@@ -135,12 +136,15 @@ export function endTurn(s, acc, auto = {}) {
   for (const r of tickOrders(s, noteAs('cr'))) stops.add(r)
   // zasady właściwe dla scenariusza (fauna, anomalie, sztormy, rozszczelnienia, lód)
   { const sc = scenarioOf(s); if (sc.tick) for (const r of sc.tick(s, c, note, add)) stops.add(r) }
+  // gra bez końca: awanse, daniny Imperium, najazdy (src/game/endless.js)
+  if (scenarioOf(s).endless) for (const r of tickEndless(s, note)) stops.add(r)
   // zużycie, awarie, rozpad i naprawy budynków
   { const w = tickWear(s, c.repairPts)
     w.stops.forEach(r => stops.add(r))
     if (w.broke.length) add('broke', { a: w.broke.length, _n: w.broke[w.broke.length - 1] })
     for (const n of w.collapsed) note(t('turn.collapsed', { n }), 'neg', null, 'repair') }
-  if (s.m > 10 && Math.random() < 0.1) {
+  // w grze bez końca zdarzeń z każdym rokiem przybywa (eventChance), a coraz więcej z nich jest złych (badBias)
+  if (s.m > 10 && Math.random() < (s.end ? eventChance(s) : 0.1)) {
     if (Math.random() < 0.4) {
       // zdarzenie z wyborem: odpowiedź automatyczna albo czekanie na decyzję gracza
       const k = CHOICE_KEYS[Math.floor(Math.random() * CHOICE_KEYS.length)]
@@ -149,7 +153,8 @@ export function endTurn(s, acc, auto = {}) {
       else { s.pending = k; stops.add('choice'); note(t('turn.waiting', { n: CHOICES[k].t }), 'warn') }
       beep(220, 0.25)
     } else {
-      const ei = Math.floor(Math.random() * EVENTS.length), m = EVENTS[ei](s)
+      const bad = EVENT_BAD.map((b, i) => b ? i : -1).filter(i => i >= 0)
+      const ei = s.end && Math.random() < badBias(s) ? bad[Math.floor(Math.random() * bad.length)] : Math.floor(Math.random() * EVENTS.length), m = EVENTS[ei](s)
       if (m) { stops.add(EVENT_BAD[ei] ? 'evBad' : 'evGood'); note('★ ' + m, 'sub', null, EVENT_BAD[ei] ? 'evbad' : 'event'); beep(220, 0.25) }
     }
   }
@@ -194,6 +199,7 @@ export function endTurn(s, acc, auto = {}) {
   else if (s.pop < 10) s.over = { win: false, t: t('over.fall.t'), d: t('over.fall.d') }
   else if (s.mor <= 5) s.over = { win: false, t: t('over.revolt.t'), d: t('over.revolt.d') }
   else if (s.cr < -500) s.over = { win: false, t: t('over.bankrupt.t'), d: t('over.bankrupt.d') }
+  else if (s.end && s.end.miss >= TRIB_LOSE) s.over = { win: false, t: t('over.tribute.t'), d: t('over.tribute.d', { n: TRIB_LOSE }) }
   else if (s.m > DAYS && !scenarioOf(s).endless) s.over = { win: false, t: t('over.term.t'), d: t('over.term.d') }
   if (s.over) stops.add('over')
   trackStats(s)

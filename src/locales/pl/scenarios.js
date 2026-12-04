@@ -13,8 +13,8 @@ export default {
     'Jako dziecko Imperator Gała spędzał całe dnie na tej planecie, budując zamki z piasku. Dziś nikt z niej nie korzysta, a Jego Wysokość uznał, że szkoda marnować tyle dobrego piasku.',
     'Możesz tu budować, ile chcesz i jak długo chcesz – nikt nie rozlicza cię z celu ani z terminu. Głód, bunt i bankructwo nadal są jednak prawdziwe. I nie ruszaj ulubionej łopatki Imperatora.'
   ],
-  'sc.sandbox.goal': 'bez celu – buduj, ile chcesz', 'sc.sandbox.short': 'TRYB SWOBODNY', 'sc.sandbox.status': 'kolonia istnieje od {n} dni',
-  'sc.sandbox.win': '', 'sc.sandbox.features': 'Bez celu i bez limitu dni, bez wyniku w tabeli. Przegrać można nadal.',
+  'sc.sandbox.goal': 'bez końca – awansuj kolonię, oddawaj daniny i odpieraj najazdy', 'sc.sandbox.short': 'GRA BEZ KOŃCA', 'sc.sandbox.status': 'kolonia istnieje od {n} dni',
+  'sc.sandbox.win': '', 'sc.sandbox.features': 'Bez limitu dni. Rangi kolonii bez końca, daniny Imperium co 90 dni, coraz silniejsze najazdy i zdarzenia. Własny wynik i rekordy zamiast tabeli wyników.',
   'sc.moon.n': 'Księżyc Jowisz-67',
   'sc.moon.patron': 'Specjalny Doradca Imperatora do spraw Rozpowszechniania Czytania Książek wśród Obywateli Niechętnych Czytaniu',
   'sc.moon.story': [

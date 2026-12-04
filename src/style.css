@@ -244,3 +244,4 @@ html[data-contrast] .dhandle{border:1px solid #fff}
 button.mini{padding:1px 6px;font-size:.9em;margin-left:6px}
 .tproj{border-color:var(--green)}.tproj .tblock{margin-top:6px}
 .rcnt{color:var(--yellow);white-space:nowrap}
+.endless{border-color:var(--yellow)}.endless .ereq{margin-right:10px;white-space:nowrap;display:inline-block}

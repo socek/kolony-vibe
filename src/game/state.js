@@ -3,6 +3,7 @@ import { DAYS, KEY, BLD, TECH, JOB_ORDER, techIn } from './constants.js'
 import { START_DEPOSIT } from './expeditions.js'
 import { siteIds } from './jobs.js'
 import { SCENARIOS, scenarioOf, diffOf } from './scenarios.js'
+import { initEndless } from './endless.js'
 
 // Wersja formatu zapisu. Zapisy starsze niż MIN_SAVE_VERSION nie dają się wczytać.
 // 4: bateria mieści 25 kWh zamiast 100
@@ -25,6 +26,8 @@ export function newState(sc = 'moon') {
     repDays: 0
   }
   if (scen.start) scen.start(s)
+  // gra bez końca: rangi, daniny, najazdy (src/game/endless.js)
+  if (scen.endless) initEndless(s)
   // powitanie po zmianach scenariusza (liczba osadników może być inna niż 100)
   s.report = [
     { k: 'txt', t: t('state.welcome', { n: scen.n, pop: s.pop }), i: 'port' },

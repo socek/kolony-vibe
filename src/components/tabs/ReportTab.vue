@@ -14,6 +14,7 @@ import { specDeficit } from '../../game/specialists.js'
 import PixelIcon from '../PixelIcon.vue'
 import MeterBar from '../MeterBar.vue'
 import SignedNum from '../SignedNum.vue'
+import EndlessPanel from '../EndlessPanel.vue'
 
 const s = computed(() => game.s)
 const title = computed(() => {
@@ -33,6 +34,7 @@ const depDays = computed(() => c.value.minProd > 0 ? Math.floor(c.value.deps / c
 </script>
 
 <template>
+  <EndlessPanel />
   <div class="t" style="color:var(--white)">{{ title }}</div>
   <!-- każda linia raportu zaczyna się ikonką rodzaju wpisu; gwiazdka „★” ze starszych wpisów jest zbędna obok ikonki -->
   <div class="log rlog"><p v-for="(l, i) in lines" :key="i"><PixelIcon :name="l.ic" /><span :class="l.cls">{{ l.text.replace(/^★ /, '') }}<span v-if="l.n > 1" class="rcnt"> ×{{ l.n }}</span></span></p></div>

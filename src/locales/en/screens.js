@@ -27,7 +27,7 @@ export default {
 
   'scen.pick': 'CHOOSE A SCENARIO', 'scen.mult': 'score ×{m}', 'scen.goal': 'Goal: {g}', 'scen.noScore': 'no score', 'scen.wip': 'IN PREPARATION', 'scen.start': 'START',
   'intro.diff': 'Difficulty: {d}', 'intro.patron': 'COMMISSIONED BY', 'intro.task': 'YOUR TASK',
-  'intro.taskText': '{g} within {n} days.', 'intro.taskFree': 'Build your colony for as long as you like – no goal and no deadline. Just watch out for famine, revolt and bankruptcy.', 'intro.go': "LET'S GO!",
+  'intro.taskText': '{g} within {n} days.', 'intro.taskFree': 'Endless game: promote the colony through its ranks, pay the Empire its tributes and repel ever stronger raids. Watch out for famine, revolt and bankruptcy.', 'intro.go': "LET'S GO!",
   'choice.look': 'LOOK AT THE COLONY (THE DECISION WILL WAIT)'
 }
 export const end = {

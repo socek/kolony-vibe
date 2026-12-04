@@ -103,9 +103,11 @@ export const OPT = {
   optRepair: { fx: 'repair', per: 0.05, c: 60 },
   optDef: { fx: 'def', per: 0.05, c: 70 }
 }
-// suma premii z odkrytych technologii Imperium i poziomów optymalizacji dla danego klucza (0, gdy żadnych)
+// suma premii z odkrytych technologii Imperium, poziomów optymalizacji i awansów kolonii w grze bez końca
+// (s.end.fx, src/game/endless.js) dla danego klucza (0, gdy żadnych)
 export const techFx = (s, key) => IMP_TECH.reduce((a, k) => a + ((s.tech && s.tech[k] && TECH[k].fx[key]) || 0), 0) +
-  Object.keys(OPT).reduce((a, k) => a + (OPT[k].fx === key ? ((s.opt && s.opt[k]) || 0) * OPT[k].per : 0), 0)
+  Object.keys(OPT).reduce((a, k) => a + (OPT[k].fx === key ? ((s.opt && s.opt[k]) || 0) * OPT[k].per : 0), 0) +
+  ((s.end && s.end.fx && s.end.fx[key]) || 0)
 
 export const RES = { food: { base: 4 }, min: { base: 6 } }
 // Ceny w Imperium: stacja handlowa i giełda poprawiają obie strony o 5%, ale zakup zawsze zostaje droższy od sprzedaży

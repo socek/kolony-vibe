@@ -1,5 +1,6 @@
 import { moveJob, shiftJob, setLim, movePwr, shiftPwr, setPlim, newSite, moveSite, shiftSite, setSiteLim } from './game/jobs.js'
 import { setProject } from './game/projects.js'
+import { payTribute } from './game/endless.js'
 import { siteToCancel, markDemolish, undoDemolish, siteRefund } from './game/demolish.js'
 import { t } from './i18n.js'
 import { reactive, computed } from 'vue'
@@ -91,6 +92,9 @@ export function demolish(k) {
   if (markDemolish(s, k)) { beep(180, 0.08); persist() }
 }
 export function undoDemolishB(k) { if (undoDemolish(game.s, k)) { beep(520, 0.05); persist() } }
+
+// danina Imperium w grze bez końca (src/game/endless.js)
+export function payTributeB() { if (payTribute(game.s)) { beep(990, 0.12); persist() } }
 
 // projekt laboratoriów po zbadaniu całego drzewa (src/game/projects.js)
 export function chooseProject(k) { if (setProject(game.s, k)) { beep(880, 0.04); persist() } }

@@ -27,7 +27,7 @@ export default {
 
   'scen.pick': 'WYBIERZ SCENARIUSZ', 'scen.mult': 'wynik ×{m}', 'scen.goal': 'Cel: {g}', 'scen.noScore': 'bez wyniku', 'scen.wip': 'W PRZYGOTOWANIU', 'scen.start': 'ROZPOCZNIJ',
   'intro.diff': 'Poziom trudności: {d}', 'intro.patron': 'ZLECENIODAWCA', 'intro.task': 'TWOJE ZADANIE',
-  'intro.taskText': '{g} w ciągu {n} dni.', 'intro.taskFree': 'Buduj kolonię tak długo, jak chcesz – bez celu i bez terminu. Uważaj tylko na głód, bunt i bankructwo.', 'intro.go': 'DO DZIEŁA!',
+  'intro.taskText': '{g} w ciągu {n} dni.', 'intro.taskFree': 'Gra bez końca: awansuj kolonię przez kolejne rangi, oddawaj Imperium daniny i odpieraj coraz silniejsze najazdy. Uważaj na głód, bunt i bankructwo.', 'intro.go': 'DO DZIEŁA!',
   'choice.look': 'OBEJRZYJ KOLONIĘ (DECYZJA POCZEKA)'
 }
 export const end = {
