@@ -2,7 +2,7 @@
 import { t } from '../i18n.js'
 import { computed } from 'vue'
 import { game, c, payTributeB } from '../store.js'
-import { rankName, rankProgress, canPay, yearOf, threatOf, raidPower, endScore, readRecords, TRIB_LOSE } from '../game/endless.js'
+import { rankName, rankProgress, canPay, yearOf, threatOf, raidPower, endScore, readRecords, TRIB_LOSE, TRIB_EVERY, RAID_WARN } from '../game/endless.js'
 import { daysTxt, fmt } from '../game/format.js'
 import PixelIcon from './PixelIcon.vue'
 import MeterBar from './MeterBar.vue'
@@ -28,9 +28,11 @@ const rec = computed(() => (s.value.m, readRecords()))
     </div>
 
     <div class="row" style="margin-top:8px">
-      <span><PixelIcon name="cr" />{{ t('inf.trib', { a: fmt(trib.a), r: t('inf.res.' + trib.k) }) }} <span class="small" :class="left <= 10 ? 'neg' : 'sub'">{{ t('inf.tribDue', { d: daysTxt(left) }) }}</span></span>
+      <span><PixelIcon name="cr" />{{ t('inf.trib', { a: fmt(trib.a), r: t('inf.res.' + trib.k) }) }} <span class="small" :class="left <= RAID_WARN ? 'neg' : left <= 30 ? 'warn' : 'sub'">{{ t('inf.tribDue', { d: daysTxt(left) }) }}</span></span>
       <button :disabled="!canPay(s)" @click="payTributeB">{{ t('inf.pay') }}</button>
     </div>
+    <!-- czas do terminu daniny: pasek maleje, zielony → żółty (≤ 30 dni) → czerwony (≤ 10 dni, wtedy też ostrzeżenie w raporcie) -->
+    <MeterBar :value="Math.min(TRIB_EVERY, left)" :max="TRIB_EVERY" :cls="left <= RAID_WARN ? 'neg' : left <= 30 ? 'warn' : ''" data-trib-time />
     <div v-if="e.miss" class="small neg">{{ t('inf.missed', { m: e.miss, max: TRIB_LOSE }) }}</div>
 
     <div class="row small" style="margin-top:8px">

@@ -442,6 +442,9 @@ test('Piaskownica: bez limitu dni, z rangami, daniną i najazdami', async ({ pag
   const panel = page.locator('[data-endless]')
   await expect(panel).toContainText('Ranga: Placówka')
   await expect(panel).toContainText('Danina: 300 t żywności')
+  // pasek czasu do terminu daniny: na starcie pełny i zielony
+  await expect(panel.locator('[data-trib-time] i').first()).toHaveAttribute('style', /width: 100%/)
+  await expect(panel.locator('[data-trib-time] i').first()).not.toHaveClass(/warn|neg/)
   await expect(panel).toContainText('najazd za')
   await panel.getByRole('button', { name: 'ODDAJ' }).click()
   await expect(panel).toContainText('Danina: 260 t minerałów')
