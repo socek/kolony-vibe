@@ -13,7 +13,7 @@ import { EVENTS } from './game/events.js'
 import { dateOf } from './game/format.js'
 import { beep } from './game/audio.js'
 import { settings, stopWhy } from './game/stops.js'
-import { sendExpedition, addDeposit, nbTrade } from './game/expeditions.js'
+import { sendExpedition, stopRepeat, addDeposit, nbTrade } from './game/expeditions.js'
 import { shipTrade, setPax, tickShipArrival, robTrade } from './game/market.js'
 import { empAdd, empCancel } from './game/empireTrade.js'
 import { moveRob, shiftRob, setRobTarget, robTarget, hasRobots } from './game/robots.js'
@@ -38,7 +38,7 @@ const resumable = saved && !saved.over ? saved : null
 // game.s – stan gry (zapisywany), ui – stan interfejsu
 export const game = reactive({ s: resumable || newState() })
 export const ui = reactive({
-  tab: 'raport', qty: 50, expRange: 'near', expTeam: 5, expGoal: 'dep', expSol: 0, expEng: 0, screen: 'boot', from: null, bootPlayed: false, busy: false, turn: null, devMsg: '',
+  tab: 'raport', qty: 50, expRange: 'near', expTeam: 5, expGoal: 'dep', expSol: 0, expEng: 0, expRepeat: false, screen: 'boot', from: null, bootPlayed: false, busy: false, turn: null, devMsg: '',
   savedDay: resumable ? resumable.m : null, saveDropped: loaded.dropped, lastPlace: null, turnsDone: 0, hint: null, reasons: [],
   // telefon: wysuwane menu (src/drawers.js) – mobile: tryb włączony, drawer: null | 'tabs' | 'menu', swipeHint: wskazówka o gestach
   mobile: false, drawer: null, swipeHint: false
@@ -151,7 +151,9 @@ export function limit(k, v) { setLim(game.s, k, v); persist() }
 export function pwrTo(k, before) { movePwr(game.s, k, before); beep(600, 0.03); persist() }
 export function pwrShift(k, d, visible) { if (shiftPwr(game.s, k, d, visible)) { beep(600, 0.03); persist() } }
 export function pwrLimit(k, v) { setPlim(game.s, k, v); persist() }
-export function sendExp() { if (sendExpedition(game.s, ui.expRange, ui.expTeam, ui.expGoal, ui.expSol, ui.expEng)) { track('expedition', { range: ui.expRange, goal: ui.expGoal, team: ui.expTeam }); ui.expSol = 0; ui.expEng = 0; beep(440, 0.12); persist() } }
+// stała wyprawa: przerwanie (wraca w terminie, ale już nie wyrusza znowu)
+export function stopExpRepeat(i) { if (stopRepeat(game.s, i)) { beep(300, 0.05); persist() } }
+export function sendExp() { if (sendExpedition(game.s, ui.expRange, ui.expTeam, ui.expGoal, ui.expSol, ui.expEng, ui.expRepeat)) { track('expedition', { range: ui.expRange, goal: ui.expGoal, team: ui.expTeam }); ui.expSol = 0; ui.expEng = 0; beep(440, 0.12); persist() } }
 export function neighborTrade(k) { if (nbTrade(game.s, k)) { beep(740, 0.05); persist() } }
 export function law(k) { if (toggleLaw(game.s, k, t)) { track('law', { law: k, on: game.s.laws.includes(k) }); beep(650, 0.08); persist() } }
 export function campaign(k) { if (startCampaign(game.s, k)) { track('campaign', { campaign: k }); beep(700, 0.1); persist() } }

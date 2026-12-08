@@ -94,5 +94,8 @@ export default {
   'exp.f.fight': 'spotkanie z osadnikami skończyło się bójką – zginęło {n} kolonistów',
   'exp.f.calm': 'osadnicy byli wrogo nastawieni, ale żołnierze załagodzili sytuację',
   'exp.lost': 'Zginęło {n} z {of} uczestników.', 'exp.also': 'przy okazji:',
+  'exp.again': 'Stała wyprawa ({r}) wyrusza ponownie.',
+  'exp.againFail': 'Stała wyprawa ({r}) nie mogła wyruszyć ponownie: {why}',
+  'exp.againTip': 'Wyślij ją znowu w zakładce WYPRAWY, gdy warunki pozwolą.',
   'exp.back': '★ Wyprawa ({r}, cel: {g}) wróciła: {f}.', 'exp.backEmpty': 'Wyprawa ({r}, cel: {g}) wróciła z niczym.'
 }

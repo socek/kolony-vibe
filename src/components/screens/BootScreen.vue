@@ -7,7 +7,10 @@ import { versionLabel } from '../../game/changelog.js'
 
 // Ekran startowy udający wczytywanie gry na C64
 // linie „wczytywania” – druga zależy od języka (WERSJA / VERSION)
-const lines = () => ['KOLONY VIBE', t('log.version', { v: versionLabel(true).replace(/[„”]/g, '') }) + ' · (C) 2026', '', 'READY.', 'LOAD "KOLONY VIBE",8,1', 'SEARCHING FOR KOLONY VIBE', 'LOADING', 'READY.']
+// BUILD – numer builda wstawiany przy budowaniu (vite.config.js), np. „#57 · 7513edb · 08.12 02:35”
+/* global __BUILD__ */
+const BUILD = typeof __BUILD__ !== 'undefined' ? __BUILD__ : 'dev'
+const lines = () => ['KOLONY VIBE', t('log.version', { v: versionLabel(true).replace(/[„”]/g, '') }) + ' · (C) 2026', 'BUILD ' + BUILD, '', 'READY.', 'LOAD "KOLONY VIBE",8,1', 'SEARCHING FOR KOLONY VIBE', 'LOADING', 'READY.']
 const LINES = lines()
 // animacja „wczytywania” leci tylko raz, przy uruchomieniu gry – po powrocie z zasad, „O grze” itp. ekran pokazuje się od razu
 const shown = ref(ui.bootPlayed ? LINES.length + 1 : 0)

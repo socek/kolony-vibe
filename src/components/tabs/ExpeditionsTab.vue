@@ -1,7 +1,7 @@
 <script setup>
 import { t } from '../../i18n.js'
 import { computed } from 'vue'
-import { game, c, ui, sendExp } from '../../store.js'
+import { game, c, ui, sendExp, stopExpRepeat } from '../../store.js'
 import { RANGES, TEAMS, GOALS, OTHER_CHANCE, MAX_SPEC_IN_TEAM, rangeOf, rangeName, teamOf, expChance, expCost, expDays, expRisk, canSend, busyRange, depTotal, MIN_POP_LEFT } from '../../game/expeditions.js'
 import { TECH } from '../../game/constants.js'
 import { fmt, daysTxt } from '../../game/format.js'
@@ -60,6 +60,7 @@ const plan = computed(() => {
       {{ t('ex.cost', { cr: plan.cost.cr, food: plan.cost.food }) }} ·
       <span :class="plan.risk ? 'warn' : 'pos'">{{ t('ex.risk', { n: Math.round(plan.risk * 100) }) }}</span>
     </div>
+    <label class="small exprep" style="display:block;margin-top:6px"><input v-model="ui.expRepeat" type="checkbox" data-exp-repeat> {{ t('ex.repeat') }}</label>
     <div class="row" style="margin-top:6px">
       <span class="small" :class="{ neg: plan.why }">{{ plan.why || t('ex.minLeft', { n: MIN_POP_LEFT }) }}</span>
       <button :disabled="!!plan.why" @click="sendExp">{{ t('ex.send') }}</button>
@@ -70,6 +71,7 @@ const plan = computed(() => {
     <div class="row"><span class="t"><PixelIcon name="exp" />{{ t('ex.field') }}</span><span>{{ t('ex.away', { n: away }) }}</span></div>
     <div v-for="(x, i) in s.exp" :key="i" style="margin-top:4px">
       <div class="row small"><span>{{ t('ex.line', { r: rangeName(s, rangeOf(x.r)), g: GOALS.find(g => g.k === (x.goal || 'dep')).n.toLowerCase(), n: x.team, sol: x.sol || 0, eng: x.eng || 0 }) }}</span><span>{{ t('ex.back', { d: daysTxt(x.left) }) }}</span></div>
+      <div v-if="x.rep" class="row small" data-exp-rep><span class="pos">{{ t('ex.repOn') }}</span><button @click="stopExpRepeat(i)">{{ t('ex.repStop') }}</button></div>
       <MeterBar :value="(x.days || rangeOf(x.r).days) - x.left" :max="x.days || rangeOf(x.r).days" />
     </div>
   </div>

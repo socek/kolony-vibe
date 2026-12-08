@@ -94,5 +94,8 @@ export default {
   'exp.f.fight': 'the meeting with the settlers ended in a brawl – {n} colonists died',
   'exp.f.calm': 'the settlers were hostile, but the soldiers calmed the situation down',
   'exp.lost': '{n} of {of} members died.', 'exp.also': 'also:',
+  'exp.again': 'Standing expedition ({r}) sets out again.',
+  'exp.againFail': 'Standing expedition ({r}) could not set out again: {why}',
+  'exp.againTip': 'Send it again in the EXPEDITIONS tab when conditions allow.',
   'exp.back': '★ The expedition ({r}, target: {g}) has returned: {f}.', 'exp.backEmpty': 'The expedition ({r}, target: {g}) came back empty-handed.'
 }
