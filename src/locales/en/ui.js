@@ -19,6 +19,7 @@ export default {
   'top.left': p => p.n + ' ' + enForm(p.n, 'DAY', 'DAYS') + ' LEFT',
 
   'tile.pop': 'Colonists', 'tile.mor': 'Morale', 'tile.food': 'Food', 'tile.energy': 'Energy', 'tile.min': 'Minerals',
+  'tile.projNone': 'choose a lab project', 'tile.crDay': 'cr/d', 'tile.projNow': p => p.n + ' · lvl ' + p.l + (p.b ? ' (now +' + p.b + '%)' : '') + (p.d ? ' · next in ' + p.d : ' · stalled'),
   'tile.cr': 'Credits', 'tile.res': 'Research', 'tile.resNow': p => p.n + (p.d ? ' · in ' + p.d : ' · stalled'), 'tile.resNone': 'no project', 'tile.work': 'Workers',
   'tile.depNone': 'deposits: none',
   'tile.dep': p => 'deposits: ' + p.t + ' t' + (p.days != null ? ' · ' + p.days : ''),
