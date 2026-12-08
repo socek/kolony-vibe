@@ -11,7 +11,7 @@ export const REP = {
   waste: { c: 'warn', i: 'energy' }, // dawny wpis (zapisy sprzed 0.4 mogą go jeszcze mieć w raporcie)
   hunger: { c: 'neg', i: 'food' }, hungerHold: { c: 'warn', i: 'food' }, stall: { c: 'warn', i: 'build' }, short: { c: 'warn', i: 'work' }, black: { c: 'neg', i: 'energy' },
   crowd: { c: 'warn', i: 'house' }, born: { c: '', i: 'colonist' }, imm: { c: '', i: 'colonist' }, emig: { c: 'neg', i: 'colonist' }, debt: { c: 'neg', i: 'cr' }, loss: { c: 'warn', i: 'store' },
-  nodep: { c: 'neg', i: 'min' }, trained: { c: 'pos', i: 'school' }, nosci: { c: 'warn', i: 'lab' }, noeng: { c: 'warn', i: 'repair' }, broke: { c: 'warn', i: 'repair' }, tamed: { c: 'pos', i: 'pen' }, ice: { c: 'pos', i: 'icefac' },
+  nodep: { c: 'neg', i: 'min' }, minFull: { c: 'warn', i: 'store' }, trained: { c: 'pos', i: 'school' }, nosci: { c: 'warn', i: 'lab' }, noeng: { c: 'warn', i: 'repair' }, broke: { c: 'warn', i: 'repair' }, tamed: { c: 'pos', i: 'pen' }, ice: { c: 'pos', i: 'icefac' },
   nores: { c: 'warn', i: 'res' }, noproj: { c: 'warn', i: 'lab' }, synth: { c: '', i: 'synth' }, emp: { c: '', i: 'port' }, robBuilt: { c: 'pos', i: v => robIcon(Object.keys(v).filter(k => k !== 'a')) }, robNoMin: { c: 'warn', i: v => robIcon([v._k]) }, robNoRoom: { c: 'warn', i: 'hangar' }, robRot: { c: 'neg', i: 'robot' }, ship: { c: '', i: 'port' }, shipIn: { c: 'pos', i: 'port' }
 }
 // ikonka typu robota, gdy wpis dotyczy jednego typu; kilka typów – ogólna ikonka robota

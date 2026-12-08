@@ -35,6 +35,7 @@ export default {
     const where = f >= 1 && m >= 1 ? 'Cold stores and mineral warehouses full' : f >= 1 ? 'Cold stores full' : 'Mineral warehouses full'
     return where + ' – ' + ws(d) + (f >= 1 ? f + ' t of food' : '') + (f >= 1 && m >= 1 ? ' and ' : '') + (m >= 1 ? m + ' t of minerals' : '') + ' lost.'
   },
+  'rep.minFull': (p, t) => 'Mineral storage full – the mines paused extraction' + dd(p.d, t) + '.', 'rep.minFull.tip': 'Build a store or use the minerals (construction, robots, market) – the deposits stay untouched.',
   'rep.nodep': (p, t) => 'The mines are idle' + dd(p.d, t) + ' – all deposits are exhausted.', 'rep.nodep.tip': 'Send an expedition in the EXPEDITIONS tab.',
   'rep.robBuilt': ({ v, d }, t) => { const a = Object.keys(v).filter(k => k !== 'a' && v[k] > 0).map(k => v[k] + ' × ' + t('rob.' + k + '.n').toLowerCase())
     return 'The factories built ' + ws(d) + v.a + ' ' + enForm(v.a, 'robot', 'robots') + (a.length ? ' (' + a.join(', ') + ')' : '') + dd(d, t) + '.' },

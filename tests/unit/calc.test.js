@@ -1,6 +1,7 @@
 import { describe, it, expect } from 'vitest'
 import { calc } from '../../src/game/calc.js'
 import { newState } from '../../src/game/state.js'
+import { endTurn } from '../../src/game/turn.js'
 import { capOf, BLD, JOB_ORDER } from '../../src/game/constants.js'
 
 describe('nowa gra', () => {
@@ -79,6 +80,22 @@ describe('calc – produkcja i magazyny', () => {
     expect(calc(s).minProd).toBe(2)
     s.dep = []
     expect(calc(s).minProd).toBe(0)
+  })
+
+  it('przy pełnym magazynie kopalnie stają i nie zużywają złóż', () => {
+    const s = newState(); s.dep = [{ n: 'x', t: 500, max: 500 }]
+    const pot = calc(s).minPot
+    expect(pot).toBeGreaterThan(1)
+    s.min = capOf(s, 'min') - 1
+    let c = calc(s)
+    expect(c.minProd).toBeCloseTo(1)
+    expect(c.minFull).toBe(true)
+    s.min = capOf(s, 'min')
+    c = calc(s)
+    expect(c.minProd).toBe(0)
+    endTurn(s)
+    expect(s.dep[0].t).toBe(500)
+    expect(s.report.some(e => e.k === 'minFull')).toBe(true)
   })
 
   it('chłodnie i magazyny minerałów mają osobne pojemności', () => {

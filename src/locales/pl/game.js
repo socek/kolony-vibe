@@ -35,6 +35,7 @@ export default {
     const where = f >= 1 && m >= 1 ? 'Chłodnie i magazyny minerałów pełne' : f >= 1 ? 'Chłodnie pełne' : 'Magazyny minerałów pełne'
     return where + ' – stracono ' + ws(d) + (f >= 1 ? f + ' t żywności' : '') + (f >= 1 && m >= 1 ? ' i ' : '') + (m >= 1 ? m + ' t minerałów' : '') + '.'
   },
+  'rep.minFull': (p, t) => 'Magazyny minerałów pełne – kopalnie wstrzymały wydobycie' + dd(p.d, t) + '.', 'rep.minFull.tip': 'Zbuduj magazyn albo zużyj minerały (budowa, roboty, rynek) – złoża czekają nietknięte.',
   'rep.nodep': (p, t) => 'Kopalnie stoją' + dd(p.d, t) + ' – wszystkie złoża są wyczerpane.', 'rep.nodep.tip': 'Wyślij wyprawę w zakładce WYPRAWY.',
   'rep.robBuilt': ({ v, d }, t) => { const a = Object.keys(v).filter(k => k !== 'a' && v[k] > 0).map(k => v[k] + ' × ' + t('rob.' + k + '.n').toLowerCase())
     return 'Fabryki zbudowały ' + ws(d) + v.a + ' ' + plForm(v.a, 'robota', 'roboty', 'robotów') + (a.length ? ' (' + a.join(', ') + ')' : '') + dd(d, t) + '.' },

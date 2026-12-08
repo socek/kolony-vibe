@@ -79,6 +79,7 @@ export function endTurn(s, acc, auto = {}) {
   else if (hdPrev > 0) add('hungerHold', { _day: c.hungerNext })
   s.min += c.minProd
   for (const n of extract(s, c.minProd)) { note('Wyczerpano: ' + n + '.', 'warn', null, 'min'); stops.add('depleted') }
+  if (c.minFull) add('minFull')
   edge('nodep', s.b.mine > 0 && !s.dep.length)
   if (s.b.mine > 0 && !s.dep.length) add('nodep')
   s.cr += c.taxInc + c.trade - c.maint + c.patentInc

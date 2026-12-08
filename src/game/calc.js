@@ -136,7 +136,9 @@ export function calc(s) {
   const pOut = k => out(k) * (P[k] ?? 1)
   const synthFood = synthPot * synthUse * (P.synth ?? 1)
   const foodProd = (pOut('farm') + pOut('farm2')) * sea.food * (mods.farmMul || 1) * (1 + techFx(s, 'farm')) + pOut('kelp') + huntFood + synthFood
-  const minPot = (pOut('mine') + pOut('mine2')) * (1 + techFx(s, 'min')), deps = depTotal(s), minProd = Math.min(minPot, deps), resProd = pOut('lab') * (1 + lawFx(s, 'res')) * (1 + techFx(s, 'res'))
+  // kopalnie wydobywają najwyżej tyle, ile zmieści magazyn – przy pełnym stają, zamiast marnować złoża (minFull)
+  const minPot = (pOut('mine') + pOut('mine2')) * (1 + techFx(s, 'min')), deps = depTotal(s), minRoom = Math.max(0, capOf(s, 'min') - s.min)
+  const minProd = Math.min(minPot, deps, minRoom), minFull = minPot > 0 && deps > 0 && minRoom < Math.min(minPot, deps), resProd = pOut('lab') * (1 + lawFx(s, 'res')) * (1 + techFx(s, 'res'))
   // laboratoria bez technologii do zbadania pracują nad projektem (src/game/projects.js); patenty dają kredyty
   const labIdle = !s.rs && !nextTech(s), patentInc = labIdle && s.proj === 'patent' ? resProd * PATENT_CR : 0
   const taxInc = s.pop * s.tax * 0.0167 * (1 + lawFx(s, 'tax')) * (1 + techFx(s, 'tax')), trade = pOut('port'), maint = nb * MAINT + lawFx(s, 'cr')
@@ -189,7 +191,7 @@ export function calc(s) {
     const v = g === 'farm' ? (k === 'kelp' ? pOut(k) : pOut(k) * sea.food * (mods.farmMul || 1)) : pOut(k) * minScale
     robFx[g].op += v * sh.op; robFx[g].auto += v * sh.auto
   }
-  return { labIdle, patentInc, robFx, facPts, robA, opA, robEn, robDef, mechs, drones, fx, faunaRed, tameRate, tameMor, iceProd, huntFood, season: seasonOf(s),  repairPts, E, M, specA, ordA, wCap, synthPot, synthUse, synthFood, synthMor, sciMissing, train, hospRed, spTot, wNeed, builders, sites, foodCap, minCap, foodWaste, minWaste, enCap, enStore, enWaste, cap, workforce, workRate: workRateV, needed, e, f, P, enWant, enGot, enInfra, gotInfra, heat, enProd, enNeed, foodProd, foodCons, minPot, deps, minProd, resProd, taxInc, trade, maint, unemp, shortRatio, hungerNext, hungerDeaths, mt, crowd, unempPen, black, starv, recB, def, defRed }
+  return { minFull, labIdle, patentInc, robFx, facPts, robA, opA, robEn, robDef, mechs, drones, fx, faunaRed, tameRate, tameMor, iceProd, huntFood, season: seasonOf(s),  repairPts, E, M, specA, ordA, wCap, synthPot, synthUse, synthFood, synthMor, sciMissing, train, hospRed, spTot, wNeed, builders, sites, foodCap, minCap, foodWaste, minWaste, enCap, enStore, enWaste, cap, workforce, workRate: workRateV, needed, e, f, P, enWant, enGot, enInfra, gotInfra, heat, enProd, enNeed, foodProd, foodCons, minPot, deps, minProd, resProd, taxInc, trade, maint, unemp, shortRatio, hungerNext, hungerDeaths, mt, crowd, unempPen, black, starv, recB, def, defRed }
 }
 
 // najtańsza niezbadana technologia dostępna w scenariuszu tej gry (undefined – wszystko zbadane)
