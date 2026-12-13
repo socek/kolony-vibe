@@ -34,7 +34,9 @@ export const BLD = {
   gallery: { cr: 2500, mi: 800, w: 10, en: 6, crew: 20, bt: 400, sc: ['sill'], max: 1 },
   geo: { cr: 260, mi: 120, w: 5, en: 0, p: 18, crew: 6, bt: 50, sc: ['ice'] },
   icefac: { cr: 300, mi: 150, w: 8, en: 4, p: 6, crew: 6, bt: 50, sc: ['ice'] },
-  gun: { cr: 220, mi: 100, w: 4, en: 1, crew: 5, bt: 40, req: 'cannon' }
+  gun: { cr: 220, mi: 100, w: 4, en: 1, crew: 5, bt: 40, req: 'cannon' },
+  // stacja dyplomatyczna (scenariusz Przewrót): każda odkrywa 2 kolonie (src/game/coup.js)
+  embassy: { cr: 450, mi: 200, w: 0, en: 1.5, crew: 4, bt: 70, max: 4, sc: ['coup'] }
 }
 
 // Grupy budynków na liście budowy
@@ -43,7 +45,7 @@ export const BLD_GROUPS = [
   { k: 'ind', icon: 'mine', color: 'var(--yellow)', ks: ['power', 'power2', 'geo', 'battery', 'mine', 'mine2', 'store', 'lab', 'factory', 'hangar'] },
   { k: 'pop', icon: 'pop', color: 'var(--red)', ks: ['house', 'school', 'hosp', 'rec', 'pen', 'port', 'platform', 'module'] },
   { k: 'def', icon: 'shield', color: 'var(--cyan)', ks: ['shield', 'gun', 'fence'] },
-  { k: 'goal', icon: 'res', color: 'var(--white)', ks: ['golf', 'gallery', 'icefac'] }
+  { k: 'goal', icon: 'res', color: 'var(--white)', ks: ['golf', 'gallery', 'icefac', 'embassy'] }
 ]
 
 // Gałęzie drzewa technologii (kolumny schematu)
@@ -55,6 +57,9 @@ export const TECH_BRANCHES = [
   { k: 'exp', color: 'var(--white)' },
   { k: 'trade', color: 'var(--text)' }
 ]
+// Technologie Imperium (imp): nie ma ich w drzewie. Pojawiają się tylko przez zlecenie LUJ na technologię
+// (orders.js) – po przyjęciu zlecenia trafiają do s.impTech i na górę zakładki TECHNOLOGIE.
+// Każda może być zaproponowana najwyżej raz w grze. fx – premie (techFx), np. farm: 0.2 = +20% plonów z farm.
 
 // Technologie: g – gałąź, c – koszt w punktach badań, req – wymagane technologie, d – efekt
 export const TECH = {
@@ -79,19 +84,43 @@ export const TECH = {
   chrono1: { g: 'ind', c: 120, req: ['graph'], sc: ['ticktock'] },
   chrono2: { g: 'ind', c: 180, req: ['chrono1', 'auto'], sc: ['ticktock'] },
   stretch: { g: 'ind', c: 300, req: ['chrono2', 'med'], sc: ['ticktock'] },
+  // „Bezpośredni tunel czasoprzestrzenny do stolicy” – klucz exchange został z dawnej Giełdy międzygwiezdnej (zapisy)
   exchange: { g: 'trade', c: 60, req: [] },
-  propa: { g: 'trade', c: 80, req: ['exchange', 'holo'] }
+  propa: { g: 'trade', c: 80, req: ['exchange', 'holo'] },
+  impSoil: { g: 'imp', imp: true, c: 110, req: [], fx: { farm: 0.2 } },
+  impFusion: { g: 'imp', imp: true, c: 130, req: [], fx: { en: 0.2 } },
+  impDrill: { g: 'imp', imp: true, c: 120, req: [], fx: { min: 0.25 }, nosc: ['sill'] },
+  impArchive: { g: 'imp', imp: true, c: 140, req: [], fx: { res: 0.2 } },
+  impTax: { g: 'imp', imp: true, c: 100, req: [], fx: { tax: 0.2 } },
+  impAlloy: { g: 'imp', imp: true, c: 110, req: [], fx: { repair: 0.4 } },
+  impCradle: { g: 'imp', imp: true, c: 120, req: [], fx: { growth: 0.25 } },
+  impGuard: { g: 'imp', imp: true, c: 120, req: [], fx: { def: 0.3 } }
 }
+export const IMP_TECH = Object.keys(TECH).filter(k => TECH[k].imp)
+// Optymalizacje – projekty laboratoriów po zbadaniu całego drzewa (src/game/projects.js): każdy poziom
+// daje per premii w dziedzinie fx, koszt kolejnego poziomu rośnie o połowę (c – koszt pierwszego)
+export const OPT = {
+  optFarm: { fx: 'farm', per: 0.03, c: 80 },
+  optEn: { fx: 'en', per: 0.03, c: 80 },
+  optMin: { fx: 'min', per: 0.03, c: 80, nosc: ['sill'] },
+  optRepair: { fx: 'repair', per: 0.05, c: 60 },
+  optDef: { fx: 'def', per: 0.05, c: 70 }
+}
+// suma premii z odkrytych technologii Imperium, poziomów optymalizacji i awansów kolonii w grze bez końca
+// (s.end.fx, src/game/endless.js) dla danego klucza (0, gdy żadnych)
+export const techFx = (s, key) => IMP_TECH.reduce((a, k) => a + ((s.tech && s.tech[k] && TECH[k].fx[key]) || 0), 0) +
+  Object.keys(OPT).reduce((a, k) => a + (OPT[k].fx === key ? ((s.opt && s.opt[k]) || 0) * OPT[k].per : 0), 0) +
+  ((s.end && s.end.fx && s.end.fx[key]) || 0)
 
 export const RES = { food: { base: 4 }, min: { base: 6 } }
-// Ceny w Imperium: stacja handlowa i giełda poprawiają obie strony o 5%, ale zakup zawsze zostaje droższy od sprzedaży
+// Ceny w Imperium: stacja handlowa poprawia obie strony o 5%, ale zakup zawsze zostaje droższy od sprzedaży
 export const marketPrices = (s, k) => {
-  const p = s.pr[k], m = (s.b.port ? 1 : 0) + (s.tech.exchange ? 1 : 0)
+  const p = s.pr[k], m = s.b.port ? 1 : 0
   return { sell: p * 0.8 * 1.05 ** m, buy: p * 1.45 * 0.95 ** m }
 }
 // Ceny na statku handlowym w doku: mnożniki ceny bazowej losowane przy każdym przylocie (s.dockPr, market.js).
 // Sprzedaż 0,92–1,12, zakup o 0,05–0,12 drożej – zawsze korzystniej niż w Imperium, nawet z premiami stacji i giełdy
-// (tam sprzedaż najwyżej 0,8·1,05² ≈ 0,88, zakup najmniej 1,45·0,95² ≈ 1,31).
+// (tam sprzedaż najwyżej 0,8·1,05 = 0,84, zakup najmniej 1,45·0,95 ≈ 1,38).
 export const SHIP_PR = { sell: [0.92, 1.12], spread: [0.05, 0.12] }
 export const shipPrices = (s, k) => {
   const m = (s.dockPr && s.dockPr[k]) || { sell: 1.02, buy: 1.1 }
@@ -102,7 +131,7 @@ export const BATCAP = 25, STBASE = 150, STCAP = 250, MAINT = 1, MORK = 0.11
 export const HUNGER_MAX = 12 // po tylu dniach głodu kolonia wymiera
 export const DAYS = 365, YEAR = 2150, KEY = 'kolony-vibe-v2'
 
-export const INFRA = ['battery', 'fridge', 'store', 'house', 'shield', 'platform', 'module', 'golf', 'hangar']
+export const INFRA = ['battery', 'fridge', 'store', 'house', 'shield', 'platform', 'module', 'golf', 'hangar', 'embassy']
 // Roboty: s.rob – liczba robotów każdego typu (robots.js). Hangar mieści HANGAR_CAP robotów, reszta stoi pod gołym niebem
 // (niszczeje), a w scenariuszach z ograniczonym miejscem zajmuje miejsce: ROB_PER_SLOT robotów na jedno miejsce.
 export const HANGAR_CAP = 10, ROB_PER_SLOT = 5
@@ -146,7 +175,8 @@ export const HOUSE_CAP = 60
 export const houseCapOf = s => (s.b.house || 0) * HOUSE_CAP * (s.tech.stack ? 1.5 : 1)
 // czy technologia istnieje w scenariuszu tej gry (część technologii jest tylko w wybranych scenariuszach)
 // technologia jest w scenariuszu: sc – tylko w tych scenariuszach, nosc – nie w tych (np. bez budynku, który odblokowuje)
-export const techIn = (s, k) => { const x = TECH[k], sc = s.sc || 'moon'; return (!x.sc || x.sc.includes(sc)) && !(x.nosc || []).includes(sc) }
+// technologia Imperium – dopiero po przyjęciu zlecenia LUJ (s.impTech)
+export const techIn = (s, k) => { const x = TECH[k], sc = s.sc || 'moon'; return (!x.sc || x.sc.includes(sc)) && !(x.nosc || []).includes(sc) && (!x.imp || (s.impTech || []).includes(k)) }
 // wymagania liczące się w tym scenariuszu – technologii nieobecnych w scenariuszu nie trzeba badać
 export const techReqs = (s, k) => TECH[k].req.filter(r => techIn(s, r))
 // czy wszystkie wymagania technologii są odkryte

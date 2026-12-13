@@ -7,14 +7,32 @@ export default {
   'sc.and': ' and ',
 
   'diff.free': 'FREE PLAY',
+  'sc.huu.n': 'Top of the Union',
+  'sc.huu.patron': 'Chief Controller of Orders of the Human Union of Unity and Keeper of the Brass “Done” Stamp',
+  'sc.huu.story': [
+    'For the Emperor’s Jubilee the Human Union of Unity chooses one colony to be named “Top of the Union”. There is only one criterion: a perfect reputation in the HUU order register.',
+    'The Chief Controller hates disorder: he assigns the orders himself and nobody may refuse. Luckily there is only ever one at a time – but every failed one stays in the register forever.'
+  ],
+  'sc.huu.goal': 'reach 100% reputation with the HUU', 'sc.huu.short': 'GOAL: REPUTATION 100%', 'sc.huu.status': 'HUU reputation {r}/100',
+  'sc.huu.win': 'The Chief Controller pressed the Brass “Done” Stamp onto the plaque in front of the town hall. The colony is Top of the Union, and the Controller reportedly smiled for the first time in his life.',
+  'sc.huu.features': 'HUU orders are accepted automatically, always only one at a time. Every completed order raises your reputation, every failed one lowers it a lot.',
+  'sc.coup.n': 'The Great Coup',
+  'sc.coup.patron': 'Secret Committee for the Liberation of the Colonies, officially operating as the Imperial Anniversaries Fan Club',
+  'sc.coup.story': [
+    'The Emperor’s hundredth birthday is the perfect moment – the entire Imperial Guard will be busy with the parade. The Secret Committee has decided it is time for the colonies to regain their freedom.',
+    'Your colony is to lead the coup. Build an army, make contacts through the diplomatic station and win the trust of other colonies – but carefully: the more the Empire suspects you, the stronger its garrison and the closer the purge.'
+  ],
+  'sc.coup.goal': 'overthrow the Empire by force', 'sc.coup.short': 'GOAL: COUP', 'sc.coup.status': 'force ratio {r}',
+  'sc.coup.win': 'The Imperial Guard laid down its arms and the colonies declared freedom. The Emperor celebrates his hundredth birthday in retirement.',
+  'sc.coup.features': 'No time limit. A diplomatic station, orders from other colonies, imperial alert, a growing garrison and a coup – with a chance, not a certainty.',
   'sc.sandbox.n': "The Emperor's Sandbox",
   'sc.sandbox.patron': 'Keeper of the Imperial Sandbox, Guardian of the Bucket and Curator of the Fish-Shaped Moulds',
   'sc.sandbox.story': [
     'As a child, Emperor Gory spent whole days on this planet building sandcastles. Nobody uses it any more, and His Majesty decided it would be a shame to waste so much good sand.',
     "You can build here as much as you like and for as long as you like – nobody holds you to a goal or a deadline. Famine, revolt and bankruptcy are still real, though. And do not touch the Emperor's favourite spade."
   ],
-  'sc.sandbox.goal': 'no goal – build as much as you like', 'sc.sandbox.short': 'FREE PLAY', 'sc.sandbox.status': 'the colony has existed for {n} days',
-  'sc.sandbox.win': '', 'sc.sandbox.features': 'No goal and no day limit, no score in the table. You can still lose.',
+  'sc.sandbox.goal': 'endless – promote the colony, pay tributes and repel raids', 'sc.sandbox.short': 'ENDLESS GAME', 'sc.sandbox.status': 'the colony has existed for {n} days',
+  'sc.sandbox.win': '', 'sc.sandbox.features': 'No day limit. Endless colony ranks, an Imperial tribute every 90 days, ever stronger raids and events. Its own score and records instead of the score table.',
   'sc.moon.n': 'Moon Jupiter-67',
   'sc.moon.patron': "Special Advisor to the Emperor for Spreading Book Reading among Citizens Reluctant to Read",
   'sc.moon.story': [

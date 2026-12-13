@@ -48,7 +48,24 @@ export const ICONS = {
   factory: ['........', 'a..a..a.', 'aa.aa.aa', 'aaaaaaaa', 'abbabbaa', 'aaaaaaaa', 'abbaadda', 'aaaaadda'],
   hangar: ['...ee...', '..eeee..', '.eeeeee.', 'eeeeeeee', 'e......e', 'e.aaaa.e', 'e.aaaa.e', 'e.aaaa.e'],
   robot: ['...bb...', '.aaaaaa.', '.aeaaea.', '.aaaaaa.', 'aaaaaaaa', 'a.aaaa.a', '..a..a..', '.aa..aa.'],
-  port: ['...aa...', '..aaaa..', '..aeea..', '..aaaa..', '.aaaaaa.', 'aa.aa.aa', '...dd...', '..d..d..']
+  port: ['...aa...', '..aaaa..', '..aeea..', '..aaaa..', '.aaaaaa.', 'aa.aa.aa', '...dd...', '..d..d..'],
+  // roboty (klucze jak w ROBOTS, src/game/robots.js): z operatorem – z kolonistą w kabinie, autonomiczne – z antenką
+  agro: ['..a.....', '.aaa....', '.cccc...', '.cccccc.', 'cccccccc', 'cccccccc', '.aa..aa.', '.aa..aa.'],
+  agroBot: ['...cc...', '...c....', '.cccccc.', '.caccac.', '.cccccc.', 'cccccccc', '..c..c..', '.cc..cc.'],
+  miner: ['.a......', 'aaa.....', 'eeeeb...', 'eeeebbb.', 'eeeebbbb', 'eeeebbb.', 'aaaab...', '.a.a....'],
+  minerBot: ['...ee...', '...e....', '.eeeeee.', '.eaeeae.', '.eeeeee.', 'eeeeeebb', '..e..e..', '.ee..ee.'],
+  mech: ['.ffffff.', '.faaaaf.', '.ffffff.', 'dffffffd', '.ffffff.', '..f..f..', '..f..f..', '.ff..ff.'],
+  drone: ['dd....dd', 'dd.aa.dd', '..aaaa..', '.aaddaa.', '.aaddaa.', '..aaaa..', 'dd.aa.dd', 'dd....dd'],
+  embassy: ['.....a..', '..eea...', '.eeeea..', 'eeeeee..', '.eeee...', '...b....', '..bbb...', '.bbbbb..'],
+  // ikonki wpisów raportu (src/game/report.js)
+  event: ['...bb...', '...bb...', 'bbbbbbbb', '.bbbbbb.', '..bbbb..', '.bbbbbb.', '.bb..bb.', 'b......b'],
+  evbad: ['....dd..', '...dd...', '..dd....', '.dddddd.', '....dd..', '...dd...', '..dd....', '.d......'],
+  alert: ['...dd...', '..dddd..', '..daad..', '.ddaadd.', '.ddaadd.', 'dddddddd', 'dddaaddd', 'dddddddd'],
+  warn: ['...bb...', '..bbbb..', '..bffb..', '.bbffbb.', '.bbffbb.', 'bbbbbbbb', 'bbbffbbb', 'bbbbbbbb'],
+  ok: ['........', '.......c', '......cc', 'c....cc.', 'cc..cc..', '.cccc...', '..cc....', '........'],
+  info: ['..eeee..', '.eeaaee.', 'eeeeeeee', 'eeeaaeee', 'eeeaaeee', 'eeeaaeee', '.eeaaee.', '..eeee..'],
+  stop: ['..dddd..', '.dddddd.', 'dddddddd', 'daaaaaad', 'daaaaaad', 'dddddddd', '.dddddd.', '..dddd..'],
+  badge: ['dd....dd', '.dd..dd.', '..dddd..', '..bbbb..', '.bbbbbb.', '.bbaabb.', '.bbbbbb.', '..bbbb..']
 }
 
 const cache = {}

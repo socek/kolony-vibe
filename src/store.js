@@ -1,7 +1,11 @@
 import { moveJob, shiftJob, setLim, movePwr, shiftPwr, setPlim, newSite, moveSite, shiftSite, setSiteLim } from './game/jobs.js'
+import { setProject } from './game/projects.js'
+import { payTribute } from './game/endless.js'
+import { acceptCol, deliverCol, launchCoup } from './game/coup.js'
+import { siteToCancel, markDemolish, undoDemolish, siteRefund } from './game/demolish.js'
 import { t } from './i18n.js'
 import { reactive, computed } from 'vue'
-import { BLD, TECH, DAYS, batCapOf, marketPrices } from './game/constants.js'
+import { BLD, TECH, DAYS, marketPrices } from './game/constants.js'
 import { calc } from './game/calc.js'
 import { newState, save, load } from './game/state.js'
 import { endTurn, clampStore, snapshot } from './game/turn.js'
@@ -9,7 +13,7 @@ import { EVENTS } from './game/events.js'
 import { dateOf } from './game/format.js'
 import { beep } from './game/audio.js'
 import { settings, stopWhy } from './game/stops.js'
-import { sendExpedition, addDeposit, nbTrade } from './game/expeditions.js'
+import { sendExpedition, stopRepeat, addDeposit, nbTrade } from './game/expeditions.js'
 import { shipTrade, setPax, tickShipArrival, robTrade } from './game/market.js'
 import { empAdd, empCancel } from './game/empireTrade.js'
 import { moveRob, shiftRob, setRobTarget, robTarget, hasRobots } from './game/robots.js'
@@ -34,18 +38,20 @@ const resumable = saved && !saved.over ? saved : null
 // game.s – stan gry (zapisywany), ui – stan interfejsu
 export const game = reactive({ s: resumable || newState() })
 export const ui = reactive({
-  tab: 'raport', qty: 50, expRange: 'near', expTeam: 5, expGoal: 'dep', expSol: 0, expEng: 0, screen: 'boot', from: null, bootPlayed: false, busy: false, turn: null, devMsg: '',
-  savedDay: resumable ? resumable.m : null, saveDropped: loaded.dropped, lastPlace: null, turnsDone: 0, hint: null, reasons: []
+  tab: 'raport', qty: 50, expRange: 'near', expTeam: 5, expGoal: 'dep', expSol: 0, expEng: 0, expRepeat: false, screen: 'boot', from: null, bootPlayed: false, busy: false, turn: null, devMsg: '',
+  savedDay: resumable ? resumable.m : null, saveDropped: loaded.dropped, lastPlace: null, turnsDone: 0, hint: null, reasons: [],
+  // telefon: wysuwane menu (src/drawers.js) – mobile: tryb włączony, drawer: null | 'tabs' | 'menu', swipeHint: wskazówka o gestach
+  mobile: false, drawer: null, swipeHint: false
 })
 export const c = computed(() => calc(game.s))
 
 const persist = () => save(game.s)
 
 // TECHNOLOGIE bez laboratorium są nieaktywne (także skrót klawiszowy)
-export function setTab(t) { if (t === 'nauka' && !(game.s && game.s.b.lab > 0)) return; if (t === 'fabryka' && !(game.s && game.s.b.factory > 0)) return; if (t === 'roboty' && !hasRobots(game.s)) return; if (t === 'statek' && !(game.s && game.s.dock)) return; ui.tab = t; beep(880, 0.03) }
+export function setTab(t) { if (t === 'nauka' && !(game.s && game.s.b.lab > 0)) return; if (t === 'fabryka' && !(game.s && game.s.b.factory > 0)) return; if (t === 'roboty' && !hasRobots(game.s)) return; if (t === 'statek' && !(game.s && game.s.dock)) return; ui.tab = t; ui.drawer = null; beep(880, 0.03) }
 // from – ekran, z którego przyszliśmy (ZASADY, O GRZE i ZMIANY wracają tam, skąd je otwarto: ekran startowy albo menu)
 export function showScreen(name) { ui.from = ui.screen; ui.screen = name }
-export function closeScreen() { ui.screen = null; ui.from = null }
+export function closeScreen() { ui.screen = null; ui.from = null; ui.drawer = null }
 export function goBack() { ui.screen = ui.from || null; ui.from = null }
 
 // NOWA GRA prowadzi do wyboru scenariusza, a wybór scenariusza – do wstępu fabularnego
@@ -70,20 +76,40 @@ export function build(k) {
   track('build', { building: k, day: s.m })
   beep(520, 0.08); persist()
 }
+// anulowanie budowy: zwrot według postępu (siteRefund) – niezaczęta w całości, przy trwającej przepada połowa zużytego
 export function cancelSite(i) {
   const s = game.s, x = s.q.splice(i, 1)[0]
-  if (x) { s.cr += Math.round(BLD[x.k].cr / 2); s.min += Math.round(BLD[x.k].mi / 2); clampStore(s) }
+  if (x) { const r = siteRefund(x); s.cr += r.cr; s.min += r.mi; clampStore(s) }
   beep(180, 0.08); persist()
 }
 // kolejność placów budowy (id placu) i limit budowniczych na placu
 export function siteTo(id, before) { if (moveSite(game.s, id, before)) { beep(600, 0.03); persist() } }
 export function siteShift(id, d) { if (shiftSite(game.s, id, d)) { beep(600, 0.03); persist() } }
 export function siteLimit(id, v) { setSiteLim(game.s, id, v); persist() }
+// rozbiórka: najpierw plac zaplanowany, potem trwający, a na końcu istniejący budynek – z końcem tury (src/game/demolish.js)
 export function demolish(k) {
-  const s = game.s
-  s.b[k]--; syncCond(s); s.energy = Math.min(s.energy, batCapOf(s)); clampStore(s)
-  beep(180, 0.08); persist()
+  const s = game.s, i = siteToCancel(s, k)
+  if (i >= 0) return cancelSite(i)
+  if (markDemolish(s, k)) { beep(180, 0.08); persist() }
 }
+export function undoDemolishB(k) { if (undoDemolish(game.s, k)) { beep(520, 0.05); persist() } }
+
+// scenariusz Przewrót (src/game/coup.js): zlecenia kolonii i ogłoszenie przewrotu
+export function acceptColB(id) { if (acceptCol(game.s, id)) { beep(660, 0.05); persist() } }
+export function deliverColB(id) { if (deliverCol(game.s, id)) { beep(990, 0.1); persist() } }
+export function launchCoupB() {
+  const r = launchCoup(game.s)
+  if (!r) return null
+  beep(r.win ? 880 : 150, 0.3)
+  afterTurns()
+  return r
+}
+
+// danina Imperium w grze bez końca (src/game/endless.js)
+export function payTributeB() { if (payTribute(game.s)) { beep(990, 0.12); persist() } }
+
+// projekt laboratoriów po zbadaniu całego drzewa (src/game/projects.js)
+export function chooseProject(k) { if (setProject(game.s, k)) { beep(880, 0.04); persist() } }
 
 export const prices = k => marketPrices(game.s, k)
 // Imperium: wysyłka i zamówienie trafiają na statek, który odleci na koniec dnia (rozliczenie w następnej turze)
@@ -125,7 +151,9 @@ export function limit(k, v) { setLim(game.s, k, v); persist() }
 export function pwrTo(k, before) { movePwr(game.s, k, before); beep(600, 0.03); persist() }
 export function pwrShift(k, d, visible) { if (shiftPwr(game.s, k, d, visible)) { beep(600, 0.03); persist() } }
 export function pwrLimit(k, v) { setPlim(game.s, k, v); persist() }
-export function sendExp() { if (sendExpedition(game.s, ui.expRange, ui.expTeam, ui.expGoal, ui.expSol, ui.expEng)) { track('expedition', { range: ui.expRange, goal: ui.expGoal, team: ui.expTeam }); ui.expSol = 0; ui.expEng = 0; beep(440, 0.12); persist() } }
+// stała wyprawa: przerwanie (wraca w terminie, ale już nie wyrusza znowu)
+export function stopExpRepeat(i) { if (stopRepeat(game.s, i)) { beep(300, 0.05); persist() } }
+export function sendExp() { if (sendExpedition(game.s, ui.expRange, ui.expTeam, ui.expGoal, ui.expSol, ui.expEng, ui.expRepeat)) { track('expedition', { range: ui.expRange, goal: ui.expGoal, team: ui.expTeam }); ui.expSol = 0; ui.expEng = 0; beep(440, 0.12); persist() } }
 export function neighborTrade(k) { if (nbTrade(game.s, k)) { beep(740, 0.05); persist() } }
 export function law(k) { if (toggleLaw(game.s, k, t)) { track('law', { law: k, on: game.s.laws.includes(k) }); beep(650, 0.08); persist() } }
 export function campaign(k) { if (startCampaign(game.s, k)) { track('campaign', { campaign: k }); beep(700, 0.1); persist() } }
@@ -137,7 +165,7 @@ export function decide(i) {
   if (!txt) return
   track('choice', { event: ev, option: i })
   if (!Array.isArray(s.report)) s.report = []
-  s.report.push({ k: 'txt', t: '★ ' + txt, c: 'sub', day: s.m - 1, top: 1 })
+  s.report.push({ k: 'txt', t: '★ ' + txt, c: 'sub', day: s.m - 1, top: 1, i: 'event' })
   s.pending = null
   beep(600, 0.08); persist(); closeScreen()
 }
@@ -145,7 +173,7 @@ export function acceptOrder(id) { if (accept(game.s, id)) { track('order_accept'
 export function deliverOrder(id) {
   const txt = deliver(game.s, id)
   if (!txt) return
-  game.s.report.push({ k: 'txt', t: t('ord.prefix') + txt, c: 'pos', day: game.s.m - 1, top: 1 })
+  game.s.report.push({ k: 'txt', t: t('ord.prefix') + txt, c: 'pos', day: game.s.m - 1, top: 1, i: 'cr' })
   beep(990, 0.12); persist()
 }
 export function research(k) { if (queueTech(game.s, k)) { track('research', { tech: k }); beep(880, 0.08); persist() } }
@@ -159,7 +187,7 @@ function checkBadges() {
   grantBadges(nb)
   for (const k of nb) track('badge_earned', { badge: k, scenario: s.sc || 'moon', day: s.m })
   s.earned = [...(s.earned || []), ...nb]
-  for (const k of nb) s.report.push({ k: 'txt', t: t('turn.badge', { n: BADGES.find(b => b.k === k).n }), c: 'pos', top: 1 })
+  for (const k of nb) s.report.push({ k: 'txt', t: t('turn.badge', { n: BADGES.find(b => b.k === k).n }), c: 'pos', top: 1, i: 'badge' })
   beep(1200, 0.12)
 }
 function afterTurns() {
@@ -248,7 +276,7 @@ export function devAct(a) {
   } else if (a.startsWith('ev')) {
     const m = EVENTS[+a.slice(2)](s)
     ui.devMsg = m ? '★ ' + m : 'Zdarzenie nie miało zastosowania.'
-    if (m) { if (!Array.isArray(s.report)) s.report = []; s.report.push({ k: 'txt', t: '★ ' + m, c: 'sub', day: s.m, top: 1 }) }
+    if (m) { if (!Array.isArray(s.report)) s.report = []; s.report.push({ k: 'txt', t: '★ ' + m, c: 'sub', day: s.m, top: 1, i: 'event' }) }
   }
   s.mor = Math.max(0, Math.min(100, s.mor))
   persist()

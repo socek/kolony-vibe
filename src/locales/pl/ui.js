@@ -8,6 +8,8 @@ export default {
   'fmt.month.6': 'LIP', 'fmt.month.7': 'SIE', 'fmt.month.8': 'WRZ', 'fmt.month.9': 'PAŹ', 'fmt.month.10': 'LIS', 'fmt.month.11': 'GRU',
 
   'ui.tabs': 'Zakładki',
+  'ui.tabsHandle': 'ZAKŁADKI',
+  'ui.swipeHint': 'Przesuń palcem w prawo – zakładki, w lewo – menu gry.',
   'top.day': 'DZIEŃ {d}/{max}',
   'top.dayFree': 'DZIEŃ {d}',
   'top.season': 'PORA ROKU: {n}',
@@ -17,6 +19,7 @@ export default {
   'top.left': p => 'ZOSTAŁO ' + p.n + ' ' + plForm(p.n, 'DZIEŃ', 'DNI', 'DNI'),
 
   'tile.pop': 'Koloniści', 'tile.mor': 'Morale', 'tile.food': 'Żywność', 'tile.energy': 'Energia', 'tile.min': 'Minerały',
+  'tile.projNone': 'wybierz projekt laboratoriów', 'tile.crDay': 'kr/d', 'tile.projNow': p => p.n + ' · poz. ' + p.l + (p.b ? ' (teraz +' + p.b + '%)' : '') + (p.d ? ' · następny za ' + p.d : ' · stoi'),
   'tile.cr': 'Kredyty', 'tile.res': 'Badania', 'tile.resNow': p => p.n + (p.d ? ' · za ' + p.d : ' · stoi'), 'tile.resNone': 'brak projektu', 'tile.work': 'Pracownicy',
   'tile.depNone': 'złoża: brak',
   'tile.dep': p => 'złoża: ' + p.t + ' t' + (p.days != null ? ' · ' + p.days : ''),

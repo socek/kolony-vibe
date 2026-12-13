@@ -81,12 +81,20 @@ export function canSend(s, rk, team, sol = 0, eng = 0) {
 }
 
 // sol / eng – żołnierze i inżynierowie w ekipie (wliczani w liczebność ekipy)
-export function sendExpedition(s, rk, team, goal = 'dep', sol = 0, eng = 0) {
+// rep – stała wyprawa: po powrocie od razu wyrusza znowu w tym samym składzie (aż do przerwania – stopRepeat)
+export function sendExpedition(s, rk, team, goal = 'dep', sol = 0, eng = 0, rep = false) {
   if (canSend(s, rk, team, sol, eng)) return false
   const r = rangeOf(rk), t = teamOf(team), cost = expCost(r, t, s)
   s.cr -= cost.cr; s.food -= cost.food; s.pop -= t.n
   if (s.spec) { s.spec.sol -= sol; s.spec.eng -= eng }
-  s.exp.push({ r: rk, team: t.n, left: expDays(r, s), days: expDays(r, s), goal, sol, eng })
+  s.exp.push({ r: rk, team: t.n, left: expDays(r, s), days: expDays(r, s), goal, sol, eng, ...(rep ? { rep: true } : {}) })
+  return true
+}
+// przerwanie stałej wyprawy: wraca w planowanym terminie, ale już nie wyrusza ponownie
+export function stopRepeat(s, i) {
+  const x = s.exp[i]
+  if (!x || !x.rep) return false
+  delete x.rep
   return true
 }
 
@@ -133,6 +141,7 @@ function find(s, kind, x, r, t) {
 // Jeden dzień wypraw; note(tekst, klasa) dopisuje do raportu. Zwraca liczbę wypraw, które wróciły.
 export function tickExpeditions(s, note) {
   let back = 0
+  const again = [] // stałe wyprawy, które po powrocie wyruszają znowu
   for (const x of s.exp) x.left--
   s.exp = s.exp.filter(x => {
     if (x.left > 0) return true
@@ -157,8 +166,15 @@ export function tickExpeditions(s, note) {
     const what = GOALS.find(g => g.k === goal).n.toLowerCase()
     if (finds.length) note(tr('exp.back', { r: rangeName(s, r), g: what, f: finds.join('; ') }) + lostTxt, lost ? 'warn' : 'pos')
     else note(tr('exp.backEmpty', { r: rangeName(s, r), g: what }) + lostTxt, lost ? 'neg' : 'warn')
+    if (x.rep) again.push(x)
     return false
   })
+  // ponowny wyjazd dopiero po rozliczeniu powrotów (miejsce jest już wolne); gdy się nie da – stała wyprawa się kończy
+  for (const x of again) {
+    const name = rangeName(s, rangeOf(x.r)), why = canSend(s, x.r, x.team, x.sol || 0, x.eng || 0)
+    if (!why && sendExpedition(s, x.r, x.team, x.goal || 'dep', x.sol || 0, x.eng || 0, true)) note(tr('exp.again', { r: name }), '', null, 'exp')
+    else note(tr('exp.againFail', { r: name, why }), 'warn', tr('exp.againTip'), 'exp')
+  }
   return back
 }
 

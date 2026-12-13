@@ -7,14 +7,32 @@ export default {
   'sc.and': ' i ',
 
   'diff.free': 'SWOBODNY',
+  'sc.huu.n': 'Prymus Unii',
+  'sc.huu.patron': 'Naczelny Kontroler Zamówień Ludzkiej Unii Jedności i Strażnik Mosiężnej Pieczątki „Wykonano”',
+  'sc.huu.story': [
+    'Na Jubileusz Imperatora Ludzka Unia Jedności wybiera kolonię, która dostąpi zaszczytu nadania „Prymusa Unii”. Kryterium jest jedno: idealna reputacja w rejestrze zleceń LUJ.',
+    'Naczelny Kontroler nie znosi bałaganu: zlecenia przydziela sam i nikt nie ma prawa odmówić. Na szczęście zawsze tylko jedno naraz – ale każde niewykonane zostaje w rejestrze na zawsze.'
+  ],
+  'sc.huu.goal': 'zdobyć 100% reputacji u LUJ', 'sc.huu.short': 'CEL: REPUTACJA 100%', 'sc.huu.status': 'reputacja u LUJ {r}/100',
+  'sc.huu.win': 'Naczelny Kontroler przybił Mosiężną Pieczątkę „Wykonano” na tablicy przed ratuszem. Kolonia jest Prymusem Unii, a Kontroler podobno pierwszy raz w życiu się uśmiechnął.',
+  'sc.huu.features': 'Zlecenia LUJ przyjmowane z automatu, zawsze tylko jedno naraz. Każde wykonane podnosi reputację, każde niewykonane mocno ją obniża.',
+  'sc.coup.n': 'Wielki Przewrót',
+  'sc.coup.patron': 'Tajny Komitet Wyzwolenia Kolonii, działający oficjalnie jako Klub Miłośników Imperialnych Rocznic',
+  'sc.coup.story': [
+    'Setne urodziny Imperatora to idealna okazja – cała Gwardia Imperialna będzie zajęta paradą. Tajny Komitet uznał, że to czas, by kolonie odzyskały wolność.',
+    'Twoja kolonia ma stanąć na czele przewrotu. Zbuduj wojsko, nawiąż kontakty przez stację dyplomatyczną i zdobądź zaufanie innych kolonii – ale ostrożnie: im bardziej Imperium cię podejrzewa, tym silniejszy garnizon i tym bliżej czystki.'
+  ],
+  'sc.coup.goal': 'obalić Imperium wojskowo', 'sc.coup.short': 'CEL: PRZEWRÓT', 'sc.coup.status': 'stosunek sił {r}',
+  'sc.coup.win': 'Gwardia Imperialna złożyła broń, a kolonie ogłosiły wolność. Imperator świętuje setne urodziny na emeryturze.',
+  'sc.coup.features': 'Bez limitu czasu. Stacja dyplomatyczna, zlecenia innych kolonii, czujność Imperium, rosnący garnizon i przewrót – z szansą, nie pewnością.',
   'sc.sandbox.n': 'Piaskownica Imperatora',
   'sc.sandbox.patron': 'Opiekun Imperialnej Piaskownicy, Strażnik Wiaderka i Kustosz Foremek w Kształcie Rybki',
   'sc.sandbox.story': [
     'Jako dziecko Imperator Gała spędzał całe dnie na tej planecie, budując zamki z piasku. Dziś nikt z niej nie korzysta, a Jego Wysokość uznał, że szkoda marnować tyle dobrego piasku.',
     'Możesz tu budować, ile chcesz i jak długo chcesz – nikt nie rozlicza cię z celu ani z terminu. Głód, bunt i bankructwo nadal są jednak prawdziwe. I nie ruszaj ulubionej łopatki Imperatora.'
   ],
-  'sc.sandbox.goal': 'bez celu – buduj, ile chcesz', 'sc.sandbox.short': 'TRYB SWOBODNY', 'sc.sandbox.status': 'kolonia istnieje od {n} dni',
-  'sc.sandbox.win': '', 'sc.sandbox.features': 'Bez celu i bez limitu dni, bez wyniku w tabeli. Przegrać można nadal.',
+  'sc.sandbox.goal': 'bez końca – awansuj kolonię, oddawaj daniny i odpieraj najazdy', 'sc.sandbox.short': 'GRA BEZ KOŃCA', 'sc.sandbox.status': 'kolonia istnieje od {n} dni',
+  'sc.sandbox.win': '', 'sc.sandbox.features': 'Bez limitu dni. Rangi kolonii bez końca, daniny Imperium co 90 dni, coraz silniejsze najazdy i zdarzenia. Własny wynik i rekordy zamiast tabeli wyników.',
   'sc.moon.n': 'Księżyc Jowisz-67',
   'sc.moon.patron': 'Specjalny Doradca Imperatora do spraw Rozpowszechniania Czytania Książek wśród Obywateli Niechętnych Czytaniu',
   'sc.moon.story': [

@@ -9,7 +9,7 @@ export const BADGES = [
   { k: 'pop500', check: s => s.pop >= 500 },
   { k: 'rich', check: s => s.cr >= 10000 },
   { k: 'builder', check: s => Object.values(s.b).reduce((a, n) => a + n, 0) >= 50 },
-  { k: 'allTech', check: s => Object.keys(TECH).filter(k => !TECH[k].sc || TECH[k].sc.includes(s.sc || 'moon')).every(k => s.tech[k]) },
+  { k: 'allTech', check: s => Object.keys(TECH).filter(k => !TECH[k].imp).filter(k => !TECH[k].sc || TECH[k].sc.includes(s.sc || 'moon')).every(k => s.tech[k]) },
   { k: 'hunger', check: s => (s.st && s.st.hungerSurvived) > 0 },
   { k: 'explorer', check: s => (s.st && s.st.expClean) >= 5 },
   { k: 'defender', check: s => (s.st && s.st.repelled) >= 3 },

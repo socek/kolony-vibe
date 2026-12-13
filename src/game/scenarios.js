@@ -4,6 +4,10 @@ import { BLD, TECH, DAYS, techIn, robOut, ROB_PER_SLOT } from './constants.js'
 import { t, localize } from '../i18n.js'
 import { addDeposit, depositName } from './expeditions.js'
 
+// stosunek sił w Przewrocie – ustawiany przez coup.js (bez cyklicznego importu)
+let coupRatio = () => 0
+export const setCoupRatio = f => { coupRatio = f }
+
 export const DIFF = {
   easy: { mult: 1, color: 'var(--green)' },
   normal: { mult: 1.5, color: 'var(--yellow)' },
@@ -166,8 +170,29 @@ export const SCENARIOS = [
     tick: (s, c, note, add) => { if (c.iceProd > 0) { s.iceSent = (s.iceSent || 0) + c.iceProd; add('ice', { a: c.iceProd }) } return [] }
   },
   {
+    // Prymus Unii: cel – reputacja u LUJ 100%; zlecenia LUJ przyjmowane z automatu, najwyżej jedno naraz (orders.js)
+    k: 'huu', diff: 'normal', ready: true, ordAuto: true, ordMax: 1,
+    goal: {
+      get text () { return t('sc.huu.goal') }, get short () { return t('sc.huu.short') },
+      progress: s => pct(s.ord ? s.ord.rep : 50, 100), done: s => !!s.ord && s.ord.rep >= 100,
+      status: s => t('sc.huu.status', { r: Math.round(s.ord ? s.ord.rep : 50) })
+    },
+    // pierwsze zlecenie już 3. dnia; trochę więcej zapasów na pierwsze dostawy
+    start: s => { s.ord = { rep: 50, next: 3, offers: [], active: [], seq: 0, impUsed: [] }; s.cr = 700; s.min = 300; s.food = 400 }
+  },
+  {
+    // Przewrót: pokonać Imperium wojskowo, bez limitu czasu; kolonie, czujność, garnizon – src/game/coup.js
+    k: 'coup', diff: 'hard', ready: true, endless: true, coup: true,
+    goal: {
+      get text () { return t('sc.coup.goal') }, get short () { return t('sc.coup.short') },
+      progress: s => s.cp ? pct(coupRatio(s), 1.4) : 0, done: s => !!(s.cp && s.cp.won),
+      status: s => s.cp ? t('sc.coup.status', { r: coupRatio(s).toFixed(2) }) : ''
+    },
+    start: s => { s.cr = 800; s.min = 300; s.food = 400 }
+  },
+  {
     // Piaskownica: bez celu i bez końca kadencji, przegrać można nadal; wynik nie trafia do tabeli
-    k: 'sandbox', diff: 'free', ready: true, endless: true, noScore: true,
+    k: 'sandbox', diff: 'free', ready: true, endless: true, endlessGoals: true, noScore: true,
     goal: {
       get text () { return t('sc.sandbox.goal') }, get short () { return t('sc.sandbox.short') },
       progress: () => null, done: () => false,
@@ -191,7 +216,7 @@ export const seasonOf = s => { const f = scenarioOf(s).season; return f ? f(s) :
 
 // dostępność budynków i technologii w scenariuszu
 export const bldAvail = (s, k) => (!BLD[k].sc || BLD[k].sc.includes(scenarioOf(s).k)) && !(scenarioOf(s).ban || []).includes(k)
-export const techAvail = (s, k) => techIn({ sc: scenarioOf(s).k }, k)
+export const techAvail = (s, k) => techIn({ sc: scenarioOf(s).k, impTech: s.impTech }, k)
 
 // miejsca na budynki (tylko w scenariuszach z ograniczonym miejscem)
 export function slotsInfo(s) {

@@ -26,7 +26,7 @@ const rows = computed(() => Object.keys(ROBOTS).filter(k => robInScen(s.value, k
   return { k, R, n, w, idle: n - w, v }
 }))
 // podsumowanie specjalizacji: farmy, kopalnie, obrona
-const USES = ['farm', 'mine', 'def']
+const USES = ['farm', 'mine', 'def'], USE_IC = { farm: 'farm', mine: 'mine', def: 'gun' }
 const uses = computed(() => USES.filter(u => rows.value.some(x => x.R.use === u)).map(u => {
   const f = cc.value.robFx[u]
   return { u, v: f.op + f.auto, n: rows.value.filter(x => x.R.use === u).reduce((a, x) => a + x.n, 0) }
@@ -37,7 +37,7 @@ const uses = computed(() => USES.filter(u => rows.value.some(x => x.R.use === u)
   <div class="card" style="border-top:0" data-robsum>
     <div class="row"><span class="t"><PixelIcon name="robot" />{{ t('rb.title') }}</span><span>{{ t('rb.total', { n: total }) }}</span></div>
     <div v-for="x in uses" :key="x.u" class="row small" :data-use="x.u">
-      <span>{{ t('rb.use.' + x.u) }} ({{ x.n }})</span><span :class="x.v > 0 ? 'pos' : 'sub'">{{ t('rb.fx.' + x.u, { v: num(x.v) }) }}</span>
+      <span><PixelIcon :name="USE_IC[x.u]" />{{ t('rb.use.' + x.u) }} ({{ x.n }})</span><span :class="x.v > 0 ? 'pos' : 'sub'">{{ t('rb.fx.' + x.u, { v: num(x.v) }) }}</span>
     </div>
     <div class="row small"><span>{{ t('rb.energy') }}</span><span>{{ num(cc.robEn) }} kWh/{{ t('rb.day') }}</span></div>
     <div v-if="cc.robDef > 0" class="small sub">{{ t('rb.defNote', { d: num(cc.def), p: Math.round(cc.defRed * 100) }) }}</div>
@@ -55,7 +55,7 @@ const uses = computed(() => USES.filter(u => rows.value.some(x => x.R.use === u)
   <div class="card">
     <div class="t">{{ t('rb.list') }}</div>
     <div v-for="x in rows" :key="x.k" class="job" :class="{ off: !x.n }" :data-robinfo="x.k">
-      <div class="row"><span>{{ x.R.n }} <span class="small sub">({{ t(x.R.op ? 'fab.op' : 'fab.auto') }})</span></span><span>{{ x.n }}</span></div>
+      <div class="row"><span><PixelIcon :name="x.k" />{{ x.R.n }} <span class="small sub">({{ t(x.R.op ? 'fab.op' : 'fab.auto') }})</span></span><span>{{ x.n }}</span></div>
       <div class="row small">
         <span>{{ t('rb.working', { n: x.w }) }}<span v-if="x.idle > 0" class="warn"> · {{ t(x.R.op ? 'rb.idleOp' : 'rb.idleAuto', { n: x.idle }) }}</span></span>
         <span :class="x.v > 0 ? 'pos' : 'sub'">{{ t('rb.fx.' + x.R.use, { v: num(x.v) }) }}</span>

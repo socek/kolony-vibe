@@ -25,6 +25,7 @@ Wersja testowa ma osobne zapisy i ustawienia (`src/preview.js`), nie ma analityk
 ## Testy
 
 ```sh
+npm run lint        # ESLint (uruchamiany też w CI)
 npm test            # testy logiki gry i komponentów Vue (Vitest)
 npm run test:e2e    # testy całej gry w przeglądarce (Playwright)
 npm run test:all    # wszystko

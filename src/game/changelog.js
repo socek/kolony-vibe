@@ -1,7 +1,7 @@
 import { t, locale } from '../i18n.js'
 
 // CODENAME może być pusty – wtedy etykieta pokazuje sam numer wersji
-export const VERSION = '0.5', CODENAME = ''
+export const VERSION = '0.6', CODENAME = ''
 // wersja w trakcie zmian – pokazywane przy numerze wersji
 export const IN_DEV = false
 export const versionLabel = (upper = false) => {
@@ -12,6 +12,7 @@ export const versionLabel = (upper = false) => {
 // Lista zmian: treść w słownikach (log.v.<k> – nazwa wersji, log.items.<k> – punkty), d – data wydania (ISO) albo brak (w przygotowaniu).
 // Nowy punkt dopisuj w obu językach: src/locales/pl/changelog.js i src/locales/en/changelog.js.
 export const CHANGELOG = [
+  { k: '0.6', d: '2026-12-13' },
   { k: '0.5', d: '2026-11-30' },
   { k: '0.4', d: '2026-11-21' },
   { k: '0.3', d: '2026-11-20' },

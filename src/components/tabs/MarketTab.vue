@@ -1,25 +1,26 @@
 <script setup>
+import CoupPanel from '../CoupPanel.vue'
 import { fitAmount } from '../../game/tradeFit.js'
 import { t, locale } from '../../i18n.js'
 import { computed } from 'vue'
 import { game, ui, prices, empSend, empRequest, cancelEmp, acceptOrder, deliverOrder } from '../../store.js'
-import { empNet, empCan } from '../../game/empireTrade.js'
-import { orderTitle, rewardText, penaltyText, canAccept, canDeliver } from '../../game/orders.js'
+import { empNet, empCan, empHold, empLoad } from '../../game/empireTrade.js'
+import { orderTitle, rewardText, penaltyText, canAccept, canDeliver, ordAuto } from '../../game/orders.js'
 import { NB_TRADES, nbWait } from '../../game/expeditions.js'
 import { neighborTrade } from '../../store.js'
 import { daysTxt } from '../../game/format.js'
-import { RES, capOf } from '../../game/constants.js'
+import { RES, TECH, capOf } from '../../game/constants.js'
 import { fmt } from '../../game/format.js'
 import PixelIcon from '../PixelIcon.vue'
 import MeterBar from '../MeterBar.vue'
 
 const s = computed(() => game.s)
 const ord = computed(() => s.value.ord || { rep: 50, offers: [], active: [] })
-const WHY = { stock: 'mk.noStock', cr: 'mk.noCrEmp' }
+const WHY = { stock: 'mk.noStock', cr: 'mk.noCrEmp', hold: 'mk.noHoldEmp' }
 const why0 = (k, r) => t(r === 'room' ? (k === 'food' ? 'mk.noRoomFood' : 'mk.noRoomMin') : WHY[r] || 'mk.noStock')
 const rows = computed(() => Object.entries(RES).map(([k, r]) => {
   const p = prices(k), cap = capOf(s.value, k), n = empNet(s.value, k)
-  const why = { stock: t('mk.noStock'), room: t(k === 'food' ? 'mk.noRoomFood' : 'mk.noRoomMin'), cr: t('mk.noCrEmp') }
+  const why = { stock: t('mk.noStock'), room: t(k === 'food' ? 'mk.noRoomFood' : 'mk.noRoomMin'), cr: t('mk.noCrEmp'), hold: t('mk.noHoldEmp') }
   const fs = fitAmount(d => empCan(s.value, k, d), ui.qty, -1), fb = fitAmount(d => empCan(s.value, k, d), ui.qty, 1)
   const sNo = fs.why, bNo = fb.why
   return {
@@ -30,9 +31,11 @@ const rows = computed(() => Object.entries(RES).map(([k, r]) => {
 </script>
 
 <template>
+  <CoupPanel />
   <div class="card" style="border-top:0">
     <div class="row"><span class="t"><PixelIcon name="exp" />{{ t('mk.orders') }}</span><span class="small">{{ t('mk.rep') }} <span :class="ord.rep >= 50 ? 'pos' : 'neg'">{{ Math.round(ord.rep) }}/100</span></span></div>
     <div class="small">{{ t('mk.ordersInfo') }}</div>
+    <div v-if="ordAuto(s)" class="small warn">{{ t('mk.ordersAuto') }}</div>
     <div v-if="!ord.offers.length && !ord.active.length" class="small" style="margin-top:4px">{{ t('mk.noOrders') }}</div>
     <div v-for="x in ord.active" :key="x.id" class="order">
       <div class="row"><span>{{ orderTitle(x) }}</span><span :class="x.deadline - s.m < 5 ? 'neg' : 'warn'">{{ t('mk.deadline', { d: x.deadline - s.m >= 0 ? daysTxt(x.deadline - s.m + 1) : t('mk.today') }) }}</span></div>
@@ -42,6 +45,7 @@ const rows = computed(() => Object.entries(RES).map(([k, r]) => {
     <div v-for="x in ord.offers" :key="x.id" class="order offer">
       <div class="row"><span>{{ t('mk.offer', { n: orderTitle(x) }) }}</span><span class="small">{{ t('mk.expires', { d: daysTxt(Math.max(1, x.expires - s.m + 1)) }) }}</span></div>
       <div class="small">{{ x.who }} – {{ x.why }}. {{ t('mk.time', { d: daysTxt(x.days) }) }} {{ t('mk.reward') }} <span class="pos">{{ rewardText(x) }}</span> · {{ t('mk.penalty') }} <span class="neg">{{ penaltyText(x) }}</span></div>
+      <div v-if="x.kind === 'tech' && TECH[x.tech] && TECH[x.tech].imp" class="small sub">{{ t('mk.impTech', { d: TECH[x.tech].d }) }}</div>
       <div class="row small"><span class="neg">{{ canAccept(s, x.id) }}</span><button :disabled="!!canAccept(s, x.id)" @click="acceptOrder(x.id)">{{ t('mk.accept') }}</button></div>
     </div>
   </div>
@@ -55,9 +59,10 @@ const rows = computed(() => Object.entries(RES).map(([k, r]) => {
   </div>
   <div class="row qty">
     <span>{{ t('mk.qty') }}</span>
-    <span><button v-for="q in (s.tech.exchange ? [10, 50, 100, 500] : [10, 50, 100])" :key="q" :class="{ on: ui.qty === q }" @click="ui.qty = q">{{ q }} t</button></span>
+    <span><button v-for="q in [10, 50, 100, 500]" :key="q" :class="{ on: ui.qty === q }" @click="ui.qty = q">{{ q }} t</button></span>
   </div>
   <div class="small">{{ t('mk.empInfo') }}</div>
+  <div class="small" data-emp-hold>{{ t('mk.empHold', { a: empLoad(s), b: empHold(s) }) }}</div>
   <div v-if="s.b.port" class="small pos">{{ t('mk.port') }}</div>
   <div v-else class="small">{{ t('mk.noPort') }}</div>
 

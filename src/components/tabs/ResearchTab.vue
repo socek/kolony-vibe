@@ -1,13 +1,15 @@
 <script setup>
 import { t } from '../../i18n.js'
 import { computed, ref, onMounted, onUnmounted, nextTick, watch } from 'vue'
-import { game, c, research, unresearch, researchFirst } from '../../store.js'
+import { game, c, research, unresearch, researchFirst, chooseProject } from '../../store.js'
+import { PROJECTS, PATENT_CR, projAvail, optLevel, optCost, optPct } from '../../game/projects.js'
 import { TECH, TECH_BRANCHES, techReqs, techReady } from '../../game/constants.js'
-import { num } from '../../game/format.js'
+import { num, daysTxt } from '../../game/format.js'
 import { techPct, techEta, nextTech } from '../../game/calc.js'
 import { techState, canQueue, techDepth, techTabState, labMissing, TECH_STATE_CLS } from '../../game/research.js'
 import { techAvail } from '../../game/scenarios.js'
-const techKeys = () => Object.keys(TECH).filter(k => techAvail(game.s, k))
+// zwykłe drzewo – bez technologii Imperium (te są osobno, na górze zakładki)
+const techKeys = () => Object.keys(TECH).filter(k => !TECH[k].imp && techAvail(game.s, k))
 import MeterBar from '../MeterBar.vue'
 
 const s = computed(() => game.s)
@@ -49,6 +51,11 @@ const layout = computed(() => {
   return pos
 })
 
+// technologie Imperium odblokowane zleceniami LUJ, z terminem zlecenia (jeśli jeszcze trwa)
+const impList = computed(() => (s.value.impTech || []).filter(k => TECH[k] && techAvail(s.value, k)).map(k => {
+  const o = ((s.value.ord && s.value.ord.active) || []).find(x => x.kind === 'tech' && x.tech === k)
+  return { k, left: o ? o.deadline - s.value.m : null }
+}))
 const queueList = computed(() => (s.value.rq || []).map(k => TECH[k].n))
 const selInfo = computed(() => sel.value && info(sel.value))
 // zamykanie okienka z opisem klawiszem Esc
@@ -109,6 +116,26 @@ onUnmounted(() => ro && ro.disconnect())
 </script>
 
 <template>
+  <!-- technologie Imperium (zlecenia LUJ) – na górze zakładki, poza zwykłym drzewem -->
+  <div v-if="impList.length" class="card timp" data-imp>
+    <div class="t">{{ t('rt.imp') }}</div>
+    <div class="small">{{ t('rt.impInfo') }}</div>
+    <button v-for="x in impList" :key="x.k" :data-tech="x.k" class="tblock tlist" :class="[info(x.k).state, { sel: sel === x.k }]" @click="sel = sel === x.k ? null : x.k">
+      <span class="tname">{{ TECH[x.k].n }}</span>
+      <span class="tmeta">{{ TECH[x.k].d }} · {{ t('rt.pts', { n: TECH[x.k].c }) }} · {{ info(x.k).qpos ? t('rt.qpos', { n: info(x.k).qpos }) : STATE_TXT[info(x.k).state] }}<template v-if="x.left !== null && info(x.k).state !== 'done'"> · <span :class="x.left < 5 ? 'neg' : 'warn'">{{ t('rt.impOrder', { d: daysTxt(Math.max(1, x.left + 1)) }) }}</span></template></span>
+      <MeterBar v-if="info(x.k).state !== 'done' && info(x.k).pct > 0" :value="info(x.k).pct" :max="100" />
+    </button>
+  </div>
+  <!-- całe drzewo zbadane: projekty laboratoriów (patenty albo powtarzalne optymalizacje) -->
+  <div v-if="c.labIdle || s.proj" class="card tproj" data-proj>
+    <div class="t">{{ t('proj.title') }}</div>
+    <div class="small">{{ t('proj.info') }}</div>
+    <button v-for="k in PROJECTS.filter(k => projAvail(s, k))" :key="k" :data-project="k" class="tblock tlist" :class="{ sel: s.proj === k }" @click="chooseProject(k)">
+      <span class="tname">{{ t('proj.' + k + '.n') }}<template v-if="k !== 'patent' && optLevel(s, k)"> · {{ t('proj.level', { n: optLevel(s, k) }) }}</template><template v-if="s.proj === k"> · <span class="warn">{{ t('proj.active') }}</span></template></span>
+      <span class="tmeta">{{ t('proj.' + k + '.d', { n: PATENT_CR }) }} · <template v-if="k === 'patent'">{{ t('proj.perDay', { n: Math.round(c.resProd * PATENT_CR) }) }}</template><template v-else>{{ t('proj.cost', { n: optCost(s, k) }) }}</template></span>
+      <MeterBar v-if="k !== 'patent' && optPct(s, k) > 0" :value="optPct(s, k)" :max="100" />
+    </button>
+  </div>
   <div v-if="tstate && tstate !== 'nolab'" class="card tstatus" :class="TECH_STATE_CLS[tstate]" data-tstatus>{{ t('tab.tech.' + tstate, { n: labMissing(c) }) }}</div>
   <div class="small">
     {{ t('rt.info', { n: num(c.resProd) }) }}

@@ -10,6 +10,7 @@ import { DAYS } from '../../game/constants.js'
 import { fmt } from '../../game/format.js'
 import { score, baseScore } from '../../game/state.js'
 import { scenarioOf, diffOf } from '../../game/scenarios.js'
+import { rankName, endScore } from '../../game/endless.js'
 
 const s = computed(() => game.s)
 const shareMsg = ref('')
@@ -23,7 +24,8 @@ async function image() { await downloadCard(game.s); track('share', { how: 'imag
     <p>{{ s.over.d }}</p>
     <p class="small">{{ t('end.scen', { n: scenarioOf(s).n, d: diffOf(s).n.toLowerCase() }) }}</p>
     <p>{{ t('end.stats1', { pop: fmt(s.pop), mor: Math.round(s.mor) }) }}<br>{{ t('end.stats2', { day: scenarioOf(s).endless ? s.m : Math.min(s.m, DAYS), tech: Object.keys(s.tech).length }) }}</p>
-    <p v-if="scenarioOf(s).noScore" class="small sub">{{ t('end.noScore') }}</p>
+    <p v-if="s.end" class="warn">{{ t('inf.rankNow', { n: rankName(s.end.rank) }) }} · {{ t('inf.score', { n: fmt(endScore(s)) }) }}</p>
+    <p v-else-if="scenarioOf(s).noScore" class="small sub">{{ t('end.noScore') }}</p>
     <template v-else>
     <p class="t" style="color:var(--yellow)">{{ t('end.score', { n: score(s) }) }}</p>
     <p class="small">{{ t('end.mult', { base: baseScore(s), m: diffOf(s).mult.toLocaleString(locale()) }) }}</p>

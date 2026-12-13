@@ -10,6 +10,7 @@ export function setupKeys({ ui, game, advance, setTab, showScreen, closeScreen, 
     const k = e.key, s = game.s
     if (k === 'Escape') {
       e.preventDefault()
+      if (ui.drawer) { ui.drawer = null; return }
       if (!ui.screen) return showScreen('menu')
       if (ui.screen === 'menu' || ui.screen === 'choice' || ui.screen === 'end') return closeScreen()
       if (ui.screen === 'hint') return closeHint(false)
