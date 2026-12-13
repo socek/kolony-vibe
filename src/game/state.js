@@ -2,7 +2,7 @@ import { t } from '../i18n.js'
 import { DAYS, KEY, BLD, TECH, JOB_ORDER, techIn } from './constants.js'
 import { START_DEPOSIT } from './expeditions.js'
 import { siteIds } from './jobs.js'
-import { SCENARIOS, scenarioOf, diffOf } from './scenarios.js'
+import { SCENARIOS, diffOf } from './scenarios.js'
 import { initEndless } from './endless.js'
 import { initCoup } from './coup.js'
 

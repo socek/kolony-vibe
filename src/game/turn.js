@@ -1,5 +1,5 @@
 import { t } from '../i18n.js'
-import { BLD, TECH, RES, MORK, DAYS, SPEC, HUNGER_MAX, jobOn, jobName, capOf, batCapOf, techFx } from './constants.js'
+import { BLD, TECH, RES, MORK, DAYS, HUNGER_MAX, jobOn, jobName, capOf, batCapOf, techFx } from './constants.js'
 import { calc, nextTech } from './calc.js'
 import { EVENTS, EVENT_BAD } from './events.js'
 import { mergeRep } from './report.js'
