@@ -114,6 +114,7 @@ export default {
   'mk.shipSell': 'sprzedane na statek: {a} t', 'mk.shipBuy': 'kupione ze statku: {a} t',
   'sh.paxTitle': 'ZAPROŚ DO KOLONII', 'sh.paxPick': p => p.n ? 'wybrano ' + p.n + ' – potwierdź przyciskiem' : 'wybierz suwakiem, ilu zaprosić', 'sh.paxInvite': 'ZAPROŚ {n}', 'sh.paxNone': 'Tym razem na pokładzie nie ma nikogo chętnego do osiedlenia się w kolonii.', 'sh.paxShuttle': 'Wahadłowiec nie zabiera pasażerów – koloniści przylatują dopiero statkami handlowej stacji kosmicznej.', 'sh.paxGot': 'zaproszeni {a}/{n}', 'sh.paxInfo': 'Na pokładzie są chętni do osiedlenia się w kolonii. Wybierz suwakiem, ilu zaprosić, i potwierdź przyciskiem ZAPROŚ – zaproszonych nie można odesłać na statek. Kto zostanie na pokładzie, odleci ze statkiem.',
   'sh.paxRoom': p => p.n > 0 ? 'Wolnych miejsc w kolonii: ' + p.n + ' – zbuduj mieszkania, żeby zaprosić więcej.' : 'Brak wolnych miejsc w kolonii – zbuduj mieszkania, żeby zaprosić pasażerów.',
+  'mk.noHoldEmp': 'Statek do Imperium nie zabierze więcej – ładownia pełna.', 'mk.empHold': 'Ładownia statku do Imperium: {a}/{b} t (wysyłka i zamówienie razem; większa stacja – większy statek).',
   'mk.noStock': 'Za mało towaru w magazynie.', 'mk.noCr': 'Za mało kredytów.', 'mk.noCrEmp': 'Za mało kredytów na wszystkie zamówienia na statku.',
   'mk.noRoomFood': 'Brak miejsca w chłodniach', 'mk.noRoomMin': 'Brak miejsca w magazynach minerałów',
   // polityka

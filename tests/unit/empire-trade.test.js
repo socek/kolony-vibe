@@ -2,7 +2,7 @@ import { describe, it, expect, afterEach, vi } from 'vitest'
 import { newState } from '../../src/game/state.js'
 import { endTurn } from '../../src/game/turn.js'
 import { marketPrices } from '../../src/game/constants.js'
-import { empAdd, empCan, empNet, runEmp } from '../../src/game/empireTrade.js'
+import { empAdd, empCan, empNet, runEmp, empHold, empLoad } from '../../src/game/empireTrade.js'
 import { repLines } from '../../src/game/report.js'
 import { fixRandom } from './helpers.js'
 
@@ -45,5 +45,25 @@ describe('handel z Imperium', () => {
     empAdd(s, 'food', -80); s.food = 30
     const v = runEmp(s)
     expect([v.sf, v.cut, s.food]).toEqual([30, 50, 0])
+  })
+  describe('ładownia statku do Imperium', () => {
+    it('wysyłka 500 t jest dostępna bez stacji i bez technologii', () => {
+      const s = st(); s.food = 500; s.cap = 1e6
+      expect(s.tech.exchange).toBeFalsy()
+      expect(empHold(s)).toBe(500)
+      expect(empCan(s, 'food', -500)).not.toBe('hold')
+    })
+    it('wysyłka i zamówienie razem nie przekraczają ładowni', () => {
+      const s = st(); s.food = 400; s.min = 400
+      expect(empAdd(s, 'food', -300)).toBe(true)
+      expect(empAdd(s, 'min', -200)).toBe(true)
+      expect(empLoad(s)).toBe(500)
+      expect(empCan(s, 'min', -1)).toBe('hold')
+      expect(empCan(s, 'food', 1)).toBe(null) // zmniejszenie zlecenia zawsze wolno
+    })
+    it('większa stacja daje większy statek', () => {
+      const s = st(); s.b.port = 3
+      expect(empHold(s)).toBe(1500)
+    })
   })
 })

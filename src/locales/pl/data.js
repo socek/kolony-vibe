@@ -104,7 +104,7 @@ export default {
   'tech.stretch.n': 'Rozciągacz Doby',
   'tech.stretch.d': 'Rozciąga dzień Jubileuszu do 48 godzin – cel scenariusza Asteroida Tik-Tak.',
   'tech.exchange.n': 'Giełda między\u00adgwiezdna',
-  'tech.exchange.d': 'Ceny na rynku lepsze o 5% i handel partiami po 500 t',
+  'tech.exchange.d': 'Ceny na rynku lepsze o 5%',
   'tech.impSoil.n': 'Gleba orbitalna Imperium', 'tech.impSoil.d': 'Plony z farm większe o 20%',
   'tech.impFusion.n': 'Mikrofuzja imperialna', 'tech.impFusion.d': 'Elektrownie i geotermia dają o 20% więcej energii',
   'tech.impDrill.n': 'Wiertła plazmowe Gwardii', 'tech.impDrill.d': 'Kopalnie wydobywają o 25% więcej minerałów',

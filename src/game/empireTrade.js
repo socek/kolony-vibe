@@ -1,4 +1,5 @@
 import { RES, capOf, marketPrices } from './constants.js'
+import { SHIPS, stationLvl } from './market.js'
 
 // Handel z Imperium (zakładka IMPERIUM): towar się wysyła albo zamawia, a statek do Imperium odlatuje na koniec dnia.
 // Zlecenia zbierają się w s.emp ({ surowiec: tony netto, + zamówione, − wysłane }) i rozliczają na początku następnej
@@ -6,6 +7,12 @@ import { RES, capOf, marketPrices } from './constants.js'
 // zmniejszyć albo anulować; wysłanie i zamówienie tej samej ilości się znoszą.
 export const empNet = (s, k) => (s.emp && s.emp[k]) || 0
 export const empOn = s => Object.keys(RES).some(k => empNet(s, k))
+
+// Ładownia statku do Imperium (t na jedno zlecenie, wysyłka i zamówienie razem): taka jak statków handlowych na danym
+// poziomie stacji, ale nie mniej niż EMP_MIN – bez stacji i na niskich poziomach statek do Imperium zabiera 500 t.
+export const EMP_MIN = 500
+export const empHold = s => Math.max(EMP_MIN, SHIPS[stationLvl(s)].hold)
+export const empLoad = (s, emp = s.emp || {}) => Object.values(emp).reduce((a, n) => a + Math.abs(n), 0)
 
 // Przewidywane saldo kredytów całego zlecenia (+ wpływy z wysłanego, − koszt zamówionego)
 export function empCredits(s, emp = s.emp || {}) {
@@ -19,6 +26,8 @@ export function empCan(s, k, d) {
   const n = empNet(s, k) + d
   if (n < 0 && -n > s[k]) return 'stock'
   if (n > 0 && s[k] + n > capOf(s, k)) return 'room'
+  const load = empLoad(s, { ...s.emp, [k]: n })
+  if (load > empHold(s) && load > empLoad(s)) return 'hold'
   if (d > 0 && n > 0 && s.cr + empCredits(s, { ...s.emp, [k]: n }) < 0) return 'cr'
   return null
 }

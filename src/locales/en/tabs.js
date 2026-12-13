@@ -114,6 +114,7 @@ export default {
   'mk.shipSell': 'sold to the ship: {a} t', 'mk.shipBuy': 'bought from the ship: {a} t',
   'sh.paxTitle': 'INVITE TO THE COLONY', 'sh.paxPick': p => p.n ? p.n + ' selected – confirm with the button' : 'choose with the slider how many to invite', 'sh.paxInvite': 'INVITE {n}', 'sh.paxNone': 'This time there is no one aboard who wants to settle in the colony.', 'sh.paxShuttle': 'The shuttle takes no passengers – colonists only come on the ships of an orbital trade station.', 'sh.paxGot': 'invited {a}/{n}', 'sh.paxInfo': 'There are people aboard who want to settle in the colony. Choose with the slider how many to invite and confirm with the INVITE button – those invited cannot be sent back to the ship. Whoever stays aboard leaves with the ship.',
   'sh.paxRoom': p => p.n > 0 ? 'Free room in the colony: ' + p.n + ' – build housing to invite more.' : 'No free room in the colony – build housing to invite passengers.',
+  'mk.noHoldEmp': 'The ship to the Empire cannot take more – hold full.', 'mk.empHold': 'Empire ship hold: {a}/{b} t (shipments and requests together; a bigger station means a bigger ship).',
   'mk.noStock': 'Not enough goods in storage.', 'mk.noCr': 'Not enough credits.', 'mk.noCrEmp': 'Not enough credits for all the requests on the ship.',
   'mk.noRoomFood': 'No room in the cold stores', 'mk.noRoomMin': 'No room in the mineral warehouses',
   // policy
