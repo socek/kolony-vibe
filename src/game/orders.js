@@ -18,6 +18,10 @@ export const ORDER_KINDS = {
 
 // zleceniodawcy i powody zleceń – w słownikach (ord.who, ord.why.<rodzaj>)
 
+// Tunel czasoprzestrzenny do stolicy (technologia exchange): więcej zleceń naraz, dłużej czekające oferty i dłuższe terminy
+const offerLife = s => s.tech.exchange ? 8 : 5
+const daysMul = s => s.tech.exchange ? 1.3 : 1
+
 const repMul = s => 0.5 + (s.ord ? s.ord.rep : 50) / 100 // reputacja 0..100 → nagrody ×0,5..×1,5
 
 export function ensureOrders(s) {
@@ -39,12 +43,12 @@ export function makeOffer(s) {
     else kind = 'food'
   }
   const amount = { food: R(120 * scale / 10) * 10, min: R(100 * scale / 10) * 10, energy: R(80 * scale / 10) * 10, people: R(5 + 5 * scale), tech: 0 }[kind]
-  const days = kind === 'tech' ? 40 + R(rnd() * 30) : 15 + R(rnd() * 20)
+  const days = R((kind === 'tech' ? 40 + R(rnd() * 30) : 15 + R(rnd() * 20)) * daysMul(s))
   const value = kind === 'tech' ? TECH[tech].c * 8 : amount * { food: 2.5, min: 3, energy: 3, people: 40 }[kind]
   const rewards = pick([['cr'], ['cr', 'pop'], ['techpts'], ['building'], ['cr', 'building']])
   const penalty = pick(['none', 'cr', 'mor', 'rep'])
   const offer = {
-    id: ++o.seq, kind, tech, amount, days, expires: s.m + 5,
+    id: ++o.seq, kind, tech, amount, days, expires: s.m + offerLife(s),
     who: pick(t('ord.who')), why: pick(t('ord.why.' + kind)),
     reward: { cr: rewards.includes('cr') ? R(value * 1.6 * repMul(s) * (1 + lawFx(s, 'orders')) / 10) * 10 : 0, pop: rewards.includes('pop') ? R(5 + scale * 3) : 0, techpts: rewards.includes('techpts') ? R(value / 8) : 0, building: rewards.includes('building') ? pick(['farm', 'power', 'house', 'fridge', 'store', 'battery']) : null },
     penalty: { kind: penalty, cr: R(value * 0.6 / 10) * 10, mor: 8, rep: 15 }
@@ -73,11 +77,12 @@ export function penaltyText(x) {
 
 // ile zleceń naraz (scenariusz może ograniczyć, np. Prymus Unii – jedno) i czy są przyjmowane z automatu
 const AUTO_GAP = 7
-export const ordMax = s => scenarioOf(s).ordMax || 3
+// zleceń naraz: scenariusz może ustawić własny limit; tunel czasoprzestrzenny dodaje jedno (poza limitem 1)
+export const ordMax = s => { const m = scenarioOf(s).ordMax || 3; return m > 1 && s.tech.exchange ? m + 1 : m }
 export const ordAuto = s => !!scenarioOf(s).ordAuto
 export function canAccept(s, id) {
   const o = ensureOrders(s)
-  if (o.active.length >= ordMax(s)) return ordMax(s) === 1 ? t('ord.max1') : t('ord.max3')
+  if (o.active.length >= ordMax(s)) return ordMax(s) === 1 ? t('ord.max1') : t('ord.max', { n: ordMax(s) })
   return o.offers.some(x => x.id === id) ? '' : t('ord.expired')
 }
 export function accept(s, id) {

@@ -10,8 +10,9 @@ export const empOn = s => Object.keys(RES).some(k => empNet(s, k))
 
 // Ładownia statku do Imperium (t na jedno zlecenie, wysyłka i zamówienie razem): taka jak statków handlowych na danym
 // poziomie stacji, ale nie mniej niż EMP_MIN – bez stacji i na niskich poziomach statek do Imperium zabiera 500 t.
-export const EMP_MIN = 500
-export const empHold = s => Math.max(EMP_MIN, SHIPS[stationLvl(s)].hold)
+// Tunel czasoprzestrzenny do stolicy (technologia exchange) powiększa ładownię o połowę.
+export const EMP_MIN = 500, TUNNEL_HOLD = 1.5
+export const empHold = s => Math.max(EMP_MIN, SHIPS[stationLvl(s)].hold) * (s.tech.exchange ? TUNNEL_HOLD : 1)
 export const empLoad = (s, emp = s.emp || {}) => Object.values(emp).reduce((a, n) => a + Math.abs(n), 0)
 
 // Przewidywane saldo kredytów całego zlecenia (+ wpływy z wysłanego, − koszt zamówionego)

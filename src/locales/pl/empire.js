@@ -17,7 +17,7 @@ export default {
   'ord.max1': 'Możesz mieć tylko jedno zlecenie naraz.',
   'ord.autoNew': 'Przydzielono zlecenie LUJ: {n} – termin {d} dni, nagroda: {r}.',
   'ord.autoTip': 'Zlecenie przyjęte z automatu – szczegóły i przycisk dostawy w zakładce IMPERIUM.',
-  'ord.max3': 'Możesz mieć najwyżej 3 zlecenia naraz.', 'ord.expired': 'Oferta wygasła.', 'ord.auto': 'Wykonuje się samo po odkryciu technologii.',
+  'ord.max': 'Możesz mieć najwyżej {n} zlecenia naraz.', 'ord.expired': 'Oferta wygasła.', 'ord.auto': 'Wykonuje się samo po odkryciu technologii.',
   'ord.few': 'Za mało: masz {n} {u}.', 'ord.done': 'Zlecenie wykonane ({n}). Nagroda: {r}.',
   'ord.doneTech': '★ LUJ: zlecenie wykonane – odkryto {n}. Nagroda: {r}.', 'ord.fail': 'LUJ: minął termin zlecenia „{n}”. Kara: {p}.',
   'ord.new': '★ LUJ: nowa oferta zlecenia – {n}.', 'ord.newTip': 'Szczegóły w zakładce IMPERIUM.', 'ord.prefix': '★ LUJ: ',

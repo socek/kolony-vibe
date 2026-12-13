@@ -116,6 +116,28 @@ describe('zlecenia LUJ', () => {
   })
 })
 
+describe('tunel czasoprzestrzenny do stolicy a zlecenia', () => {
+  const base = () => { const s = newState(); s.pop = 100; return s }
+  it('daje czwarte zlecenie naraz', () => {
+    for (const [tunnel, max] of [[false, 3], [true, 4]]) {
+      const s = base(); if (tunnel) s.tech.exchange = 1
+      const o = ensureOrders(s)
+      for (let i = 0; i < max + 1; i++) makeOffer(s)
+      for (let i = 0; i < max; i++) expect(accept(s, o.offers[0].id)).toBe(true)
+      expect(accept(s, o.offers[0].id)).toBe(false)
+      expect(o.active).toHaveLength(max)
+    }
+  })
+  it('oferty czekają dłużej, a terminy są dłuższe', () => {
+    fixRandom(0.5)
+    const a = base(), b = base(); b.tech.exchange = 1
+    const x = makeOffer(a), y = makeOffer(b)
+    expect(x.expires - a.m).toBe(5)
+    expect(y.expires - b.m).toBe(8)
+    expect(y.days).toBeGreaterThan(x.days)
+  })
+})
+
 describe('ceny rynkowe', () => {
   it('zakup jest droższy od sprzedaży przy każdym połączeniu portu i giełdy', () => {
     for (const port of [0, 1]) for (const exchange of [false, true]) {

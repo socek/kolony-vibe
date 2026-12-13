@@ -1,6 +1,11 @@
 // Lista zmian (ekran ZMIANY): log.v.<wersja> – nazwa wersji, log.items.<wersja> – punkty, od najnowszych
 export default {
   'log.wip': 'w przygotowaniu',
+  'log.v.0.6': '0.6',
+  'log.items.0.6': [
+    'Statek do Imperium ma ładownię: wysyłka i zamówienie razem nie mogą przekroczyć 500 t na zlecenie (a przy większych stacjach handlowych – tyle, ile mieści największy statek handlowy, np. 1500 t). Nad listą towarów widać, ile ładowni zajęto. Przycisk 500 t jest teraz zawsze dostępny, także na statku.',
+    'Technologia Giełda międzygwiezdna nazywa się teraz Bezpośredni tunel czasoprzestrzenny do stolicy i działa inaczej: ładownia statku do Imperium jest większa o 50% (750 t zamiast 500 t), a zleceń LUJ można mieć o jedno więcej naraz, oferty czekają 8 dni zamiast 5, a terminy są o 30% dłuższe. Ceny w Imperium poprawia już tylko handlowa stacja kosmiczna.'
+  ],
   'log.v.0.5': '0.5',
   'log.items.0.5': [
     'Przyciski handlu żywnością i minerałami (WYŚLIJ/ZAMÓW w Imperium, SPRZEDAJ/KUP na statku) blokują się dopiero wtedy, gdy nie da się przehandlować nawet 1 t. Gdy wybranej ilości (10/50/100/500 t) nie da się przehandlować w całości, przycisk robi się żółty i handluje tyle, ile się da – ilość widać na przycisku, a powód w podpowiedzi.',

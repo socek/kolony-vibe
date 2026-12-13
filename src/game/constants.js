@@ -84,6 +84,7 @@ export const TECH = {
   chrono1: { g: 'ind', c: 120, req: ['graph'], sc: ['ticktock'] },
   chrono2: { g: 'ind', c: 180, req: ['chrono1', 'auto'], sc: ['ticktock'] },
   stretch: { g: 'ind', c: 300, req: ['chrono2', 'med'], sc: ['ticktock'] },
+  // „Bezpośredni tunel czasoprzestrzenny do stolicy” – klucz exchange został z dawnej Giełdy międzygwiezdnej (zapisy)
   exchange: { g: 'trade', c: 60, req: [] },
   propa: { g: 'trade', c: 80, req: ['exchange', 'holo'] },
   impSoil: { g: 'imp', imp: true, c: 110, req: [], fx: { farm: 0.2 } },
@@ -112,14 +113,14 @@ export const techFx = (s, key) => IMP_TECH.reduce((a, k) => a + ((s.tech && s.te
   ((s.end && s.end.fx && s.end.fx[key]) || 0)
 
 export const RES = { food: { base: 4 }, min: { base: 6 } }
-// Ceny w Imperium: stacja handlowa i giełda poprawiają obie strony o 5%, ale zakup zawsze zostaje droższy od sprzedaży
+// Ceny w Imperium: stacja handlowa poprawia obie strony o 5%, ale zakup zawsze zostaje droższy od sprzedaży
 export const marketPrices = (s, k) => {
-  const p = s.pr[k], m = (s.b.port ? 1 : 0) + (s.tech.exchange ? 1 : 0)
+  const p = s.pr[k], m = s.b.port ? 1 : 0
   return { sell: p * 0.8 * 1.05 ** m, buy: p * 1.45 * 0.95 ** m }
 }
 // Ceny na statku handlowym w doku: mnożniki ceny bazowej losowane przy każdym przylocie (s.dockPr, market.js).
 // Sprzedaż 0,92–1,12, zakup o 0,05–0,12 drożej – zawsze korzystniej niż w Imperium, nawet z premiami stacji i giełdy
-// (tam sprzedaż najwyżej 0,8·1,05² ≈ 0,88, zakup najmniej 1,45·0,95² ≈ 1,31).
+// (tam sprzedaż najwyżej 0,8·1,05 = 0,84, zakup najmniej 1,45·0,95 ≈ 1,38).
 export const SHIP_PR = { sell: [0.92, 1.12], spread: [0.05, 0.12] }
 export const shipPrices = (s, k) => {
   const m = (s.dockPr && s.dockPr[k]) || { sell: 1.02, buy: 1.1 }

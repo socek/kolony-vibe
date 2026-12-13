@@ -4,7 +4,6 @@ import { sendExpedition, tickExpeditions, stopRepeat } from '../../src/game/expe
 import { fixRandom } from './helpers.js'
 
 afterEach(() => vi.restoreAllMocks())
-const quiet = () => {}
 const ready = () => { const s = newState(); s.cr = 5000; s.food = 2000; s.pop = 200; s.b.house = 30; return s }
 const finish = (s, msgs = []) => { const x = s.exp[0]; let n = 0; while (s.exp.includes(x) && n++ < 200) tickExpeditions(s, t => msgs.push(t)); return msgs }
 

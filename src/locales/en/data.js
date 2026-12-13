@@ -54,7 +54,7 @@ export default {
   'tech.chrono1.n': 'Quantum chronometry', 'tech.chrono1.d': 'The first step towards the Day Stretcher. Labs cope better with time anomalies (half the losses).',
   'tech.chrono2.n': 'Time loops', 'tech.chrono2.d': 'Tames the time loops – anomalies help more often than they harm.',
   'tech.stretch.n': 'Day Stretcher', 'tech.stretch.d': 'Stretches the Jubilee day to 48 hours – the goal of the Asteroid Tick-Tock scenario.',
-  'tech.exchange.n': 'Interstellar exchange', 'tech.exchange.d': 'Market prices 5% better',
+  'tech.exchange.n': 'Direct spacetime tunnel to the capital', 'tech.exchange.d': 'The ship to the Empire has a 50% bigger hold (750 t instead of 500 t). HUU orders: up to 4 at once, offers wait 8 days instead of 5, and deadlines are 30% longer',
   'tech.impSoil.n': 'Imperial orbital soil', 'tech.impSoil.d': 'Farm yields 20% higher',
   'tech.impFusion.n': 'Imperial microfusion', 'tech.impFusion.d': 'Power plants and geothermal produce 20% more energy',
   'tech.impDrill.n': 'Guard plasma drills', 'tech.impDrill.d': 'Mines extract 25% more minerals',

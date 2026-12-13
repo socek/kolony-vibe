@@ -61,6 +61,16 @@ describe('handel z Imperium', () => {
       expect(empCan(s, 'min', -1)).toBe('hold')
       expect(empCan(s, 'food', 1)).toBe(null) // zmniejszenie zlecenia zawsze wolno
     })
+    it('tunel czasoprzestrzenny do stolicy zwiększa ładownię o połowę', () => {
+      const s = st(); s.tech.exchange = 1
+      expect(empHold(s)).toBe(750)
+      s.b.port = 3
+      expect(empHold(s)).toBe(2250)
+    })
+    it('tunel nie zmienia cen w Imperium', () => {
+      const a = st(), b = st(); b.tech.exchange = 1
+      expect(marketPrices(b, 'food')).toEqual(marketPrices(a, 'food'))
+    })
     it('większa stacja daje większy statek', () => {
       const s = st(); s.b.port = 3
       expect(empHold(s)).toBe(1500)

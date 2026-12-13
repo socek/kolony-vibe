@@ -17,7 +17,7 @@ export default {
   'ord.max1': 'You can have only one order at a time.',
   'ord.autoNew': 'HUU order assigned: {n} – deadline {d} days, reward: {r}.',
   'ord.autoTip': 'Accepted automatically – details and the delivery button are in the EMPIRE tab.',
-  'ord.max3': 'You can have at most 3 orders at once.', 'ord.expired': 'The offer has expired.', 'ord.auto': 'Completes itself once the technology is discovered.',
+  'ord.max': 'You can have at most {n} orders at once.', 'ord.expired': 'The offer has expired.', 'ord.auto': 'Completes itself once the technology is discovered.',
   'ord.few': 'Not enough: you have {n} {u}.', 'ord.done': 'Order completed ({n}). Reward: {r}.',
   'ord.doneTech': '★ HUU: order completed – {n} discovered. Reward: {r}.', 'ord.fail': 'HUU: the deadline for the order “{n}” has passed. Penalty: {p}.',
   'ord.new': '★ HUU: new order offer – {n}.', 'ord.newTip': 'Details in the EMPIRE tab.', 'ord.prefix': '★ HUU: ',

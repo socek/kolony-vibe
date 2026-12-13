@@ -1,6 +1,11 @@
 // Changelog (CHANGELOG screen): log.v.<version> – version name, log.items.<version> – entries, newest first
 export default {
   'log.wip': 'in preparation',
+  'log.v.0.6': '0.6',
+  'log.items.0.6': [
+    'The ship to the Empire has a hold: shipments and requests together cannot exceed 500 t per order (with bigger trade stations, as much as the biggest trade ship holds, e.g. 1500 t). The hold usage is shown above the goods list. The 500 t quantity button is now always available, on the ship too.',
+    'The Interstellar exchange technology is now called Direct spacetime tunnel to the capital and works differently: the Empire ship hold is 50% bigger (750 t instead of 500 t), you can hold one more HUU order at once, offers wait 8 days instead of 5, and deadlines are 30% longer. Only the orbital trade station improves Empire prices now.'
+  ],
   'log.v.0.5': '0.5',
   'log.items.0.5': [
     'The food and mineral trade buttons (SEND/REQUEST with the Empire, SELL/BUY on the ship) are disabled only when not even 1 t can be traded. When the chosen amount (10/50/100/500 t) cannot be traded in full, the button turns yellow and trades as much as possible – the amount is shown on the button and the reason in its tooltip.',
