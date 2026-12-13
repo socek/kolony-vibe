@@ -29,7 +29,7 @@ concurrency:
 
 env:
   # gałęzie publikowane jako wersje testowe (oddzielone spacją); nieistniejące są pomijane
-  PREVIEWS: v0.6
+  PREVIEWS: ''
 
 jobs:
   test:
